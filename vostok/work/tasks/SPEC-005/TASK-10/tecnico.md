@@ -38,3 +38,12 @@ No fim, um script de leitura grava o retrato do lote em `vostok/work/tasks/SPEC-
 **Referências**
 
 RF-07, RF-10, RF-11, RF-12, RF-13, CT-07 e CT-12; RN-01, RN-03, RN-04 e CB-02. Arquivo em comum com a TASK-08 e a TASK-12, da mesma onda: `docs/figma.md`.
+
+**Como ficou**
+
+- Seção "Lote 2" no nó `23:65` da página `0:1`, com TimeField `23:99`, Calendar `23:509`, ColorPicker `24:267`, ColorField `25:374`, DateField `25:938`, DateTimeField `25:1025`, PeriodField `25:1511`, MoneyField `27:188`, Autocomplete `27:222` e TagField `27:296`.
+- ColorField, DateField e PeriodField têm a propriedade booleana `aberto`, que mostra o diálogo ou o popover com instâncias de ColorPicker, Calendar e Button.
+- DateTimeField usa instâncias de DateField e TimeField no mesmo estado; no erro, a mensagem do TimeField fica oculta para aparecer uma só.
+- MoneyField é uma instância do TextField com rótulo "VALOR" e valor "R$ 1.250,00", no estado correspondente.
+- Limitação do ColorPicker: a roda mostra só o matiz, num gradiente angular. O Figma força opacidade 1 nas paradas de gradiente ligadas a variável, então a camada radial que clareia até o centro não pôde ser feita sem valor solto.
+- A leitura do passo 6 deu `unbound: 0` nos 10 conjuntos.

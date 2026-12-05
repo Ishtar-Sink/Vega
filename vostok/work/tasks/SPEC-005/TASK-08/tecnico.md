@@ -38,3 +38,10 @@ Depois, o script de leitura grava `componentes-lote1b.json` e relê os 10 conjun
 **Referências**
 
 RF-06, RF-10, RF-11, RF-12, RF-13, CT-05, CT-07, CT-08, CT-09, RN-03, RN-04, RN-05. Na onda 5, a TASK-10 e a TASK-12 também alteram `docs/figma.md`: o Coordenador executa as três em sequência.
+
+**Como ficou**
+
+- Seção "Lote 1 · Estrutura e avisos" no nó `19:24` da página `0:1`, com Card `19:39`, Badge `19:54`, Callout `19:97`, Toast `19:118`, PageHeader `20:30`, Toolbar `20:39`, Tabs `20:87`, Dialog `20:106` e ConfirmDialog `20:127`.
+- PageHeader e Toolbar são componentes simples, sem conjunto, porque o código não tem prop de variação.
+- Dialog e ConfirmDialog usam instâncias do Button e do IconButton do lote 1, sem cópia desenhada.
+- A leitura deu `unbound: 0` nos 9 componentes e `sem_variavel_lote1=0` nas 19 linhas do lote 1, sem mexer nos conjuntos da TASK-07.

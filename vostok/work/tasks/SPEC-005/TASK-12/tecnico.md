@@ -36,3 +36,9 @@ No fim, um script de leitura grava o retrato em `vostok/work/tasks/SPEC-005/figm
 **Referências**
 
 RF-09, RF-10, RF-12, RF-13 e CT-14; RN-03, RN-04 e CB-02. Arquivo em comum com a TASK-08 e a TASK-10, da mesma onda: `docs/figma.md`.
+
+**Como ficou**
+
+- Seção "Lote 4" no nó `21:55` da página `0:1`, com Countdown `21:62`, ConnectionStatus `21:109` e Timer `21:110`, este como componente simples.
+- Ícones e o IconButton entram como instâncias dos componentes do arquivo.
+- A leitura deu `unbound: 0` nos três componentes e `src_inalterado=sim`.

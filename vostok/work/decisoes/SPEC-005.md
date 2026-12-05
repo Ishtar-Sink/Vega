@@ -22,3 +22,9 @@
 | 18 | 2026-12-05T14:12:34Z | execute-task | Executar a onda 4 (TASK-07) na própria sessão, onda de uma tarefa | C1,C2,C3,C4,C5,C6 | SPEC-005; execute-task-12 |
 | 19 | 2026-12-05T14:25:27Z | finish-task | Finalizar a TASK-07 depois de o usuário aceitar EV-01 e EV-02 | C1,C2,C3,C4,C5,C6 | conferência do usuário: EV-01 e EV-02 ok |
 | 20 | 2026-12-05T14:25:51Z | approve-commit | Commitar a onda 4 (TASK-07) e os ajustes da decisão 16 nas tarefas seguintes, só com arquivos da SPEC-005 | C1,C2,C3,C4,C5,C6 | TASK-07 done; aval da SPEC-005 |
+| 21 | 2026-12-05T14:26:02Z | approve-task | Aprovar TASK-08, TASK-10 e TASK-12 (onda 5); as três alteram docs/figma.md e o mesmo arquivo do Figma, então rodam em sequência | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next; Mudar das três tarefas |
+| 22 | 2026-12-05T14:26:10Z | execute-task | Executar a onda 5 em sequência na própria sessão: TASK-08, depois TASK-12, depois TASK-10, porque as três alteram docs/figma.md | C1,C2,C3,C4,C5,C6 | persona/coordenador-06; Mudar das três tarefas |
+| 23 | 2026-12-05T14:38:14Z | finish-task | Finalizar a TASK-08 depois da conferência das três evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 5 pelo usuário |
+| 24 | 2026-12-05T14:38:27Z | finish-task | Finalizar a TASK-10 depois da conferência das duas evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 5 pelo usuário |
+| 25 | 2026-12-05T14:38:37Z | finish-task | Finalizar a TASK-12 depois da conferência das duas evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 5 pelo usuário |
+| 26 | 2026-12-05T14:38:50Z | approve-commit | Commitar a onda 5 (TASK-08, TASK-10 e TASK-12) só com os arquivos da SPEC-005 | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: onda 5 com arquivos sem commit |

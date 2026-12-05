@@ -62,6 +62,28 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 | Switch | 1 | 18:78 | em dia |
 | TextAreaField | 1 | 17:100 | em dia |
 | TextField | 1 | 17:42 | em dia |
+| Badge | 1 | 19:54 | em dia |
+| Callout | 1 | 19:97 | em dia |
+| Card | 1 | 19:39 | em dia |
+| ConfirmDialog | 1 | 20:127 | em dia |
+| Dialog | 1 | 20:106 | em dia |
+| PageHeader | 1 | 20:30 | em dia |
+| Tabs | 1 | 20:87 | em dia |
+| Toast | 1 | 19:118 | em dia |
+| Toolbar | 1 | 20:39 | em dia |
+| Timer | 4 | 21:110 | em dia |
+| Countdown | 4 | 21:62 | em dia |
+| ConnectionStatus | 4 | 21:109 | em dia |
+| Autocomplete | 2 | 27:222 | em dia |
+| TagField | 2 | 27:296 | em dia |
+| ColorField | 2 | 25:374 | em dia |
+| ColorPicker | 2 | 24:267 | em dia |
+| Calendar | 2 | 23:509 | em dia |
+| DateField | 2 | 25:938 | em dia |
+| TimeField | 2 | 23:99 | em dia |
+| DateTimeField | 2 | 25:1025 | em dia |
+| PeriodField | 2 | 25:1511 | em dia |
+| MoneyField | 2 | 27:188 | em dia |
 
 ## Do Figma para o código
 

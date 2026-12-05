@@ -1,8 +1,0 @@
-{
-  "docs/figma.md": {
-    "@@ -10,6 +10,48 @@": "Acrescenta ao mapa de componentes os 42 ícones do lote 4, cada um com o id do nó no Figma e o estado em dia."
-  },
-  "vostok/work/tasks/SPEC-005/figma/componentes-icones.json": {
-    "@@ -0,0 +1,938 @@": "Grava o retrato dos 42 ícones lido do Figma: tipo, tamanhos, descrição e a contagem de valores sem variável, usado pela verificação."
-  }
-}

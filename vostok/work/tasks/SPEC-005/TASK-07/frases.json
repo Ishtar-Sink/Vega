@@ -1,8 +1,0 @@
-{
-  "docs/figma.md": {
-    "@@ -52,6 +52,16 @@": "Acrescenta ao mapa de componentes as 10 ações e campos do lote 1, cada um com o id do nó no Figma e o estado em dia."
-  },
-  "vostok/work/tasks/SPEC-005/figma/componentes-lote1a.json": {
-    "@@ -0,0 +1,417 @@": "Grava o retrato das ações e campos lido do Figma: eixos, variantes, tamanhos, descrição e a contagem de valores sem variável, usado pela verificação."
-  }
-}

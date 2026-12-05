@@ -1,8 +1,0 @@
-{
- "README.md": {
-  "@@ -150,6 +150,10 @@": "Adiciona a seção Figma, com o link para o documento do Figma."
- },
- "docs/figma.md": {
-  "@@ -0,0 +1,24 @@": "Cria o documento do Figma com o link do arquivo, a tabela de componentes, o caminho de volta e o tema escuro."
- }
-}

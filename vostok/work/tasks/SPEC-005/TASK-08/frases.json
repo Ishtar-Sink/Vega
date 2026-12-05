@@ -1,8 +1,0 @@
-{
-  "docs/figma.md": {
-    "@@ -62,6 +62,15 @@": "Acrescenta ao mapa de componentes os 9 componentes de estrutura e avisos do lote 1, cada um com o id do nó no Figma e o estado em dia."
-  },
-  "vostok/work/tasks/SPEC-005/figma/componentes-lote1b.json": {
-    "@@ -0,0 +1,227 @@": "Grava o retrato dos componentes de estrutura e avisos lido do Figma: eixos, variantes, tamanhos, descrição e a contagem de valores sem variável, usado pela verificação."
-  }
-}

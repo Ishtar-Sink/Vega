@@ -1,0 +1,10 @@
+{
+  "name": "ChartLegend",
+  "id": "45:350",
+  "type": "COMPONENT",
+  "secao": "Gráficos",
+  "description": "@ishtar-sink/vega · ChartLegend\nsrc/chart-legend/",
+  "variants": [],
+  "unbound": 0,
+  "assinatura": "81b9ea81"
+}

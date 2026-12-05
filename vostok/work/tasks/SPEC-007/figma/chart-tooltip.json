@@ -1,0 +1,10 @@
+{
+  "name": "ChartTooltip",
+  "id": "45:335",
+  "type": "COMPONENT",
+  "secao": "Gráficos",
+  "description": "@ishtar-sink/vega · ChartTooltip\nsrc/chart-tooltip/",
+  "variants": [],
+  "unbound": 0,
+  "assinatura": "4ff4ad50"
+}

@@ -2,7 +2,7 @@
 
 **Em uma frase**
 
-Cria os componentes `ChartLegend` e `ChartTooltip` em `src/`, testados sozinhos, e os monta na seção "Gráficos" do arquivo "Vega" no Figma, com a linha no mapa e a entrada no retrato.
+Cria os componentes `ChartLegend` e `ChartTooltip` em `src/`, testados sozinhos, e os monta na seção "Gráficos" do arquivo "Vega" no Figma, com a linha no mapa e a entrada no retrato. Feito: 26 testes passam nas duas pastas, e a checagem do Figma fecha com `componentes=2` e todas as contagens de falha em 0.
 
 **Como funciona**
 
@@ -22,6 +22,7 @@ Depois do código, os dois componentes vão para o Figma, na seção "Gráficos"
 | `vostok/work/tasks/SPEC-007/figma/chart-tooltip.json`, `chart-legend.json` | Leitura de volta com `unbound` e `assinatura` | Base da checagem do Figma |
 | `docs/figma.md`, tabela "Componentes" | Linhas `ChartTooltip` e `ChartLegend` do lote 5 | RF-25 |
 | `docs/figma-retrato.json` | Entradas dos dois componentes e `gerado_em` | RF-25 |
+| `ChartLegendProps` | Omite também o `onToggle` nativo do `ul`, além das props já omitidas | O `onToggle` nativo tem outro tipo e dava erro TS2430 |
 
 **Decisões**
 
@@ -34,6 +35,14 @@ Depois do código, os dois componentes vão para o Figma, na seção "Gráficos"
 | `id` da dica por prop ou `useId` | `id` obrigatório | Os gráficos precisam do `id` para o `aria-describedby`, e o uso avulso continua simples |
 | Retrato inserido na posição pela `localeCompare`, sem reordenar o resto | Reordenar a lista inteira | A lista atual veio do Figma, cuja ordem difere da do Node em `CheckIcon` e `Checkbox`; reordenar mudaria linhas que não são desta tarefa |
 | Checagem de movimento da dica pela `animation` de entrada | Dica sem animação | A entrada suave ajuda a ler a mudança de posição e testa RNF-06 com o bloco de movimento reduzido |
+
+**Figma**
+
+A seção `Gráficos` é o nó 45:334. O `ChartTooltip` é o componente simples 45:335 e o `ChartLegend` é o 45:350, ambos com `unbound=0`. Os preenchimentos brancos soltos foram limpos. O print `legenda-dica-figma.png` veio do `get_screenshot` da seção.
+
+**Desvio**
+
+`ChartLegendProps` omite também o `onToggle` nativo do `ul`. Ele tem outro tipo que o `onToggle` da legenda e dava erro TS2430.
 
 **Riscos**
 

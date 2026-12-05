@@ -1,0 +1,10 @@
+{
+  "name": "Sparkline",
+  "id": "46:348",
+  "type": "COMPONENT",
+  "secao": "Gráficos",
+  "description": "@ishtar-sink/vega · Sparkline\nsrc/sparkline/",
+  "variants": [],
+  "unbound": 0,
+  "assinatura": "e679ed94"
+}

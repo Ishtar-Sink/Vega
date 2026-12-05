@@ -14,3 +14,7 @@
 | 10 | 2026-12-05T19:07:51Z | adjust-task | Ajustar a TASK-04: retirar a evidência manual variaveis-chart.png e o passo 8; a leitura de volta pelo conector vale como conferência | C1,C2,C3,C4,C5,C6 | resposta do usuário: Aceitar sem o print |
 | 11 | 2026-12-05T19:08:38Z | finish-task | Finalizar a onda 2 (TASK-02, TASK-03, TASK-04) depois das conferências do usuário | C1,C2,C3,C4,C5,C6 | respostas do usuário: Aceito (TASK-03); Aceitar sem o print (TASK-04); TASK-02 sem print |
 | 12 | 2026-12-05T19:10:06Z | approve-commit | Commitar a onda 2 (TASK-02, TASK-03, TASK-04) só com os arquivos da SPEC-007 | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next SPEC-007: approve-commit onda 2; [agent/boundaries-01] |
+| 13 | 2026-12-05T19:10:11Z | approve-task | Aprovar a onda 3 (TASK-05, TASK-06), válidas e sem edição manual | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next SPEC-007: approve-task onda 3 |
+| 14 | 2026-12-05T19:10:11Z | execute-task | Executar a onda 3 em sequência, TASK-05 e depois TASK-06, com sonnet: a TASK-06 usa o que a TASK-05 cria (achado 1 do revisor) | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next SPEC-007; execute-task-10; achado 1 do revisor |
+| 15 | 2026-12-05T19:19:43Z | finish-task | Finalizar a onda 3 (TASK-05, TASK-06) depois do aceite dos prints | C1,C2,C3,C4,C5,C6 | resposta do usuário: Aceito as duas |
+| 16 | 2026-12-05T19:20:59Z | approve-commit | Commitar a onda 3 (TASK-05, TASK-06) só com os arquivos da SPEC-007 | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next SPEC-007: approve-commit onda 3; [agent/boundaries-01] |

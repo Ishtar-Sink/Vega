@@ -1,0 +1,38 @@
+{
+  "docs/figma.md": {
+    "@@ -105,6 +105,8 @@": "Acrescenta ao mapa as linhas do ChartTooltip e do ChartLegend, do lote 5, com o nó de cada um no Figma."
+  },
+  "docs/figma-retrato.json": {
+    "@@ -105,6 +105,18 @@": "Inclui no retrato do Figma as entradas do ChartLegend e do ChartTooltip, na posição certa da lista."
+  },
+  "src/chart-tooltip/chart-tooltip.types.ts": {
+    "@@ -0,0 +1,27 @@": "Define os tipos da dica: a linha de cada série e as props, com a categoria e a posição."
+  },
+  "src/chart-tooltip/chart-tooltip.test.tsx": {
+    "@@ -0,0 +1,155 @@": "Testa a dica sozinha: conteúdo, valores formatados, posição, id, acessibilidade, props nativas, movimento e cores de texto."
+  },
+  "src/chart-tooltip/chart-tooltip.tsx": {
+    "@@ -0,0 +1,48 @@": "Cria o componente da dica, uma caixa com a categoria e a lista de séries com amostra, nome e valor."
+  },
+  "src/chart-tooltip/chart-tooltip.module.css": {
+    "@@ -0,0 +1,69 @@": "Estiliza a caixa da dica só com tokens, com entrada suave e sem animação quando o movimento é reduzido."
+  },
+  "src/chart-legend/chart-legend.types.ts": {
+    "@@ -0,0 +1,19 @@": "Define as props da legenda: séries, chaves desligadas, o aviso de clique e os textos."
+  },
+  "src/chart-legend/chart-legend.test.tsx": {
+    "@@ -0,0 +1,206 @@": "Testa a legenda sozinha: cores, clique, teclado, estado pressionado, Outros, textos, foco e movimento."
+  },
+  "src/chart-legend/chart-legend.tsx": {
+    "@@ -0,0 +1,51 @@": "Cria a legenda, uma lista de botões que ligam e desligam séries sem mudar a cor das outras."
+  },
+  "src/chart-legend/chart-legend.module.css": {
+    "@@ -0,0 +1,58 @@": "Estiliza os itens da legenda só com tokens, com a amostra vazada e o texto apagado quando a série está desligada."
+  },
+  "vostok/work/tasks/SPEC-007/figma/chart-legend.json": {
+    "@@ -0,0 +1,10 @@": "Guarda a leitura de volta do ChartLegend no Figma, com a contagem de valores soltos e a assinatura."
+  },
+  "vostok/work/tasks/SPEC-007/figma/chart-tooltip.json": {
+    "@@ -0,0 +1,10 @@": "Guarda a leitura de volta do ChartTooltip no Figma, com a contagem de valores soltos e a assinatura."
+  }
+}

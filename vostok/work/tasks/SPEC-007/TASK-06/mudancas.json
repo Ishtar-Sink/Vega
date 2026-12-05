@@ -1,0 +1,206 @@
+{
+  "base": "08e1b2395cf29d09589e05b98fe1233844339442",
+  "frozen": true,
+  "reason": null,
+  "added": 596,
+  "removed": 0,
+  "files": [
+    {
+      "path": "docs/figma-retrato.json",
+      "action": "alterado",
+      "added": 24,
+      "removed": 0,
+      "hunks": [
+        "@@ -105,6 +105,18 @@\n       \"variantes\": 28,\n       \"assinatura\": \"91a482c4\"\n     },\n+    {\n+      \"nome\": \"ChartLegend\",\n+      \"no\": \"45:350\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"81b9ea81\"\n+    },\n+    {\n+      \"nome\": \"ChartTooltip\",\n+      \"no\": \"45:335\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"4ff4ad50\"\n+    },\n     {\n       \"nome\": \"CheckIcon\",\n       \"no\": \"13:372\",",
+        "@@ -453,6 +465,18 @@\n       \"variantes\": 1,\n       \"assinatura\": \"b36e4125\"\n     },\n+    {\n+      \"nome\": \"Sparkline\",\n+      \"no\": \"46:348\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"e679ed94\"\n+    },\n+    {\n+      \"nome\": \"StatCard\",\n+      \"no\": \"46:354\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"afe86bcb\"\n+    },\n     {\n       \"nome\": \"SunIcon\",\n       \"no\": \"13:610\","
+      ],
+      "notes": [
+        "Acrescenta ao retrato as entradas dos componentes de gráficos do lote 5, em ordem alfabética.",
+        "Acrescenta ao retrato as entradas do Sparkline e do StatCard, em ordem alfabética."
+      ],
+      "before": true
+    },
+    {
+      "path": "docs/figma.md",
+      "action": "alterado",
+      "added": 4,
+      "removed": 0,
+      "hunks": [
+        "@@ -105,6 +105,10 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d\n | BrandLogo | 3 | 34:550 | em dia |\n | ItemSwatch | 3 | 34:554 | em dia |\n | Prose | 3 | 34:574 | em dia |\n+| ChartTooltip | 5 | 45:335 | em dia |\n+| ChartLegend | 5 | 45:350 | em dia |\n+| Sparkline | 5 | 46:348 | em dia |\n+| StatCard | 5 | 46:354 | em dia |\n \n ## Do Figma para o código\n "
+      ],
+      "notes": [
+        "Acrescenta ao mapa as linhas dos componentes do lote 5: dica e legenda dos gráficos, Sparkline e StatCard."
+      ],
+      "before": true
+    },
+    {
+      "path": "src/sparkline/sparkline.constants.ts",
+      "action": "criado",
+      "added": 5,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,5 @@\n+export const VIEWBOX_WIDTH = 100;\n+export const VIEWBOX_HEIGHT = 24;\n+export const VIEWBOX_PADDING = 2;\n+export const DEFAULT_SPARKLINE_SLOT = 1;\n+export const LAST_VALUE_TEXT = 'último valor';"
+      ],
+      "notes": [
+        "Define as medidas do desenho da linha, a cor padrão e o texto fixo do último valor."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/sparkline/sparkline.module.css",
+      "action": "criado",
+      "added": 22,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,22 @@\n+.root {\n+  display: block;\n+  width: 100%;\n+  height: calc(var(--space) * 6);\n+  overflow: visible;\n+}\n+\n+.line {\n+  fill: none;\n+  stroke-width: calc(var(--space) / 2);\n+  stroke-linecap: round;\n+  stroke-linejoin: round;\n+  vector-effect: non-scaling-stroke;\n+}\n+\n+/* O subcaminho de comprimento zero com ponta redonda desenha um círculo que não se deforma. */\n+.end {\n+  fill: none;\n+  stroke-width: calc(var(--space) * 1.5);\n+  stroke-linecap: round;\n+  vector-effect: non-scaling-stroke;\n+}"
+      ],
+      "notes": [
+        "Estiliza o gráfico de linha pequeno com a largura do contêiner, traço fino que não engrossa e ponto final redondo, só com tokens e sem movimento."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/sparkline/sparkline.test.tsx",
+      "action": "criado",
+      "added": 127,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,127 @@\n+import { createRef } from 'react';\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+import { render, screen } from '@testing-library/react';\n+import userEvent from '@testing-library/user-event';\n+import { axe } from 'vitest-axe';\n+import { Sparkline } from './sparkline';\n+\n+const css = readFileSync(join(import.meta.dirname, 'sparkline.module.css'), 'utf8');\n+\n+function block(selector: string): string {\n+  const match = new RegExp(`\\\\${selector}\\\\s*\\\\{([^}]*)\\\\}`).exec(css);\n+  return match?.[1] ?? '';\n+}\n+\n+describe('Sparkline', () => {\n+  it('has no axe violations', async () => {\n+    const { container } = render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} />);\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('names the trend and the last value', () => {\n+    render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} />);\n+    expect(screen.getByRole('img', { name: 'Sessões: Alta, último valor 8' })).toBeInTheDocument();\n+  });\n+\n+  it('names a decrease and no change', () => {\n+    const { rerender } = render(<Sparkline label=\"Sessões\" data={[8, 5, 3]} />);\n+    expect(screen.getByRole('img', { name: 'Sessões: Queda, último valor 3' })).toBeInTheDocument();\n+    rerender(<Sparkline label=\"Sessões\" data={[4, 9, 4]} />);\n+    expect(\n+      screen.getByRole('img', { name: 'Sessões: Estável, último valor 4' }),\n+    ).toBeInTheDocument();\n+  });\n+\n+  it('formats the last value with formatValue', () => {\n+    const { rerender } = render(<Sparkline label=\"Sessões\" data={[1000, 1234.5]} />);\n+    expect(screen.getByRole('img', { name: /último valor 1\\.234,5$/ })).toBeInTheDocument();\n+    rerender(\n+      <Sparkline label=\"Sessões\" data={[1000, 1234.5]} formatValue={(v) => String(v) + ' ms'} />,\n+    );\n+    expect(screen.getByRole('img', { name: /último valor 1234\\.5 ms$/ })).toBeInTheDocument();\n+  });\n+\n+  it('accepts other labels', () => {\n+    render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} labels={{ increase: 'Up' }} />);\n+    expect(screen.getByRole('img', { name: 'Sessões: Up, último valor 8' })).toBeInTheDocument();\n+  });\n+\n+  it('lets the product name the chart', () => {\n+    render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} aria-label=\"Sessions trending up\" />);\n+    expect(screen.getByRole('img', { name: 'Sessions trending up' })).toBeInTheDocument();\n+  });\n+\n+  it('draws the line with the series color', () => {\n+    const { container, rerender } = render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} />);\n+    expect(container.querySelector('path[data-line]')).toHaveStyle({ stroke: 'var(--chart-1)' });\n+    expect(container.querySelector('[data-last]')).toHaveStyle({ stroke: 'var(--chart-1)' });\n+    rerender(<Sparkline label=\"Sessões\" data={[3, 5, 8]} colorSlot={3} />);\n+    expect(container.querySelector('path[data-line]')).toHaveStyle({ stroke: 'var(--chart-3)' });\n+    expect(container.querySelector('[data-last]')).toHaveStyle({ stroke: 'var(--chart-3)' });\n+  });\n+\n+  it('marks the last point', () => {\n+    const { container } = render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} />);\n+    expect(container.querySelector('[data-last]')).toHaveAttribute('d', 'M100,2h0');\n+  });\n+\n+  it('draws without axes or text', () => {\n+    const { container } = render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} />);\n+    expect(container.querySelector('text')).toBeNull();\n+    expect(container.querySelector('line')).toBeNull();\n+    expect(container.querySelector('g[aria-hidden]')).toBeNull();\n+  });\n+\n+  it('stretches to the container width', () => {\n+    const { container } = render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} />);\n+    const svg = container.querySelector('svg');\n+    expect(svg).toHaveAttribute('viewBox', '0 0 100 24');\n+    expect(svg).toHaveAttribute('preserveAspectRatio', 'none');\n+    expect(block('.root')).toContain('width: 100%');\n+  });\n+\n+  it('has no tab stop', async () => {\n+    const user = userEvent.setup();\n+    const { container } = render(<Sparkline label=\"Sessões\" data={[3, 5, 8]} />);\n+    expect(container.querySelector('[tabindex]')).toBeNull();\n+    await user.tab();\n+    expect(document.body).toHaveFocus();\n+  });\n+\n+  it('renders nothing without data', () => {\n+    const { container } = render(<Sparkline label=\"Sessões\" data={[]} />);\n+    expect(container).toBeEmptyDOMElement();\n+  });\n+\n+  it('passes className, style, data attributes and ref to the svg', () => {\n+    const ref = createRef<SVGSVGElement>();\n+    render(\n+      <Sparkline\n+        ref={ref}\n+        label=\"Sessões\"\n+        data={[3, 5, 8]}\n+        className=\"extra\"\n+        style={{ marginTop: '4px' }}\n+        data-testid=\"tendencia\"\n+      />,\n+    );\n+    const svg = screen.getByTestId('tendencia');\n+    expect(svg).toHaveClass('extra');\n+    expect(svg).toHaveStyle({ marginTop: '4px' });\n+    expect(svg).toHaveAttribute('role', 'img');\n+    expect(ref.current).toBe(svg);\n+  });\n+\n+  it('has no motion', () => {\n+    expect(css).not.toContain('transition');\n+    expect(css).not.toContain('animation');\n+  });\n+\n+  it('uses token measures and no series color in the stylesheet', () => {\n+    expect(css).not.toContain('--chart-');\n+    const widths = css.match(/stroke-width:[^;]*;/g) ?? [];\n+    expect(widths.length).toBeGreaterThan(0);\n+    for (const width of widths) expect(width).toContain('var(--space)');\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa o nome acessível, as cores, o último ponto, a ausência de eixos, a largura, o foco e o repasse de props do Sparkline."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/sparkline/sparkline.tsx",
+      "action": "criado",
+      "added": 54,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,54 @@\n+import { DEFAULT_CHART_LABELS } from '../chart-core/chart-core.constants';\n+import { defaultFormatValue } from '../chart-core/format.utils';\n+import { linePath } from '../chart-core/path.utils';\n+import { seriesColor } from '../chart-core/series.utils';\n+import {\n+  DEFAULT_SPARKLINE_SLOT,\n+  LAST_VALUE_TEXT,\n+  VIEWBOX_HEIGHT,\n+  VIEWBOX_WIDTH,\n+} from './sparkline.constants';\n+import styles from './sparkline.module.css';\n+import type { SparklineProps } from './sparkline.types';\n+import { directionOf, sparkPoints } from './sparkline.utils';\n+\n+export function Sparkline({\n+  data,\n+  label,\n+  colorSlot = DEFAULT_SPARKLINE_SLOT,\n+  formatValue,\n+  labels,\n+  className,\n+  ...rest\n+}: SparklineProps) {\n+  const texts = { ...DEFAULT_CHART_LABELS, ...labels };\n+  const format = formatValue ?? defaultFormatValue();\n+  const points = sparkPoints(data);\n+  const last = points.at(-1);\n+  const first = data[0];\n+  const lastValue = data.at(-1);\n+  if (last === undefined || first === undefined || lastValue === undefined) return null;\n+  const trend = texts[directionOf(lastValue - first)];\n+  const stroke = seriesColor(colorSlot);\n+\n+  return (\n+    <svg\n+      aria-label={`${label}: ${trend}, ${LAST_VALUE_TEXT} ${format(lastValue)}`}\n+      {...rest}\n+      role=\"img\"\n+      viewBox={`0 0 ${String(VIEWBOX_WIDTH)} ${String(VIEWBOX_HEIGHT)}`}\n+      preserveAspectRatio=\"none\"\n+      className={[styles.root, className].filter(Boolean).join(' ')}\n+    >\n+      <path data-line className={styles.line} d={linePath(points)} style={{ stroke }} />\n+      <path\n+        data-last\n+        className={styles.end}\n+        d={`M${String(last.x)},${String(last.y)}h0`}\n+        style={{ stroke }}\n+      />\n+    </svg>\n+  );\n+}\n+\n+export type { SparklineProps } from './sparkline.types';"
+      ],
+      "notes": [
+        "Cria o componente Sparkline: uma linha pequena com o último ponto marcado e um nome que resume a tendência e o último valor."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/sparkline/sparkline.types.ts",
+      "action": "criado",
+      "added": 15,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,15 @@\n+import type { ComponentPropsWithRef } from 'react';\n+import type { ChartLabels, ColorSlot } from '../chart-core/chart-core.types';\n+\n+export interface SparklineProps extends Omit<ComponentPropsWithRef<'svg'>, 'children' | 'role'> {\n+  /** Valores da série, na ordem em que aparecem; sem valores, nada é desenhado. */\n+  data: readonly number[];\n+  /** O que a série mede; abre o nome acessível, seguido da tendência e do último valor. */\n+  label: string;\n+  /** Posição da cor na paleta, de 1 a 8; o padrão é 1. */\n+  colorSlot?: ColorSlot;\n+  /** Formata o último valor no nome acessível; o padrão é `Intl.NumberFormat('pt-BR')`. */\n+  formatValue?: (v: number) => string;\n+  /** Textos de alta, queda e estável, para traduzir ou trocar. Um `aria-label` do produto substitui o nome inteiro. */\n+  labels?: Partial<ChartLabels>;\n+}"
+      ],
+      "notes": [
+        "Declara as props do Sparkline: dados, rótulo, posição de cor, formatação e textos."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/sparkline/sparkline.utils.test.ts",
+      "action": "criado",
+      "added": 31,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,31 @@\n+import { directionOf, sparkPoints } from './sparkline.utils';\n+\n+describe('sparkPoints', () => {\n+  it('spreads the points across the width', () => {\n+    expect(sparkPoints([0, 10])).toEqual([\n+      { x: 0, y: 22 },\n+      { x: 100, y: 2 },\n+    ]);\n+    expect(sparkPoints([0, 5, 10])[1]).toEqual({ x: 50, y: 12 });\n+  });\n+\n+  it('draws a flat line for equal values', () => {\n+    expect(sparkPoints([4, 4, 4]).map((point) => point.y)).toEqual([12, 12, 12]);\n+  });\n+\n+  it('centers a single point', () => {\n+    expect(sparkPoints([7])).toEqual([{ x: 50, y: 12 }]);\n+  });\n+\n+  it('returns no points without data', () => {\n+    expect(sparkPoints([])).toEqual([]);\n+  });\n+});\n+\n+describe('directionOf', () => {\n+  it('gives the direction of a change', () => {\n+    expect(directionOf(2)).toBe('increase');\n+    expect(directionOf(-0.5)).toBe('decrease');\n+    expect(directionOf(0)).toBe('noChange');\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa o cálculo dos pontos da linha e a direção de uma variação."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/sparkline/sparkline.utils.ts",
+      "action": "criado",
+      "added": 25,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,25 @@\n+import { VIEWBOX_HEIGHT, VIEWBOX_PADDING, VIEWBOX_WIDTH } from './sparkline.constants';\n+\n+export type TrendDirection = 'increase' | 'decrease' | 'noChange';\n+\n+/** Direção de uma variação: positiva é alta, negativa é queda, zero é estável. */\n+export function directionOf(change: number): TrendDirection {\n+  if (change > 0) return 'increase';\n+  if (change < 0) return 'decrease';\n+  return 'noChange';\n+}\n+\n+/** Pontos da linha no `viewBox`: valores espalhados na largura e na altura, com margem. */\n+export function sparkPoints(data: readonly number[]): { x: number; y: number }[] {\n+  const count = data.length;\n+  const min = Math.min(...data);\n+  const max = Math.max(...data);\n+  const drawable = VIEWBOX_HEIGHT - 2 * VIEWBOX_PADDING;\n+  return data.map((value, index) => ({\n+    x: count === 1 ? VIEWBOX_WIDTH / 2 : (index * VIEWBOX_WIDTH) / (count - 1),\n+    y:\n+      max === min\n+        ? VIEWBOX_HEIGHT / 2\n+        : VIEWBOX_HEIGHT - VIEWBOX_PADDING - ((value - min) / (max - min)) * drawable,\n+  }));\n+}"
+      ],
+      "notes": [
+        "Cria as funções que calculam os pontos da linha e dizem se a variação é alta, queda ou estável."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/stat-card/stat-card.constants.ts",
+      "action": "criado",
+      "added": 14,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,14 @@\n+import { TrendingDown, TrendingUp } from 'lucide-react';\n+import { createIcon } from '../icons/icon';\n+import { MinusIcon } from '../icons/interface-icons';\n+import type { TrendDirection } from '../sparkline/sparkline.utils';\n+\n+// Só o cartão usa estes dois ícones; por isso não entram em `src/icons/index.ts`.\n+const TrendUpIcon = createIcon(TrendingUp, 'TrendUpIcon');\n+const TrendDownIcon = createIcon(TrendingDown, 'TrendDownIcon');\n+\n+export const DELTA_ICONS: Record<TrendDirection, typeof MinusIcon> = {\n+  increase: TrendUpIcon,\n+  decrease: TrendDownIcon,\n+  noChange: MinusIcon,\n+};"
+      ],
+      "notes": [
+        "Liga cada direção de variação a um ícone, com dois ícones internos de alta e queda."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/stat-card/stat-card.module.css",
+      "action": "criado",
+      "added": 47,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,47 @@\n+.root {\n+  display: grid;\n+  gap: var(--s2);\n+  min-width: 0;\n+  padding: var(--s5);\n+  border: calc(var(--space) / 4) solid var(--border);\n+  border-radius: var(--radius-lg);\n+  background: var(--surface);\n+  box-shadow: var(--shadow-sm);\n+  color: var(--text);\n+  font-family: var(--font-body);\n+}\n+\n+.label {\n+  margin: 0;\n+  color: var(--text-muted);\n+  font-size: var(--font-size-sm);\n+  font-weight: var(--font-weight-semibold);\n+}\n+\n+.value {\n+  margin: 0;\n+  color: var(--text);\n+  font-family: var(--font-display);\n+  font-size: var(--font-size-xxl);\n+  font-weight: var(--font-weight-bold);\n+  line-height: var(--line-height-tight);\n+  font-variant-numeric: tabular-nums;\n+  overflow-wrap: anywhere;\n+}\n+\n+.delta {\n+  display: inline-flex;\n+  align-items: center;\n+  gap: var(--s1);\n+  margin: 0;\n+  color: var(--text-muted);\n+  font-size: var(--font-size-sm);\n+}\n+\n+.icon {\n+  flex: none;\n+}\n+\n+.root .trend {\n+  height: calc(var(--space) * 8);\n+}"
+      ],
+      "notes": [
+        "Estiliza o cartão com borda, sombra e textos só com tokens, com a variação em cor de texto suave e sem movimento."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/stat-card/stat-card.test.tsx",
+      "action": "criado",
+      "added": 148,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,148 @@\n+import { createRef } from 'react';\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+import { render, screen } from '@testing-library/react';\n+import userEvent from '@testing-library/user-event';\n+import { axe } from 'vitest-axe';\n+import { StatCard } from './stat-card';\n+\n+const css = readFileSync(join(import.meta.dirname, 'stat-card.module.css'), 'utf8');\n+\n+function block(selector: string): string {\n+  const match = new RegExp(`\\\\${selector}\\\\s*\\\\{([^}]*)\\\\}`).exec(css);\n+  return match?.[1] ?? '';\n+}\n+\n+describe('StatCard', () => {\n+  it('has no axe violations', async () => {\n+    const { container } = render(\n+      <StatCard label=\"Sessões\" value={1234} delta={12} trend={[3, 5, 8]} />,\n+    );\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('shows the label and the formatted value', () => {\n+    render(<StatCard label=\"Sessões\" value={1234} />);\n+    expect(screen.getByText('Sessões')).toBeInTheDocument();\n+    expect(screen.getByText('1.234')).toBeInTheDocument();\n+  });\n+\n+  it('shows an increase with an icon and the direction text', () => {\n+    const { container } = render(<StatCard label=\"Sessões\" value={1234} delta={12} />);\n+    expect(screen.getByText('Alta 12')).toBeInTheDocument();\n+    const icon = container.querySelector('[data-direction=\"increase\"] svg.lucide-trending-up');\n+    expect(icon).toHaveAttribute('aria-hidden', 'true');\n+  });\n+\n+  it('shows a decrease with an icon and the direction text', () => {\n+    const { container } = render(<StatCard label=\"Sessões\" value={1234} delta={-3} />);\n+    expect(screen.getByText('Queda 3')).toBeInTheDocument();\n+    expect(\n+      container.querySelector('[data-direction=\"decrease\"] svg.lucide-trending-down'),\n+    ).not.toBeNull();\n+  });\n+\n+  it('shows no change with an icon and the direction text', () => {\n+    const { container } = render(<StatCard label=\"Sessões\" value={1234} delta={0} />);\n+    expect(screen.getByText('Estável')).toBeInTheDocument();\n+    expect(container.querySelector('[data-direction=\"noChange\"] svg.lucide-minus')).not.toBeNull();\n+  });\n+\n+  it('hides the variation without delta', () => {\n+    const { container } = render(<StatCard label=\"Sessões\" value={1234} />);\n+    expect(container.querySelector('[data-direction]')).toBeNull();\n+  });\n+\n+  it('formats the delta with formatDelta or formatValue', () => {\n+    const { rerender } = render(\n+      <StatCard\n+        label=\"Sessões\"\n+        value={1234}\n+        delta={12.5}\n+        formatDelta={(v) => new Intl.NumberFormat('pt-BR').format(v) + '%'}\n+      />,\n+    );\n+    expect(screen.getByText('Alta 12,5%')).toBeInTheDocument();\n+    rerender(\n+      <StatCard label=\"Sessões\" value={3} delta={-1} formatValue={(v) => String(v) + ' h'} />,\n+    );\n+    expect(screen.getByText('3 h')).toBeInTheDocument();\n+    expect(screen.getByText('Queda 1 h')).toBeInTheDocument();\n+  });\n+\n+  it('accepts other labels', () => {\n+    const { rerender } = render(\n+      <StatCard\n+        label=\"Sessões\"\n+        value={1}\n+        delta={12}\n+        labels={{ increase: 'Up', noChange: 'Flat' }}\n+      />,\n+    );\n+    expect(screen.getByText('Up 12')).toBeInTheDocument();\n+    rerender(\n+      <StatCard\n+        label=\"Sessões\"\n+        value={1}\n+        delta={0}\n+        labels={{ increase: 'Up', noChange: 'Flat' }}\n+      />,\n+    );\n+    expect(screen.getByText('Flat')).toBeInTheDocument();\n+  });\n+\n+  it('shows the sparkline of the trend', () => {\n+    const { rerender } = render(<StatCard label=\"Sessões\" value={1234} trend={[3, 5, 8]} />);\n+    expect(screen.getByRole('img', { name: 'Sessões: Alta, último valor 8' })).toBeInTheDocument();\n+    rerender(<StatCard label=\"Sessões\" value={1234} />);\n+    expect(screen.queryByRole('img')).toBeNull();\n+  });\n+\n+  it('has no tab stop', async () => {\n+    const user = userEvent.setup();\n+    const { container } = render(\n+      <StatCard label=\"Sessões\" value={1234} delta={12} trend={[3, 5, 8]} />,\n+    );\n+    expect(container.querySelector('[tabindex]')).toBeNull();\n+    await user.tab();\n+    expect(document.body).toHaveFocus();\n+  });\n+\n+  it('never relies on status colors', () => {\n+    for (const token of ['--success', '--danger', '--warning', '--info']) {\n+      expect(css).not.toContain(token);\n+    }\n+    expect(block('.delta')).toContain('color: var(--text-muted)');\n+  });\n+\n+  it('passes className, style, data attributes and ref to the root', () => {\n+    const ref = createRef<HTMLDivElement>();\n+    render(\n+      <StatCard\n+        ref={ref}\n+        label=\"Sessões\"\n+        value={1}\n+        className=\"extra\"\n+        style={{ marginTop: '4px' }}\n+        data-testid=\"cartao\"\n+      />,\n+    );\n+    const root = screen.getByTestId('cartao');\n+    expect(root.tagName).toBe('DIV');\n+    expect(root).toHaveClass('extra');\n+    expect(root).toHaveStyle({ marginTop: '4px' });\n+    expect(ref.current).toBe(root);\n+  });\n+\n+  it('has no motion', () => {\n+    expect(css).not.toContain('transition');\n+    expect(css).not.toContain('animation');\n+  });\n+\n+  it('colors text only with text tokens', () => {\n+    expect(css).not.toContain('--chart-');\n+    const colors = [...css.matchAll(/(?<![-\\w])color:\\s*([^;]*);/g)].map((m) => m[1]);\n+    expect(colors.length).toBeGreaterThan(0);\n+    for (const color of colors) expect(['var(--text)', 'var(--text-muted)']).toContain(color);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa o cartão com alta, queda e estável, os formatos, os textos trocados, a tendência, o foco e o uso só de cores de texto."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/stat-card/stat-card.tsx",
+      "action": "criado",
+      "added": 48,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,48 @@\n+import { DEFAULT_CHART_LABELS } from '../chart-core/chart-core.constants';\n+import { defaultFormatValue } from '../chart-core/format.utils';\n+import { Sparkline } from '../sparkline/sparkline';\n+import { DELTA_ICONS } from './stat-card.constants';\n+import styles from './stat-card.module.css';\n+import type { StatCardProps } from './stat-card.types';\n+import { describeDelta } from './stat-card.utils';\n+\n+export function StatCard({\n+  label,\n+  value,\n+  delta,\n+  trend,\n+  formatValue,\n+  formatDelta,\n+  labels,\n+  className,\n+  ...rest\n+}: StatCardProps) {\n+  const texts = { ...DEFAULT_CHART_LABELS, ...labels };\n+  const format = formatValue ?? defaultFormatValue();\n+  const change = delta === undefined ? null : describeDelta(delta, texts, formatDelta ?? format);\n+  const Icon = change ? DELTA_ICONS[change.direction] : null;\n+\n+  return (\n+    <div {...rest} className={[styles.root, className].filter(Boolean).join(' ')}>\n+      <p className={styles.label}>{label}</p>\n+      <p className={styles.value}>{format(value)}</p>\n+      {change && Icon ? (\n+        <p className={styles.delta} data-direction={change.direction}>\n+          <Icon size={16} className={styles.icon} />\n+          <span>{change.text}</span>\n+        </p>\n+      ) : null}\n+      {trend && trend.length > 0 ? (\n+        <Sparkline\n+          className={styles.trend}\n+          data={trend}\n+          label={label}\n+          formatValue={format}\n+          labels={labels}\n+        />\n+      ) : null}\n+    </div>\n+  );\n+}\n+\n+export type { StatCardProps } from './stat-card.types';"
+      ],
+      "notes": [
+        "Cria o componente StatCard com rótulo, valor, variação em ícone e palavra e a linha de tendência opcional."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/stat-card/stat-card.types.ts",
+      "action": "criado",
+      "added": 19,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,19 @@\n+import type { ComponentPropsWithRef } from 'react';\n+import type { ChartLabels } from '../chart-core/chart-core.types';\n+\n+export interface StatCardProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {\n+  /** O que o número mede. */\n+  label: string;\n+  /** Valor principal, formatado com `formatValue`. */\n+  value: number;\n+  /** Variação já calculada pelo produto: positiva, negativa ou zero; sem ela, a variação some. */\n+  delta?: number;\n+  /** Série do `Sparkline`, que usa o `label` do cartão como nome. */\n+  trend?: readonly number[];\n+  /** Formata o valor; o padrão é `Intl.NumberFormat('pt-BR')`. */\n+  formatValue?: (v: number) => string;\n+  /** Formata o valor absoluto da variação; o padrão é o `formatValue`. */\n+  formatDelta?: (v: number) => string;\n+  /** Textos de alta, queda e estável, para traduzir ou trocar. */\n+  labels?: Partial<ChartLabels>;\n+}"
+      ],
+      "notes": [
+        "Declara as props do StatCard: rótulo, valor, variação, tendência, formatos e textos."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/stat-card/stat-card.utils.ts",
+      "action": "criado",
+      "added": 13,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,13 @@\n+import type { ChartLabels } from '../chart-core/chart-core.types';\n+import { directionOf, type TrendDirection } from '../sparkline/sparkline.utils';\n+\n+/** Texto e direção da variação; a direção sempre aparece em palavra (RN-04). */\n+export function describeDelta(\n+  delta: number,\n+  texts: ChartLabels,\n+  formatDelta: (v: number) => string,\n+): { direction: TrendDirection; text: string } {\n+  const direction = directionOf(delta);\n+  if (direction === 'noChange') return { direction, text: texts.noChange };\n+  return { direction, text: `${texts[direction]} ${formatDelta(Math.abs(delta))}` };\n+}"
+      ],
+      "notes": [
+        "Monta o texto e a direção da variação, sempre com a direção em palavra."
+      ],
+      "before": false
+    }
+  ]
+}

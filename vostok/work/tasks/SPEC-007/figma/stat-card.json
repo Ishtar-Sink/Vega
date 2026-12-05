@@ -1,0 +1,10 @@
+{
+  "name": "StatCard",
+  "id": "46:354",
+  "type": "COMPONENT",
+  "secao": "Gráficos",
+  "description": "@ishtar-sink/vega · StatCard\nsrc/stat-card/",
+  "variants": [],
+  "unbound": 0,
+  "assinatura": "afe86bcb"
+}

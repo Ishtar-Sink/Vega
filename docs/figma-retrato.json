@@ -106,6 +106,18 @@
       "assinatura": "91a482c4"
     },
     {
+      "nome": "ChartLegend",
+      "no": "45:350",
+      "variantes": 1,
+      "assinatura": "81b9ea81"
+    },
+    {
+      "nome": "ChartTooltip",
+      "no": "45:335",
+      "variantes": 1,
+      "assinatura": "4ff4ad50"
+    },
+    {
       "nome": "CheckIcon",
       "no": "13:372",
       "variantes": 3,
@@ -452,6 +464,18 @@
       "no": "32:203",
       "variantes": 1,
       "assinatura": "b36e4125"
+    },
+    {
+      "nome": "Sparkline",
+      "no": "46:348",
+      "variantes": 1,
+      "assinatura": "e679ed94"
+    },
+    {
+      "nome": "StatCard",
+      "no": "46:354",
+      "variantes": 1,
+      "assinatura": "afe86bcb"
     },
     {
       "nome": "SunIcon",

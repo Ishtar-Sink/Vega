@@ -1,0 +1,141 @@
+{
+  "base": "08e1b2395cf29d09589e05b98fe1233844339442",
+  "frozen": true,
+  "reason": null,
+  "added": 661,
+  "removed": 0,
+  "files": [
+    {
+      "path": "docs/figma-retrato.json",
+      "action": "alterado",
+      "added": 24,
+      "removed": 0,
+      "hunks": [
+        "@@ -105,6 +105,18 @@\n       \"variantes\": 28,\n       \"assinatura\": \"91a482c4\"\n     },\n+    {\n+      \"nome\": \"ChartLegend\",\n+      \"no\": \"45:350\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"81b9ea81\"\n+    },\n+    {\n+      \"nome\": \"ChartTooltip\",\n+      \"no\": \"45:335\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"4ff4ad50\"\n+    },\n     {\n       \"nome\": \"CheckIcon\",\n       \"no\": \"13:372\",",
+        "@@ -453,6 +465,18 @@\n       \"variantes\": 1,\n       \"assinatura\": \"b36e4125\"\n     },\n+    {\n+      \"nome\": \"Sparkline\",\n+      \"no\": \"46:348\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"e679ed94\"\n+    },\n+    {\n+      \"nome\": \"StatCard\",\n+      \"no\": \"46:354\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"afe86bcb\"\n+    },\n     {\n       \"nome\": \"SunIcon\",\n       \"no\": \"13:610\","
+      ],
+      "notes": [
+        "Inclui no retrato do Figma as entradas do ChartLegend e do ChartTooltip, na posição certa da lista.",
+        null
+      ],
+      "before": false
+    },
+    {
+      "path": "docs/figma.md",
+      "action": "alterado",
+      "added": 4,
+      "removed": 0,
+      "hunks": [
+        "@@ -105,6 +105,10 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d\n | BrandLogo | 3 | 34:550 | em dia |\n | ItemSwatch | 3 | 34:554 | em dia |\n | Prose | 3 | 34:574 | em dia |\n+| ChartTooltip | 5 | 45:335 | em dia |\n+| ChartLegend | 5 | 45:350 | em dia |\n+| Sparkline | 5 | 46:348 | em dia |\n+| StatCard | 5 | 46:354 | em dia |\n \n ## Do Figma para o código\n "
+      ],
+      "notes": [
+        null
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-legend/chart-legend.module.css",
+      "action": "criado",
+      "added": 58,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,58 @@\n+.root {\n+  display: flex;\n+  flex-wrap: wrap;\n+  gap: var(--s2) var(--s4);\n+  margin: 0;\n+  padding: 0;\n+  list-style: none;\n+  font-family: var(--font-body);\n+  font-size: var(--font-size-sm);\n+}\n+\n+.item {\n+  display: inline-flex;\n+  align-items: center;\n+  gap: var(--s2);\n+  padding: var(--s1) var(--s2);\n+  border: 0;\n+  border-radius: var(--radius-sm);\n+  background: none;\n+  color: var(--text);\n+  font: inherit;\n+  cursor: pointer;\n+  transition: background-color var(--motion-fast) var(--motion-ease-standard);\n+}\n+\n+.item:hover {\n+  background: var(--surface-hover);\n+}\n+\n+.item:focus-visible {\n+  outline: calc(var(--space) / 2) solid var(--primary);\n+  outline-offset: calc(var(--space) / 2);\n+}\n+\n+.swatch {\n+  flex: none;\n+  width: calc(var(--space) * 3);\n+  height: calc(var(--space) * 3);\n+  border: calc(var(--space) / 2) solid var(--swatch);\n+  border-radius: var(--radius-pill);\n+  background: var(--swatch);\n+  transition: background-color var(--motion-fast) var(--motion-ease-standard);\n+}\n+\n+.item[aria-pressed='false'] {\n+  color: var(--text-muted);\n+}\n+\n+.item[aria-pressed='false'] .swatch {\n+  background: none;\n+}\n+\n+@media (prefers-reduced-motion: reduce) {\n+  .item,\n+  .swatch {\n+    transition: none;\n+  }\n+}"
+      ],
+      "notes": [
+        "Estiliza os itens da legenda só com tokens, com a amostra vazada e o texto apagado quando a série está desligada."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-legend/chart-legend.test.tsx",
+      "action": "criado",
+      "added": 206,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,206 @@\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+import { createRef, useState } from 'react';\n+import { render, screen, within } from '@testing-library/react';\n+import userEvent from '@testing-library/user-event';\n+import { axe } from 'vitest-axe';\n+import type { ChartLabels, ChartSeries } from '../chart-core/chart-core.types';\n+import { ChartLegend } from './chart-legend';\n+\n+const css = readFileSync(join(import.meta.dirname, 'chart-legend.module.css'), 'utf8');\n+\n+const SERIES: ChartSeries[] = [\n+  { key: 'leitura', name: 'Leitura' },\n+  { key: 'escrita', name: 'Escrita' },\n+  { key: 'revisao', name: 'Revisão' },\n+];\n+\n+const MANY: ChartSeries[] = Array.from({ length: 10 }, (_, i) => ({\n+  key: `s${String(i + 1)}`,\n+  name: `Série ${String(i + 1)}`,\n+}));\n+\n+function Harness({\n+  series = SERIES,\n+  labels,\n+}: {\n+  series?: ChartSeries[];\n+  labels?: Partial<ChartLabels>;\n+}) {\n+  const [hidden, setHidden] = useState<readonly string[]>([]);\n+  return (\n+    <ChartLegend\n+      series={series}\n+      labels={labels}\n+      hiddenKeys={hidden}\n+      onToggle={(keys) => {\n+        setHidden((h) =>\n+          keys.every((k) => h.includes(k)) ? h.filter((k) => !keys.includes(k)) : [...h, ...keys],\n+        );\n+      }}\n+    />\n+  );\n+}\n+\n+const swatchOf = (button: HTMLElement) => button.querySelector<HTMLElement>('[data-swatch]');\n+\n+describe('ChartLegend', () => {\n+  it('has no axe violations', async () => {\n+    const user = userEvent.setup();\n+    const { container } = render(<Harness />);\n+    await user.click(screen.getByRole('button', { name: 'Revisão' }));\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('lists every series with its color and name', () => {\n+    render(<Harness />);\n+    const list = screen.getByRole('list', { name: 'Legenda' });\n+    const buttons = within(list).getAllByRole('button');\n+    expect(buttons.map((b) => b.textContent)).toEqual(['Leitura', 'Escrita', 'Revisão']);\n+    ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)'].forEach((color, i) => {\n+      const button = buttons[i];\n+      expect(button && swatchOf(button)?.style.getPropertyValue('--swatch')).toBe(color);\n+    });\n+  });\n+\n+  it('toggles a series on click and announces it with aria-pressed', async () => {\n+    const user = userEvent.setup();\n+    render(<Harness />);\n+    screen.getAllByRole('button').forEach((b) => {\n+      expect(b).toHaveAttribute('aria-pressed', 'true');\n+    });\n+    const escrita = screen.getByRole('button', { name: 'Escrita' });\n+    await user.click(escrita);\n+    expect(escrita).toHaveAttribute('aria-pressed', 'false');\n+    await user.click(escrita);\n+    expect(escrita).toHaveAttribute('aria-pressed', 'true');\n+  });\n+\n+  it('toggles a series with the keyboard', async () => {\n+    const user = userEvent.setup();\n+    render(<Harness />);\n+    await user.tab();\n+    const leitura = screen.getByRole('button', { name: 'Leitura' });\n+    expect(leitura).toHaveFocus();\n+    await user.keyboard('{Enter}');\n+    expect(leitura).toHaveAttribute('aria-pressed', 'false');\n+    await user.tab();\n+    const escrita = screen.getByRole('button', { name: 'Escrita' });\n+    expect(escrita).toHaveFocus();\n+    await user.keyboard(' ');\n+    expect(escrita).toHaveAttribute('aria-pressed', 'false');\n+    await user.keyboard(' ');\n+    expect(escrita).toHaveAttribute('aria-pressed', 'true');\n+  });\n+\n+  it('keeps the other colors when a series is hidden', async () => {\n+    const user = userEvent.setup();\n+    render(<Harness />);\n+    await user.click(screen.getByRole('button', { name: 'Leitura' }));\n+    const colors = ['Escrita', 'Revisão'].map((name) =>\n+      swatchOf(screen.getByRole('button', { name }))?.style.getPropertyValue('--swatch'),\n+    );\n+    expect(colors).toEqual(['var(--chart-2)', 'var(--chart-3)']);\n+  });\n+\n+  it('calls onToggle with the keys of the item', async () => {\n+    const user = userEvent.setup();\n+    const onToggle = vi.fn();\n+    render(<ChartLegend series={SERIES} hiddenKeys={[]} onToggle={onToggle} />);\n+    await user.click(screen.getByRole('button', { name: 'Escrita' }));\n+    expect(onToggle).toHaveBeenCalledWith(['escrita']);\n+  });\n+\n+  it('groups the overflow in Outros and toggles all of its keys', async () => {\n+    const user = userEvent.setup();\n+    const onToggle = vi.fn();\n+    const { rerender } = render(<ChartLegend series={MANY} hiddenKeys={[]} onToggle={onToggle} />);\n+    expect(screen.getAllByRole('button')).toHaveLength(9);\n+    const others = screen.getByRole('button', { name: 'Outros' });\n+    expect(swatchOf(others)?.style.getPropertyValue('--swatch')).toBe('var(--border-strong)');\n+    await user.click(others);\n+    expect(onToggle).toHaveBeenCalledWith(['s9', 's10']);\n+    rerender(<ChartLegend series={MANY} hiddenKeys={['s9', 's10']} onToggle={onToggle} />);\n+    expect(screen.getByRole('button', { name: 'Outros' })).toHaveAttribute('aria-pressed', 'false');\n+  });\n+\n+  it('respects a fixed color slot', () => {\n+    const series = [\n+      { key: 'a', name: 'A' },\n+      { key: 'b', name: 'B', colorSlot: 1 as const },\n+    ];\n+    render(<ChartLegend series={series} hiddenKeys={[]} onToggle={() => undefined} />);\n+    expect(\n+      swatchOf(screen.getByRole('button', { name: 'A' }))?.style.getPropertyValue('--swatch'),\n+    ).toBe('var(--chart-2)');\n+    expect(\n+      swatchOf(screen.getByRole('button', { name: 'B' }))?.style.getPropertyValue('--swatch'),\n+    ).toBe('var(--chart-1)');\n+  });\n+\n+  it('accepts other labels', () => {\n+    render(\n+      <ChartLegend\n+        series={MANY}\n+        hiddenKeys={[]}\n+        onToggle={() => undefined}\n+        labels={{ legend: 'Legend', others: 'Others' }}\n+      />,\n+    );\n+    expect(screen.getByRole('list', { name: 'Legend' })).toBeInTheDocument();\n+    expect(screen.getByRole('button', { name: 'Others' })).toBeInTheDocument();\n+  });\n+\n+  it('shows a hidden series with a hollow swatch and muted text', () => {\n+    expect(css).toMatch(/\\[aria-pressed='false'\\]\\s*\\{[^}]*color:\\s*var\\(--text-muted\\)/);\n+    expect(css).toMatch(/\\[aria-pressed='false'\\]\\s*\\.swatch\\s*\\{[^}]*background:\\s*none/);\n+  });\n+\n+  it('shows the focus ring', () => {\n+    expect(css).toMatch(/\\.item:focus-visible\\s*\\{[^}]*outline:[^;]*var\\(--primary\\)/);\n+  });\n+\n+  it('passes className, style, data attributes and ref to the list', () => {\n+    const ref = createRef<HTMLUListElement>();\n+    render(\n+      <ChartLegend\n+        ref={ref}\n+        className=\"extra\"\n+        style={{ marginTop: '4px' }}\n+        data-testid=\"legenda\"\n+        series={SERIES}\n+        hiddenKeys={[]}\n+        onToggle={() => undefined}\n+      />,\n+    );\n+    const list = screen.getByTestId('legenda');\n+    expect(list).toBe(ref.current);\n+    expect(list.tagName).toBe('UL');\n+    expect(list).toHaveClass('extra');\n+    expect(list).toHaveStyle({ marginTop: '4px' });\n+  });\n+\n+  it('animates only with motion tokens and stops with reduced motion', () => {\n+    const outside = css.replace(/@media[^{]*\\{[\\s\\S]*\\}\\s*$/, '');\n+    const transitions = outside.match(/transition:[^;]*;/g) ?? [];\n+    expect(transitions.length).toBeGreaterThan(0);\n+    transitions.forEach((t) => {\n+      expect(t).toContain('var(--motion-');\n+    });\n+    expect(css).toMatch(\n+      /@media \\(prefers-reduced-motion: reduce\\)\\s*\\{[^}]*\\{[^}]*transition:\\s*none/,\n+    );\n+  });\n+\n+  it('colors text only with text tokens', () => {\n+    expect(css).not.toContain('--chart-');\n+    const colors = css.match(/(?<![-\\w])color:[^;]*;/g) ?? [];\n+    colors.forEach((c) => {\n+      expect(c).toMatch(/var\\(--text(-muted)?\\)/);\n+    });\n+    render(<Harness />);\n+    screen.getAllByRole('button').forEach((b) => {\n+      expect(b.getAttribute('style')).toBeNull();\n+    });\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa a legenda sozinha: cores, clique, teclado, estado pressionado, Outros, textos, foco e movimento."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-legend/chart-legend.tsx",
+      "action": "criado",
+      "added": 51,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,51 @@\n+import type { CSSProperties } from 'react';\n+import { DEFAULT_CHART_LABELS } from '../chart-core/chart-core.constants';\n+import { resolveSeries } from '../chart-core/series.utils';\n+import styles from './chart-legend.module.css';\n+import type { ChartLegendProps } from './chart-legend.types';\n+\n+export type { ChartLegendProps } from './chart-legend.types';\n+\n+/** Legenda de um gráfico: cada item liga e desliga uma série sem mudar a cor das demais. */\n+export function ChartLegend<K extends string>({\n+  series,\n+  hiddenKeys,\n+  onToggle,\n+  labels,\n+  className,\n+  ...rest\n+}: ChartLegendProps<K>) {\n+  const texts = { ...DEFAULT_CHART_LABELS, ...labels };\n+  // A cor vem da lista inteira, nunca das séries visíveis (RN-01).\n+  const { all } = resolveSeries(series, [], texts.others);\n+  const isVisible = (keys: readonly K[]) => !keys.every((k) => hiddenKeys.includes(k));\n+  return (\n+    <ul\n+      {...rest}\n+      aria-label={texts.legend}\n+      className={[styles.root, className].filter(Boolean).join(' ')}\n+    >\n+      {all.map((item) => (\n+        <li key={item.key}>\n+          <button\n+            type=\"button\"\n+            className={styles.item}\n+            aria-pressed={isVisible(item.keys)}\n+            data-series={item.key}\n+            onClick={() => {\n+              onToggle(item.keys);\n+            }}\n+          >\n+            <span\n+              data-swatch\n+              aria-hidden=\"true\"\n+              className={styles.swatch}\n+              style={{ '--swatch': item.color } as CSSProperties}\n+            />\n+            <span>{item.name}</span>\n+          </button>\n+        </li>\n+      ))}\n+    </ul>\n+  );\n+}"
+      ],
+      "notes": [
+        "Cria a legenda, uma lista de botões que ligam e desligam séries sem mudar a cor das outras."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-legend/chart-legend.types.ts",
+      "action": "criado",
+      "added": 19,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,19 @@\n+import type { ComponentPropsWithRef } from 'react';\n+import type { ChartLabels, ChartSeries } from '../chart-core/chart-core.types';\n+\n+export interface ChartLegendProps<K extends string = string> extends Omit<\n+  ComponentPropsWithRef<'ul'>,\n+  'children' | 'onToggle'\n+> {\n+  /** As séries do gráfico, na ordem das cores. */\n+  series: readonly ChartSeries<K>[];\n+  /** Chaves das séries desligadas. Quem guarda o estado é o `ChartFrame` ou o produto. */\n+  hiddenKeys: readonly K[];\n+  /**\n+   * Chamado ao ligar ou desligar um item, com as chaves que ele representa: uma série ou,\n+   * em \"Outros\", todas as excedentes.\n+   */\n+  onToggle: (keys: readonly K[]) => void;\n+  /** Textos para traduzir ou trocar (`legend` e `others`). */\n+  labels?: Partial<ChartLabels>;\n+}"
+      ],
+      "notes": [
+        "Define as props da legenda: séries, chaves desligadas, o aviso de clique e os textos."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-tooltip/chart-tooltip.module.css",
+      "action": "criado",
+      "added": 69,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,69 @@\n+.root {\n+  position: absolute;\n+  z-index: var(--z-popover);\n+  min-width: calc(var(--space) * 36);\n+  padding: var(--s2) var(--s3);\n+  border: calc(var(--space) / 4) solid var(--border);\n+  border-radius: var(--radius-md);\n+  background: var(--surface);\n+  box-shadow: var(--shadow-md);\n+  color: var(--text);\n+  font-family: var(--font-body);\n+  font-size: var(--font-size-sm);\n+  pointer-events: none;\n+  transform: translate(-50%, -100%);\n+  animation: chart-tooltip-in var(--motion-fast) var(--motion-ease-enter);\n+}\n+\n+.title {\n+  margin: 0 0 var(--s1);\n+  font-weight: var(--font-weight-semibold);\n+}\n+\n+.list {\n+  display: grid;\n+  gap: var(--s1);\n+  margin: 0;\n+  padding: 0;\n+  list-style: none;\n+}\n+\n+.item {\n+  display: flex;\n+  align-items: center;\n+  gap: var(--s2);\n+}\n+\n+.swatch {\n+  flex: none;\n+  width: calc(var(--space) * 2.5);\n+  height: calc(var(--space) * 2.5);\n+  border-radius: var(--radius-pill);\n+}\n+\n+.name {\n+  flex: 1;\n+  color: var(--text-muted);\n+}\n+\n+.value {\n+  color: var(--text);\n+  font-weight: var(--font-weight-semibold);\n+  font-variant-numeric: tabular-nums;\n+}\n+\n+@keyframes chart-tooltip-in {\n+  from {\n+    opacity: 0;\n+  }\n+\n+  to {\n+    opacity: 1;\n+  }\n+}\n+\n+@media (prefers-reduced-motion: reduce) {\n+  .root {\n+    animation: none;\n+  }\n+}"
+      ],
+      "notes": [
+        "Estiliza a caixa da dica só com tokens, com entrada suave e sem animação quando o movimento é reduzido."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-tooltip/chart-tooltip.test.tsx",
+      "action": "criado",
+      "added": 155,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,155 @@\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+import { createRef } from 'react';\n+import { render, screen, within } from '@testing-library/react';\n+import { axe } from 'vitest-axe';\n+import { DEFAULT_CHART_LABELS } from '../chart-core/chart-core.constants';\n+import { defaultFormatValue } from '../chart-core/format.utils';\n+import { resolveSeries } from '../chart-core/series.utils';\n+import { ChartTooltip } from './chart-tooltip';\n+\n+const css = readFileSync(join(import.meta.dirname, 'chart-tooltip.module.css'), 'utf8');\n+\n+const ITEMS = [\n+  { key: 'leitura', name: 'Leitura', color: 'var(--chart-1)', value: '1.234' },\n+  { key: 'escrita', name: 'Escrita', color: 'var(--chart-2)', value: '860' },\n+  { key: 'revisao', name: 'Revisão', color: 'var(--chart-3)', value: '312,5' },\n+];\n+\n+describe('ChartTooltip', () => {\n+  it('has no axe violations', async () => {\n+    const { container } = render(<ChartTooltip title=\"Ter\" items={ITEMS} x={120} y={40} />);\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('shows the category, the series and the values', () => {\n+    render(<ChartTooltip title=\"Ter\" items={ITEMS} x={120} y={40} />);\n+    const tooltip = screen.getByRole('tooltip');\n+    expect(tooltip).toHaveTextContent('Ter');\n+    const rows = within(tooltip).getAllByRole('listitem');\n+    expect(rows).toHaveLength(3);\n+    ['Leitura', 'Escrita', 'Revisão'].forEach((name, i) => {\n+      expect(rows[i]).toHaveTextContent(name);\n+    });\n+    ['1.234', '860', '312,5'].forEach((value, i) => {\n+      expect(rows[i]).toHaveTextContent(value);\n+    });\n+  });\n+\n+  it('shows values formatted by formatValue', () => {\n+    const format = defaultFormatValue();\n+    const items = [{ key: 'a', name: 'A', color: 'var(--chart-1)', value: format(1234.5) }];\n+    const { rerender } = render(<ChartTooltip title=\"Ter\" items={items} x={0} y={0} />);\n+    expect(screen.getByRole('tooltip')).toHaveTextContent('1.234,5');\n+    const formatValue = (v: number) => String(v) + ' min';\n+    const minutes = [{ key: 'a', name: 'A', color: 'var(--chart-1)', value: formatValue(42) }];\n+    rerender(<ChartTooltip title=\"Ter\" items={minutes} x={0} y={0} />);\n+    expect(screen.getByRole('tooltip')).toHaveTextContent('42 min');\n+  });\n+\n+  it('names the overflow series with labels', () => {\n+    const series = Array.from({ length: 10 }, (_, i) => ({\n+      key: `s${String(i + 1)}`,\n+      name: `S${String(i + 1)}`,\n+    }));\n+    const toItems = (others: string) =>\n+      resolveSeries(series, [], others).all.map((s) => ({\n+        key: s.key,\n+        name: s.name,\n+        color: s.color,\n+        value: '1',\n+      }));\n+    const { rerender } = render(<ChartTooltip title=\"Ter\" items={toItems('Others')} x={0} y={0} />);\n+    let rows = screen.getAllByRole('listitem');\n+    expect(rows[8]).toHaveTextContent('Others');\n+    expect(rows[8]?.querySelector<HTMLElement>('[data-swatch]')?.style.background).toBe(\n+      'var(--border-strong)',\n+    );\n+    rerender(<ChartTooltip title=\"Ter\" items={toItems(DEFAULT_CHART_LABELS.others)} x={0} y={0} />);\n+    rows = screen.getAllByRole('listitem');\n+    expect(rows[8]).toHaveTextContent('Outros');\n+  });\n+\n+  it('paints the swatch with the series color and hides it from assistive technology', () => {\n+    render(<ChartTooltip title=\"Ter\" items={ITEMS} x={0} y={0} />);\n+    const swatch = screen.getAllByRole('listitem')[0]?.querySelector<HTMLElement>('[data-swatch]');\n+    expect(swatch?.style.background).toBe('var(--chart-1)');\n+    expect(swatch).toHaveAttribute('aria-hidden', 'true');\n+  });\n+\n+  it('positions the tooltip at x and y', () => {\n+    render(<ChartTooltip title=\"Ter\" items={ITEMS} x={120} y={40} />);\n+    expect(screen.getByRole('tooltip')).toHaveStyle({ left: '120px', top: '40px' });\n+  });\n+\n+  it('uses the given id and generates one otherwise', () => {\n+    const { rerender } = render(<ChartTooltip id=\"dica\" title=\"Ter\" items={ITEMS} x={0} y={0} />);\n+    expect(screen.getByRole('tooltip')).toHaveAttribute('id', 'dica');\n+    rerender(<ChartTooltip title=\"Ter\" items={ITEMS} x={0} y={0} />);\n+    expect(screen.getByRole('tooltip').id).not.toBe('');\n+  });\n+\n+  it('describes the chart group through aria-describedby', () => {\n+    render(\n+      <div role=\"group\" aria-label=\"Sessões por dia\" aria-describedby=\"dica\">\n+        <ChartTooltip id=\"dica\" title=\"Ter\" items={ITEMS} x={0} y={0} />\n+      </div>,\n+    );\n+    expect(\n+      screen.getByRole('group', { name: 'Sessões por dia', description: /Ter/ }),\n+    ).toBeInTheDocument();\n+  });\n+\n+  it('has no focusable element', () => {\n+    render(<ChartTooltip title=\"Ter\" items={ITEMS} x={0} y={0} />);\n+    const tooltip = screen.getByRole('tooltip');\n+    expect(tooltip.querySelectorAll('button, a, [tabindex]')).toHaveLength(0);\n+  });\n+\n+  it('passes className, style, data attributes and ref to the tooltip', () => {\n+    const ref = createRef<HTMLDivElement>();\n+    render(\n+      <ChartTooltip\n+        ref={ref}\n+        className=\"extra\"\n+        style={{ marginTop: '4px' }}\n+        data-testid=\"dica\"\n+        title=\"Ter\"\n+        items={ITEMS}\n+        x={120}\n+        y={40}\n+      />,\n+    );\n+    const tooltip = screen.getByRole('tooltip');\n+    expect(tooltip).toBe(ref.current);\n+    expect(tooltip).toHaveAttribute('data-testid', 'dica');\n+    expect(tooltip).toHaveClass('extra');\n+    expect(tooltip).toHaveStyle({ marginTop: '4px', left: '120px', top: '40px' });\n+  });\n+\n+  it('animates only with motion tokens and stops with reduced motion', () => {\n+    const declarations = css.match(/(?:transition|animation):[^;]*;/g) ?? [];\n+    expect(declarations.length).toBeGreaterThan(0);\n+    declarations\n+      .filter((d) => !d.includes('none'))\n+      .forEach((d) => {\n+        expect(d).toContain('var(--motion-');\n+      });\n+    expect(css).toMatch(\n+      /@media \\(prefers-reduced-motion: reduce\\)\\s*\\{[^}]*\\{[^}]*animation:\\s*none/,\n+    );\n+  });\n+\n+  it('colors text only with text tokens', () => {\n+    expect(css).not.toContain('--chart-');\n+    const colors = css.match(/(?<![-\\w])color:[^;]*;/g) ?? [];\n+    colors.forEach((c) => {\n+      expect(c).toMatch(/var\\(--text(-muted)?\\)/);\n+    });\n+    render(<ChartTooltip title=\"Ter\" items={ITEMS} x={0} y={0} />);\n+    const tooltip = screen.getByRole('tooltip');\n+    tooltip.querySelectorAll<HTMLElement>('[data-name], [data-value], p').forEach((el) => {\n+      expect(el.style.color).toBe('');\n+    });\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa a dica sozinha: conteúdo, valores formatados, posição, id, acessibilidade, props nativas, movimento e cores de texto."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-tooltip/chart-tooltip.tsx",
+      "action": "criado",
+      "added": 48,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,48 @@\n+import { useId } from 'react';\n+import styles from './chart-tooltip.module.css';\n+import type { ChartTooltipProps } from './chart-tooltip.types';\n+\n+export type { ChartTooltipItem, ChartTooltipProps } from './chart-tooltip.types';\n+\n+/** Dica de um gráfico: a categoria e, por série, a cor, o nome e o valor. Só apresentação. */\n+export function ChartTooltip({\n+  title,\n+  items,\n+  x,\n+  y,\n+  id,\n+  className,\n+  style,\n+  ...rest\n+}: ChartTooltipProps) {\n+  const fallbackId = useId();\n+  return (\n+    <div\n+      {...rest}\n+      id={id ?? fallbackId}\n+      role=\"tooltip\"\n+      className={[styles.root, className].filter(Boolean).join(' ')}\n+      style={{ ...style, left: x, top: y }}\n+    >\n+      <p className={styles.title}>{title}</p>\n+      <ul className={styles.list}>\n+        {items.map((item) => (\n+          <li key={item.key} className={styles.item}>\n+            <span\n+              data-swatch\n+              aria-hidden=\"true\"\n+              className={styles.swatch}\n+              style={{ background: item.color }}\n+            />\n+            <span data-name className={styles.name}>\n+              {item.name}\n+            </span>\n+            <span data-value className={styles.value}>\n+              {item.value}\n+            </span>\n+          </li>\n+        ))}\n+      </ul>\n+    </div>\n+  );\n+}"
+      ],
+      "notes": [
+        "Cria o componente da dica, uma caixa com a categoria e a lista de séries com amostra, nome e valor."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-tooltip/chart-tooltip.types.ts",
+      "action": "criado",
+      "added": 27,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,27 @@\n+import type { ComponentPropsWithRef } from 'react';\n+\n+/** Linha da dica: uma série no ponto sob o cursor. */\n+export interface ChartTooltipItem {\n+  /** Identifica a linha. */\n+  key: string;\n+  /** Nome da série. */\n+  name: string;\n+  /** Cor da série, como `var(--chart-1)`. */\n+  color: string;\n+  /** Valor já formatado por `formatValue`. */\n+  value: string;\n+}\n+\n+export interface ChartTooltipProps extends Omit<\n+  ComponentPropsWithRef<'div'>,\n+  'title' | 'children'\n+> {\n+  /** A categoria do ponto, como o dia ou a hora. */\n+  title: string;\n+  /** As séries do ponto, com o valor já formatado. */\n+  items: readonly ChartTooltipItem[];\n+  /** Posição horizontal, em px, dentro do contêiner do gráfico (que tem `position: relative`). */\n+  x: number;\n+  /** Posição vertical, em px, dentro do contêiner do gráfico. */\n+  y: number;\n+}"
+      ],
+      "notes": [
+        "Define os tipos da dica: a linha de cada série e as props, com a categoria e a posição."
+      ],
+      "before": false
+    }
+  ]
+}

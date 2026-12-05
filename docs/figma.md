@@ -105,6 +105,10 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 | BrandLogo | 3 | 34:550 | em dia |
 | ItemSwatch | 3 | 34:554 | em dia |
 | Prose | 3 | 34:574 | em dia |
+| ChartTooltip | 5 | 45:335 | em dia |
+| ChartLegend | 5 | 45:350 | em dia |
+| Sparkline | 5 | 46:348 | em dia |
+| StatCard | 5 | 46:354 | em dia |
 
 ## Do Figma para o código
 

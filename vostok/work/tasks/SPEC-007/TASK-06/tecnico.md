@@ -2,7 +2,7 @@
 
 **Em uma frase**
 
-Cria os componentes `Sparkline` e `StatCard` em `src/`, com a variação por ícone e texto, e os monta na seção "Gráficos" do arquivo "Vega" no Figma, com a linha no mapa e a entrada no retrato.
+Cria os componentes `Sparkline` e `StatCard` em `src/`, com a variação por ícone e texto, e os monta na seção "Gráficos" do arquivo "Vega" no Figma, com a linha no mapa e a entrada no retrato. Feito: 34 testes passam nas duas pastas, e a checagem do Figma fecha com `componentes=2` e todas as contagens de falha em 0.
 
 **Como funciona**
 
@@ -35,6 +35,10 @@ Depois do código, os dois vão para a seção "Gráficos" do Figma, criada pela
 | Sem `transition` nem `animation` no CSS dos dois, e o teste de RNF-06 confere essa ausência | Animar a entrada da linha | Nada muda de estado nesses componentes; sem movimento, o RNF-06 se cumpre sem o bloco de movimento reduzido |
 | Espessuras do traço com `var(--space)` | Números soltos, como nos ícones | Mantém [project/code-style-02] e permite a checagem de medida literal |
 | Função de direção em `sparkline.utils.ts`, usada pelo cartão | Uma cópia em cada pasta | Uma regra só para alta, queda e estável |
+
+**Figma**
+
+O `Sparkline` é o componente 46:348 e o `StatCard` é o 46:354, com o ícone interno 46:351. A seção `Gráficos` foi ampliada para 1184 x 253 para caber os quatro componentes. O print `cartao-tendencia-figma.png` veio do `get_screenshot` da seção.
 
 **Riscos**
 

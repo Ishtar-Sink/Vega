@@ -1,0 +1,54 @@
+{
+  "src/sparkline/sparkline.constants.ts": {
+    "@@ -0,0 +1,5 @@": "Define as medidas do desenho da linha, a cor padrão e o texto fixo do último valor."
+  },
+  "src/sparkline/sparkline.module.css": {
+    "@@ -0,0 +1,22 @@": "Estiliza o gráfico de linha pequeno com a largura do contêiner, traço fino que não engrossa e ponto final redondo, só com tokens e sem movimento."
+  },
+  "src/sparkline/sparkline.test.tsx": {
+    "@@ -0,0 +1,127 @@": "Testa o nome acessível, as cores, o último ponto, a ausência de eixos, a largura, o foco e o repasse de props do Sparkline."
+  },
+  "src/sparkline/sparkline.tsx": {
+    "@@ -0,0 +1,54 @@": "Cria o componente Sparkline: uma linha pequena com o último ponto marcado e um nome que resume a tendência e o último valor."
+  },
+  "src/sparkline/sparkline.types.ts": {
+    "@@ -0,0 +1,15 @@": "Declara as props do Sparkline: dados, rótulo, posição de cor, formatação e textos."
+  },
+  "src/sparkline/sparkline.utils.test.ts": {
+    "@@ -0,0 +1,31 @@": "Testa o cálculo dos pontos da linha e a direção de uma variação."
+  },
+  "src/sparkline/sparkline.utils.ts": {
+    "@@ -0,0 +1,25 @@": "Cria as funções que calculam os pontos da linha e dizem se a variação é alta, queda ou estável."
+  },
+  "src/stat-card/stat-card.constants.ts": {
+    "@@ -0,0 +1,14 @@": "Liga cada direção de variação a um ícone, com dois ícones internos de alta e queda."
+  },
+  "src/stat-card/stat-card.module.css": {
+    "@@ -0,0 +1,47 @@": "Estiliza o cartão com borda, sombra e textos só com tokens, com a variação em cor de texto suave e sem movimento."
+  },
+  "src/stat-card/stat-card.test.tsx": {
+    "@@ -0,0 +1,148 @@": "Testa o cartão com alta, queda e estável, os formatos, os textos trocados, a tendência, o foco e o uso só de cores de texto."
+  },
+  "src/stat-card/stat-card.tsx": {
+    "@@ -0,0 +1,48 @@": "Cria o componente StatCard com rótulo, valor, variação em ícone e palavra e a linha de tendência opcional."
+  },
+  "src/stat-card/stat-card.types.ts": {
+    "@@ -0,0 +1,19 @@": "Declara as props do StatCard: rótulo, valor, variação, tendência, formatos e textos."
+  },
+  "src/stat-card/stat-card.utils.ts": {
+    "@@ -0,0 +1,13 @@": "Monta o texto e a direção da variação, sempre com a direção em palavra."
+  },
+  "vostok/work/tasks/SPEC-007/figma/sparkline.json": {
+    "@@ -0,0 +1,10 @@": "Guarda a leitura de volta do Sparkline no Figma, com id, descrição, valores soltos e assinatura."
+  },
+  "vostok/work/tasks/SPEC-007/figma/stat-card.json": {
+    "@@ -0,0 +1,10 @@": "Guarda a leitura de volta do StatCard no Figma, com id, descrição, valores soltos e assinatura."
+  },
+  "docs/figma.md": {
+    "@@ -105,6 +105,10 @@": "Acrescenta ao mapa as linhas dos componentes do lote 5: dica e legenda dos gráficos, Sparkline e StatCard."
+  },
+  "docs/figma-retrato.json": {
+    "@@ -105,6 +105,18 @@": "Acrescenta ao retrato as entradas dos componentes de gráficos do lote 5, em ordem alfabética.",
+    "@@ -453,6 +465,18 @@": "Acrescenta ao retrato as entradas do Sparkline e do StatCard, em ordem alfabética."
+  }
+}

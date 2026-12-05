@@ -109,8 +109,10 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 ## Do Figma para o código
 
 1. Copie o link do frame (botão direito › Copiar link).
-2. Envie o link no chat pedindo para criar uma spec a partir do desenho.
-3. O agente lê o frame, compara com os componentes e abre a spec em rascunho.
+2. Envie o link no chat pedindo para criar uma spec a partir do desenho. Sem link, peça para trazer as mudanças do Figma: o agente varre a biblioteca inteira.
+3. O agente lê o desenho, compara com os componentes, confirma com você as diferenças, abre a spec em rascunho e a refina junto com você (skill `figma-to-spec`).
+
+Na varredura, o agente compara cada componente da página "Fundamentos e componentes" com o retrato em `docs/figma-retrato.json` e lista os novos, os alterados e os apagados. O retrato guarda o nó, o número de variantes e uma assinatura da estrutura de cada componente; a tarefa que sincroniza um componente com o Figma o atualiza junto com este mapa.
 
 O agente lê o desenho com `get_design_context` e `get_screenshot` e compara com os componentes de `src/`. A spec em rascunho cita o link do frame, os componentes da Vega usados e o que difere do código: componente novo, variante nova ou token novo. Um elemento que não é instância de um componente do arquivo entra como candidato a componente novo. O desenho nunca muda o código direto: a spec segue o fluxo normal.
 

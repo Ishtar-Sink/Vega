@@ -1,0 +1,577 @@
+{
+  "arquivo": "Arzmo5h6QLuT1Yn2aokL5X",
+  "pagina": "0:1",
+  "gerado_em": "2026-12-05",
+  "componentes": [
+    {
+      "nome": "Accordion",
+      "no": "32:411",
+      "variantes": 4,
+      "assinatura": "d7b5d726"
+    },
+    {
+      "nome": "AlertTriangleIcon",
+      "no": "13:435",
+      "variantes": 3,
+      "assinatura": "08d1c065"
+    },
+    {
+      "nome": "AppShell",
+      "no": "33:330",
+      "variantes": 1,
+      "assinatura": "05f9c159"
+    },
+    {
+      "nome": "ArrowLeftIcon",
+      "no": "13:198",
+      "variantes": 3,
+      "assinatura": "8f67ad4f"
+    },
+    {
+      "nome": "Autocomplete",
+      "no": "27:222",
+      "variantes": 5,
+      "assinatura": "6b5d68ed"
+    },
+    {
+      "nome": "Badge",
+      "no": "19:54",
+      "variantes": 7,
+      "assinatura": "573d7a24"
+    },
+    {
+      "nome": "BookOpenIcon",
+      "no": "13:40",
+      "variantes": 3,
+      "assinatura": "98599e63"
+    },
+    {
+      "nome": "BottomNav",
+      "no": "33:314",
+      "variantes": 1,
+      "assinatura": "cb49aab7"
+    },
+    {
+      "nome": "BottomSheet",
+      "no": "33:274",
+      "variantes": 1,
+      "assinatura": "018a22aa"
+    },
+    {
+      "nome": "BrandLogo",
+      "no": "34:550",
+      "variantes": 1,
+      "assinatura": "e6b5b047"
+    },
+    {
+      "nome": "Button",
+      "no": "15:133",
+      "variantes": 50,
+      "assinatura": "29c5cc52"
+    },
+    {
+      "nome": "Calendar",
+      "no": "23:509",
+      "variantes": 4,
+      "assinatura": "fd54576f"
+    },
+    {
+      "nome": "CalendarIcon",
+      "no": "13:692",
+      "variantes": 3,
+      "assinatura": "bf746c9c"
+    },
+    {
+      "nome": "Callout",
+      "no": "19:97",
+      "variantes": 6,
+      "assinatura": "b30489d6"
+    },
+    {
+      "nome": "Card",
+      "no": "19:39",
+      "variantes": 7,
+      "assinatura": "a855537f"
+    },
+    {
+      "nome": "CardButton",
+      "no": "34:519",
+      "variantes": 28,
+      "assinatura": "d32eee10"
+    },
+    {
+      "nome": "CardLink",
+      "no": "34:427",
+      "variantes": 28,
+      "assinatura": "91a482c4"
+    },
+    {
+      "nome": "CheckIcon",
+      "no": "13:372",
+      "variantes": 3,
+      "assinatura": "75132e36"
+    },
+    {
+      "nome": "Checkbox",
+      "no": "18:44",
+      "variantes": 4,
+      "assinatura": "53358d09"
+    },
+    {
+      "nome": "ChevronDownIcon",
+      "no": "13:179",
+      "variantes": 3,
+      "assinatura": "8b5b390c"
+    },
+    {
+      "nome": "ChevronLeftIcon",
+      "no": "13:147",
+      "variantes": 3,
+      "assinatura": "d7061130"
+    },
+    {
+      "nome": "ChevronRightIcon",
+      "no": "13:163",
+      "variantes": 3,
+      "assinatura": "f2925e7a"
+    },
+    {
+      "nome": "CircleAlertIcon",
+      "no": "13:457",
+      "variantes": 3,
+      "assinatura": "a63ce10b"
+    },
+    {
+      "nome": "CircleCheckIcon",
+      "no": "13:391",
+      "variantes": 3,
+      "assinatura": "76e5a7ab"
+    },
+    {
+      "nome": "ClockIcon",
+      "no": "13:667",
+      "variantes": 3,
+      "assinatura": "47be589f"
+    },
+    {
+      "nome": "CloseIcon",
+      "no": "13:217",
+      "variantes": 3,
+      "assinatura": "22ccb65f"
+    },
+    {
+      "nome": "CloudCheckIcon",
+      "no": "13:510",
+      "variantes": 3,
+      "assinatura": "467d930b"
+    },
+    {
+      "nome": "ColorField",
+      "no": "25:374",
+      "variantes": 5,
+      "assinatura": "5e1c6070"
+    },
+    {
+      "nome": "ColorPicker",
+      "no": "24:267",
+      "variantes": 4,
+      "assinatura": "72cce5c2"
+    },
+    {
+      "nome": "ConfirmDialog",
+      "no": "20:127",
+      "variantes": 2,
+      "assinatura": "7bbdbaf2"
+    },
+    {
+      "nome": "ConnectionStatus",
+      "no": "21:109",
+      "variantes": 10,
+      "assinatura": "a362b7d0"
+    },
+    {
+      "nome": "Countdown",
+      "no": "21:62",
+      "variantes": 2,
+      "assinatura": "57c7b8bd"
+    },
+    {
+      "nome": "DateField",
+      "no": "25:938",
+      "variantes": 5,
+      "assinatura": "8b0ab56f"
+    },
+    {
+      "nome": "DateTimeField",
+      "no": "25:1025",
+      "variantes": 5,
+      "assinatura": "ef2f06e6"
+    },
+    {
+      "nome": "DayIcon",
+      "no": "13:788",
+      "variantes": 1,
+      "assinatura": "3f5fc214"
+    },
+    {
+      "nome": "Dialog",
+      "no": "20:106",
+      "variantes": 2,
+      "assinatura": "8d9ad7aa"
+    },
+    {
+      "nome": "Disclosure",
+      "no": "32:333",
+      "variantes": 16,
+      "assinatura": "d642e0d3"
+    },
+    {
+      "nome": "DownloadIcon",
+      "no": "13:274",
+      "variantes": 3,
+      "assinatura": "8018f0f9"
+    },
+    {
+      "nome": "EmptyState",
+      "no": "32:194",
+      "variantes": 1,
+      "assinatura": "acf335f7"
+    },
+    {
+      "nome": "ErrorState",
+      "no": "32:197",
+      "variantes": 1,
+      "assinatura": "92d552e5"
+    },
+    {
+      "nome": "EyeIcon",
+      "no": "13:356",
+      "variantes": 3,
+      "assinatura": "581e5a58"
+    },
+    {
+      "nome": "FlagIcon",
+      "no": "13:312",
+      "variantes": 3,
+      "assinatura": "a1a83fee"
+    },
+    {
+      "nome": "FocusHeader",
+      "no": "33:364",
+      "variantes": 1,
+      "assinatura": "73bcef7d"
+    },
+    {
+      "nome": "FormActions",
+      "no": "34:335",
+      "variantes": 2,
+      "assinatura": "2e4f9037"
+    },
+    {
+      "nome": "FormGrid",
+      "no": "34:312",
+      "variantes": 1,
+      "assinatura": "169f01e1"
+    },
+    {
+      "nome": "GridIcon",
+      "no": "13:771",
+      "variantes": 1,
+      "assinatura": "d5708867"
+    },
+    {
+      "nome": "HomeIcon",
+      "no": "13:21",
+      "variantes": 3,
+      "assinatura": "9eb9b888"
+    },
+    {
+      "nome": "IconButton",
+      "no": "16:28",
+      "variantes": 8,
+      "assinatura": "daee552b"
+    },
+    {
+      "nome": "InfoIcon",
+      "no": "13:413",
+      "variantes": 3,
+      "assinatura": "2a548b89"
+    },
+    {
+      "nome": "ItemSwatch",
+      "no": "34:554",
+      "variantes": 1,
+      "assinatura": "c33d85e3"
+    },
+    {
+      "nome": "LayersIcon",
+      "no": "13:62",
+      "variantes": 3,
+      "assinatura": "96001509"
+    },
+    {
+      "nome": "LightbulbIcon",
+      "no": "13:648",
+      "variantes": 3,
+      "assinatura": "269e48ad"
+    },
+    {
+      "nome": "ListIcon",
+      "no": "13:763",
+      "variantes": 1,
+      "assinatura": "db6a1f4d"
+    },
+    {
+      "nome": "LoadingState",
+      "no": "32:207",
+      "variantes": 1,
+      "assinatura": "70f829dc"
+    },
+    {
+      "nome": "LogOutIcon",
+      "no": "13:570",
+      "variantes": 3,
+      "assinatura": "02b780d5"
+    },
+    {
+      "nome": "MenuButton",
+      "no": "16:82",
+      "variantes": 4,
+      "assinatura": "1d63a651"
+    },
+    {
+      "nome": "MenuIcon",
+      "no": "13:131",
+      "variantes": 3,
+      "assinatura": "cc6aa7e3"
+    },
+    {
+      "nome": "MinusIcon",
+      "no": "13:252",
+      "variantes": 3,
+      "assinatura": "ae14df04"
+    },
+    {
+      "nome": "MoneyField",
+      "no": "27:188",
+      "variantes": 5,
+      "assinatura": "0361adeb"
+    },
+    {
+      "nome": "MoonIcon",
+      "no": "13:626",
+      "variantes": 3,
+      "assinatura": "1c28d191"
+    },
+    {
+      "nome": "PageHeader",
+      "no": "20:30",
+      "variantes": 1,
+      "assinatura": "ae3658a4"
+    },
+    {
+      "nome": "PencilIcon",
+      "no": "13:711",
+      "variantes": 3,
+      "assinatura": "c51cd5a1"
+    },
+    {
+      "nome": "PeriodField",
+      "no": "25:1511",
+      "variantes": 4,
+      "assinatura": "eff9872f"
+    },
+    {
+      "nome": "PlusIcon",
+      "no": "13:236",
+      "variantes": 3,
+      "assinatura": "29e4e5e1"
+    },
+    {
+      "nome": "ProgressBar",
+      "no": "32:213",
+      "variantes": 1,
+      "assinatura": "767b964e"
+    },
+    {
+      "nome": "Prose",
+      "no": "34:574",
+      "variantes": 2,
+      "assinatura": "ee19366c"
+    },
+    {
+      "nome": "RadioGroup",
+      "no": "18:190",
+      "variantes": 10,
+      "assinatura": "33107e51"
+    },
+    {
+      "nome": "RefreshIcon",
+      "no": "13:337",
+      "variantes": 3,
+      "assinatura": "b4bef371"
+    },
+    {
+      "nome": "SearchIcon",
+      "no": "13:730",
+      "variantes": 3,
+      "assinatura": "35721541"
+    },
+    {
+      "nome": "SegmentedField",
+      "no": "18:239",
+      "variantes": 5,
+      "assinatura": "2470475d"
+    },
+    {
+      "nome": "SelectField",
+      "no": "17:76",
+      "variantes": 5,
+      "assinatura": "ddb59af9"
+    },
+    {
+      "nome": "SettingsIcon",
+      "no": "13:548",
+      "variantes": 3,
+      "assinatura": "e3ced28f"
+    },
+    {
+      "nome": "ShelfIcon",
+      "no": "13:776",
+      "variantes": 1,
+      "assinatura": "3cddeb29"
+    },
+    {
+      "nome": "Sidebar",
+      "no": "33:294",
+      "variantes": 1,
+      "assinatura": "bb534d72"
+    },
+    {
+      "nome": "Skeleton",
+      "no": "32:203",
+      "variantes": 1,
+      "assinatura": "b36e4125"
+    },
+    {
+      "nome": "SunIcon",
+      "no": "13:610",
+      "variantes": 3,
+      "assinatura": "fa1786b3"
+    },
+    {
+      "nome": "Switch",
+      "no": "18:78",
+      "variantes": 4,
+      "assinatura": "6625f03c"
+    },
+    {
+      "nome": "TableIcon",
+      "no": "13:782",
+      "variantes": 1,
+      "assinatura": "14a2a9b7"
+    },
+    {
+      "nome": "Tabs",
+      "no": "20:87",
+      "variantes": 4,
+      "assinatura": "ab7cbaa9"
+    },
+    {
+      "nome": "TagField",
+      "no": "27:296",
+      "variantes": 5,
+      "assinatura": "894de764"
+    },
+    {
+      "nome": "TextAreaField",
+      "no": "17:100",
+      "variantes": 5,
+      "assinatura": "efe60d99"
+    },
+    {
+      "nome": "TextField",
+      "no": "17:42",
+      "variantes": 5,
+      "assinatura": "a1a978eb"
+    },
+    {
+      "nome": "TimeField",
+      "no": "23:99",
+      "variantes": 5,
+      "assinatura": "41879e5c"
+    },
+    {
+      "nome": "TimelineIcon",
+      "no": "13:796",
+      "variantes": 1,
+      "assinatura": "1791fb0d"
+    },
+    {
+      "nome": "Timer",
+      "no": "21:110",
+      "variantes": 1,
+      "assinatura": "1e5e00b4"
+    },
+    {
+      "nome": "TimerIcon",
+      "no": "13:84",
+      "variantes": 3,
+      "assinatura": "b3223216"
+    },
+    {
+      "nome": "Toast",
+      "no": "19:118",
+      "variantes": 4,
+      "assinatura": "a9f2a724"
+    },
+    {
+      "nome": "Toolbar",
+      "no": "20:39",
+      "variantes": 1,
+      "assinatura": "bbc79a96"
+    },
+    {
+      "nome": "Topbar",
+      "no": "33:288",
+      "variantes": 1,
+      "assinatura": "0f06a924"
+    },
+    {
+      "nome": "TrashIcon",
+      "no": "13:758",
+      "variantes": 3,
+      "assinatura": "2c9046c1"
+    },
+    {
+      "nome": "UploadIcon",
+      "no": "13:296",
+      "variantes": 3,
+      "assinatura": "f93f74e9"
+    },
+    {
+      "nome": "UserIcon",
+      "no": "13:529",
+      "variantes": 3,
+      "assinatura": "df767bc8"
+    },
+    {
+      "nome": "UsersIcon",
+      "no": "13:109",
+      "variantes": 3,
+      "assinatura": "a3f05391"
+    },
+    {
+      "nome": "ViewSwitcher",
+      "no": "34:549",
+      "variantes": 4,
+      "assinatura": "cd383de0"
+    },
+    {
+      "nome": "WifiOffIcon",
+      "no": "13:491",
+      "variantes": 3,
+      "assinatura": "3657644f"
+    }
+  ]
+}

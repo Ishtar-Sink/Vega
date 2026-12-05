@@ -3,7 +3,7 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-005
-- **Status:** pending
+- **Status:** done
 - **Onda:** 8
 - **Dependências:** TASK-06, TASK-10, TASK-11, TASK-12, TASK-13
 
@@ -22,10 +22,10 @@ Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 - **Tipo:** tarefa
 - **Descrição:** Compara o mapa de `docs/figma.md` com os exports de `src/index.ts` e do Prose, e roda a contagem de valores sem variável no arquivo inteiro.
 - **Critérios de aceite:**
-  - [ ] Todo componente exportado pela biblioteca e pelo Prose, sem o ToastRegion, tem uma linha própria no mapa do Figma, com o lote, o nó e o estado, e cada ícone tem a sua linha (RF-16, CT-17).
-  - [ ] Componente que mudou no código depois de entrar no Figma aparece no mapa como desatualizado, e os demais como em dia (CB-04).
-  - [ ] Nenhum componente do arquivo "Vega" tem cor, raio, espaço ou texto sem variável ou estilo ligado, nem nos retratos dos lotes nem na leitura do arquivo inteiro (RF-12, CT-08).
-  - [ ] O arquivo não guarda sobra do teste do caminho de volta e o código da biblioteca não mudou (RF-12).
+  - [x] Todo componente exportado pela biblioteca e pelo Prose, sem o ToastRegion, tem uma linha própria no mapa do Figma, com o lote, o nó e o estado, e cada ícone tem a sua linha (RF-16, CT-17).
+  - [x] Componente que mudou no código depois de entrar no Figma aparece no mapa como desatualizado, e os demais como em dia (CB-04).
+  - [x] Nenhum componente do arquivo "Vega" tem cor, raio, espaço ou texto sem variável ou estilo ligado, nem nos retratos dos lotes nem na leitura do arquivo inteiro (RF-12, CT-08).
+  - [x] O arquivo não guarda sobra do teste do caminho de volta e o código da biblioteca não mudou (RF-12).
 - **Rótulos:** SPEC-005, mecanica
 - **Estimativa:** mecanica
 - **Bloqueada por:** TASK-06, TASK-10, TASK-11, TASK-12, TASK-13

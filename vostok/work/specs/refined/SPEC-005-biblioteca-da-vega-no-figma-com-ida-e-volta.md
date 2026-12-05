@@ -1,10 +1,10 @@
 ---
 id: SPEC-005
 title: "Biblioteca da Vega no Figma, com ida e volta"
-status: planned
+status: implemented
 author: "Victor Batalha"
 created_at: 2026-12-05T10:41:32Z
-updated_at: 2026-12-05T11:40:15Z
+updated_at: 2026-12-05T15:05:11Z
 tags: []
 type: feature
 source: "draft/SPEC-005-biblioteca-da-vega-no-figma-com-ida-e-volta.md"
@@ -15,7 +15,7 @@ content_hash: ab1fffa6800f8c4d85bdce08075c991be3fa9876d8ebbe9c850155b23ea5dcd1
 approved_disk: [docs/figma.md=ausente, README.md=existe]
 approved_at: 2026-12-05T11:40:15Z
 approved_hash: ab1fffa6800f8c4d85bdce08075c991be3fa9876d8ebbe9c850155b23ea5dcd1
-status_history: 2026-12-05T11:03:53Z approved; 2026-12-05T11:33:42Z planned; 2026-12-05T11:39:22Z refined; 2026-12-05T11:40:16Z planned
+status_history: 2026-12-05T11:03:53Z approved; 2026-12-05T11:33:42Z planned; 2026-12-05T11:39:22Z refined; 2026-12-05T11:40:16Z planned; 2026-12-05T15:05:11Z implemented
 autonomy:
   desde: approved
   ate: implemented

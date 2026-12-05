@@ -38,3 +38,9 @@ Quando a Verificação acusa divergência no mapa, os passos corrigem a linha ap
 **Referências**
 
 RF-12, RF-16, CT-08, CT-17 e CB-04, com RN-05. Lê `arquivo.json` (TASK-01) e os retratos `componentes-*.json` das TASK-06, 07, 08, 10, 11 e 12. Única tarefa da onda 8, sem arquivo em comum na onda; depende da TASK-13 para a cópia de teste já ter sido apagada.
+
+**Como ficou**
+
+- `figma/conferencia.json` guarda a leitura do arquivo inteiro: 95 raízes (conjuntos de variantes e componentes fora de conjunto), todas na página `0:1`, com `unbound` 0 em cada uma, `unbound` total 0 e `copias_de_teste` 0.
+- A Verificação passou na primeira rodada: 95 exportados (19 no lote 1, 10 no lote 2, 21 no lote 3 e 45 ícones no lote 4), 95 linhas no mapa e zero divergências de lote, nó e estado.
+- Nenhum componente mudou em `src/` desde a aprovação da spec, por isso todas as linhas estão "em dia"; a tabela de `docs/figma.md` ficou como as tarefas dos lotes a deixaram.

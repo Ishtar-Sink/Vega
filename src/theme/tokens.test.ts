@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  CHART_TOKENS,
   dark,
   fontSizes,
   fontWeights,
@@ -92,6 +93,70 @@ function sharedScales(): Record<string, string> {
 describe('tokens', () => {
   it('light and dark have the same keys', () => {
     expect(Object.keys(dark).sort()).toEqual(Object.keys(light).sort());
+  });
+
+  it('CHART_TOKENS lists chart1 to chart8 in order', () => {
+    expect(CHART_TOKENS).toEqual([
+      'chart1',
+      'chart2',
+      'chart3',
+      'chart4',
+      'chart5',
+      'chart6',
+      'chart7',
+      'chart8',
+    ]);
+  });
+
+  it('light chart palette has the eight colors in order', () => {
+    expect(CHART_TOKENS.map((t) => light[t])).toEqual([
+      '#6D4CE2',
+      '#F47230',
+      '#0891B2',
+      '#F2A600',
+      '#EE7FAC',
+      '#008A17',
+      '#257DE0',
+      '#EC4647',
+    ]);
+  });
+
+  it('dark chart palette has the eight provisional colors in order', () => {
+    expect(CHART_TOKENS.map((t) => dark[t])).toEqual([
+      '#9887EF',
+      '#E76624',
+      '#06A3C4',
+      '#D28E05',
+      '#E24D8B',
+      '#0AAC23',
+      '#338CED',
+      '#EB6263',
+    ]);
+  });
+
+  it('marks the dark chart palette as provisional in tokens.ts', () => {
+    const source = readFileSync(join(import.meta.dirname, 'tokens.ts'), 'utf8');
+    const darkBlock = source.slice(
+      source.indexOf('export const dark'),
+      source.indexOf('export const radii'),
+    );
+    const lines = darkBlock.split('\n');
+    const at = lines.findIndex((line) => line.trim().startsWith('chart1:'));
+    expect(at).toBeGreaterThan(0);
+    expect(lines[at - 1]).toMatch(/^\s*\/\/.*provisória/);
+  });
+
+  it('tokens.css declares --chart-1 to --chart-8 under each theme', () => {
+    const themes = [
+      [":root,\n[data-theme='light']", light],
+      ["[data-theme='dark']", dark],
+    ] as const;
+    for (const [selector, tokens] of themes) {
+      const vars = block(selector);
+      CHART_TOKENS.forEach((token, i) => {
+        expect(vars[`--chart-${String(i + 1)}`]).toBe(normalize(tokens[token]));
+      });
+    }
   });
 
   it('tokens.css starts with a comment pointing to tokens.ts as the source', () => {
@@ -185,6 +250,52 @@ describe('tokens', () => {
           expect(read(child, name)).toBe(value);
           expect(compact(read(sibling, name))).toBe(compact(themed[name] ?? ''));
         }
+      },
+    );
+  });
+
+  describe('chart layer', () => {
+    let style: HTMLStyleElement | undefined;
+    const created: HTMLElement[] = [];
+
+    afterEach(() => {
+      style?.remove();
+      delete document.documentElement.dataset.theme;
+      created.splice(0).forEach((el) => {
+        el.remove();
+      });
+    });
+
+    it.each(['light', 'dark'] as const)(
+      'chart palette is overridable by CSS variables at runtime in %s',
+      (theme) => {
+        style = document.createElement('style');
+        style.textContent = css;
+        document.head.append(style);
+        document.documentElement.dataset.theme = theme;
+
+        const chartVars = Object.fromEntries(
+          CHART_TOKENS.map((_, i) => [
+            `--chart-${String(i + 1)}`,
+            `#0${String(i + 1)}0${String(i + 1)}0${String(i + 1)}`,
+          ]),
+        );
+        const box = document.createElement('div');
+        for (const [name, value] of Object.entries(chartVars)) box.style.setProperty(name, value);
+        const child = document.createElement('span');
+        box.append(child);
+        const sibling = document.createElement('span');
+        document.body.append(box, sibling);
+        created.push(box, sibling);
+
+        const read = (el: HTMLElement, name: string): string =>
+          getComputedStyle(el).getPropertyValue(name).trim();
+        const tokens = theme === 'light' ? light : dark;
+        CHART_TOKENS.forEach((token, i) => {
+          const name = `--chart-${String(i + 1)}`;
+          expect(read(child, name)).toBe(chartVars[name]);
+          expect(compact(read(sibling, name))).toBe(compact(tokens[token]));
+        });
       },
     );
   });

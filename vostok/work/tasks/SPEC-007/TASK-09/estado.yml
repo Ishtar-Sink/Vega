@@ -1,0 +1,30 @@
+id: TASK-09
+spec: SPEC-007
+title: "DonutChart"
+description: "Rosca com até seis fatias, \"Outros\", total no centro e setas entre as fatias (parte da rosca do CT-18), no código e no Figma."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-05]
+closes_after: []
+wave: 4
+covers: [RF-11, RF-25, CT-11, CT-18, CB-06]
+type: historia
+labels: [SPEC-007, padrao]
+status: pending
+content_hash: 4379aa2065541fce039afe921b585eebe5a965eb1c2c7616e509baf6a4d70947
+adjustments: 1
+adjusted_at: 2026-12-05T18:37:52Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: d9f62bde37874034943c7e8cf4e34f50ab5462c0d91bdf50c02893753ed6c27c
+verification_hash: edce2ff8aac9efac5c5009eea7773605dce04330ec7e2a1afeebde58287c26c1
+criteria_hash: 27bf6a7539c7915b93e3c10167e80466747ed2e52c2bdbf118756397666ec3c2
+state_hash: 84c13fc683847d4176786c5b5ccb38e1c016fa71297147dbdfd98f4bcf8486c1
+updated_at: 2026-12-05T18:37:52Z
+structure_hash: 051b8b9657c32c424a74d42ae630ba5875d1eec883403ad1c7cd2f43e5828d80

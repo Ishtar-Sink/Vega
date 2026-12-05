@@ -1,0 +1,28 @@
+id: TASK-13
+spec: SPEC-007
+title: "Exportações, documentação e versão 0.4.0"
+description: "Exportações públicas, README, CHANGELOG, versão 0.4.0, dependências e tamanho do `dist` contra a 0.3.0, conferência final dos gráficos no Figma e mudança preparada para o documento de identidade da organização, parando antes do commit e do push."
+profile: padrao
+persona: desenvolvedor
+depends_on: [TASK-02, TASK-06, TASK-08, TASK-10, TASK-11, TASK-12]
+closes_after: []
+wave: 6
+covers: [RF-23, RF-24, RF-25, CT-21, CT-22, CT-23]
+type: tarefa
+labels: [SPEC-007, padrao]
+status: pending
+content_hash: 0e289c1353c735065872e54528487b0e349d234e65bb513690322b3b93bdf3c7
+adjustments: 0
+adjusted_at: null
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: f74a383ec8b336b5988126926746ef5bf29de9861c76db7ab5ea43861fb64574
+verification_hash: d15934f71a5bb034389fcdf77f923d1b1536648f2c10d040af99c1e3c00ebc55
+criteria_hash: 4b84d6e26a47a4442dcb4af7eda54635534fbb3164f2e918bce7703163ed7adb
+state_hash: d1d4aa440952b62ca571de4f32a4915cc1911cab0db55ebd3cad54809f962e59

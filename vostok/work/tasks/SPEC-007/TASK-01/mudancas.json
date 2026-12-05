@@ -1,0 +1,112 @@
+{
+  "base": "f048b0cb102c77f5138ffb40a938377337950e96",
+  "frozen": true,
+  "reason": null,
+  "added": 223,
+  "removed": 10,
+  "files": [
+    {
+      "path": "src/theme/contrast.ts",
+      "action": "alterado",
+      "added": 8,
+      "removed": 4,
+      "hunks": [
+        "@@ -1,10 +1,14 @@\n import type { Theme, ThemeName, ThemeTokens } from './theme';\n+import type { ChartToken } from './tokens';\n \n const HEX_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;\n \n+/** Tokens que entram nas checagens de contraste: a paleta de gráficos fica fora, porque pode faltar. */\n+type ContrastToken = Exclude<keyof ThemeTokens, ChartToken>;\n+\n export interface ContrastRequirement {\n-  foreground: keyof ThemeTokens;\n-  background: keyof ThemeTokens;\n+  foreground: ContrastToken;\n+  background: ContrastToken;\n   minimum: number;\n }\n ",
+        "@@ -46,8 +50,8 @@ const TEXT_MINIMUM = 4.5;\n const FAINT_MINIMUM = 3;\n \n function req(\n-  foreground: keyof ThemeTokens,\n-  background: keyof ThemeTokens,\n+  foreground: ContrastToken,\n+  background: ContrastToken,\n   minimum = TEXT_MINIMUM,\n ): ContrastRequirement {\n   return { foreground, background, minimum };"
+      ],
+      "notes": [
+        "Define quais cores entram nas checagens de contraste, deixando de fora as cores de gráfico, que podem faltar.",
+        "A função que monta cada exigência de contraste passa a usar esse mesmo conjunto de cores."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/theme/theme.test.ts",
+      "action": "alterado",
+      "added": 39,
+      "removed": 1,
+      "hunks": [
+        "@@ -1,6 +1,14 @@\n import { describe, expect, it } from 'vitest';\n import { defineTheme, ishtarSinkTheme, type ThemeTokens } from './theme';\n-import { dark, light } from './tokens';\n+import { CHART_TOKENS, dark, light, type ChartToken } from './tokens';\n+\n+const chartKeys: readonly string[] = CHART_TOKENS;\n+\n+function withoutChartPalette<T extends Record<ChartToken, string>>(tokens: T): Omit<T, ChartToken> {\n+  return Object.fromEntries(\n+    Object.entries(tokens).filter(([key]) => !chartKeys.includes(key)),\n+  ) as Omit<T, ChartToken>;\n+}\n \n describe('theme', () => {\n   it('defineTheme returns the theme it receives', () => {",
+        "@@ -29,4 +37,34 @@ describe('theme', () => {\n     // @ts-expect-error falta o tema escuro\n     defineTheme({ light });\n   });\n+  it('accepts a theme without the chart palette', () => {\n+    const theme = defineTheme({\n+      light: withoutChartPalette(light),\n+      dark: withoutChartPalette(dark),\n+    });\n+    expect(theme.light).not.toHaveProperty('chart1');\n+    expect(theme.dark).not.toHaveProperty('chart8');\n+    expect(theme.light.primary).toBe(light.primary);\n+  });\n+\n+  it('ishtarSinkTheme carries the full chart palette', () => {\n+    expect(CHART_TOKENS.map((t) => ishtarSinkTheme.light[t])).toEqual(\n+      CHART_TOKENS.map((t) => light[t]),\n+    );\n+    expect(CHART_TOKENS.map((t) => ishtarSinkTheme.dark[t])).toEqual(\n+      CHART_TOKENS.map((t) => dark[t]),\n+    );\n+  });\n+\n+  it('rejects, at type level, a partial chart palette', () => {\n+    const partial = { ...withoutChartPalette(light), chart1: '#6D4CE2' };\n+    // @ts-expect-error a paleta de gráficos é inteira ou ausente\n+    defineTheme({ light: partial, dark });\n+  });\n+\n+  it('rejects, at type level, a theme without primary', () => {\n+    const noPrimary: Omit<ThemeTokens, 'primary'> = light;\n+    // @ts-expect-error o tema claro não tem primary\n+    defineTheme({ light: noPrimary, dark });\n+  });\n });"
+      ],
+      "notes": [
+        "Cria um auxiliar de teste que tira as oito cores de gráfico de um tema.",
+        "Testa que um tema sem a paleta é aceito e que a paleta pela metade ou a falta de primary são recusadas."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/theme/theme.ts",
+      "action": "alterado",
+      "added": 12,
+      "removed": 3,
+      "hunks": [
+        "@@ -1,7 +1,16 @@\n-import { dark, light } from './tokens';\n+import { dark, light, type ChartToken } from './tokens';\n \n-/** Tokens de um tema: todas as chaves do tema claro do Ishtar Sink, com valor de cor ou sombra. */\n-export type ThemeTokens = { [K in keyof typeof light]: string };\n+/** Paleta de gráficos de um tema: as oito cores ou nenhuma ([project/theme-02]). */\n+type ChartPaletteTokens = { [K in ChartToken]: string } | { [K in ChartToken]?: never };\n+\n+/**\n+ * Tokens de um tema: todas as chaves do tema claro do Ishtar Sink, com valor de cor ou sombra.\n+ * A paleta de gráficos (`chart1` a `chart8`) é inteira ou ausente; sem ela, valem as cores do\n+ * Ishtar Sink, que o `tokens.css` declara em `--chart-1` a `--chart-8`.\n+ */\n+export type ThemeTokens = {\n+  [K in Exclude<keyof typeof light, ChartToken>]: string;\n+} & ChartPaletteTokens;\n \n /** Tema completo: os dois modos são obrigatórios e cada um tem todos os tokens. */\n export interface Theme {"
+      ],
+      "notes": [
+        "O tipo do tema passa a aceitar a paleta de gráficos inteira ou nenhuma, nunca pela metade."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/theme/tokens.css",
+      "action": "alterado",
+      "added": 16,
+      "removed": 0,
+      "hunks": [
+        "@@ -32,6 +32,14 @@\n   --danger-soft: #fde2e9;\n   --info: #0369a1;\n   --info-soft: #daeefb;\n+  --chart-1: #6d4ce2;\n+  --chart-2: #f47230;\n+  --chart-3: #0891b2;\n+  --chart-4: #f2a600;\n+  --chart-5: #ee7fac;\n+  --chart-6: #008a17;\n+  --chart-7: #257de0;\n+  --chart-8: #ec4647;\n   --shadow-sm: 0 1px 2px rgba(42, 24, 96, 0.08);\n   --shadow-md: 0 4px 12px rgba(42, 24, 96, 0.1), 0 1px 3px rgba(42, 24, 96, 0.06);\n   --shadow-lg: 0 18px 44px rgba(42, 24, 96, 0.2), 0 4px 12px rgba(42, 24, 96, 0.08);",
+        "@@ -68,6 +76,14 @@\n   --danger-soft: #3a1222;\n   --info: #38bdf8;\n   --info-soft: #0c2c42;\n+  --chart-1: #9887ef;\n+  --chart-2: #e76624;\n+  --chart-3: #06a3c4;\n+  --chart-4: #d28e05;\n+  --chart-5: #e24d8b;\n+  --chart-6: #0aac23;\n+  --chart-7: #338ced;\n+  --chart-8: #eb6263;\n   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);\n   --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(167, 139, 250, 0.08);\n   --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(167, 139, 250, 0.14);"
+      ],
+      "notes": [
+        "Declara as oito variáveis de cor de gráfico do tema claro.",
+        "Declara as oito variáveis de cor de gráfico do tema escuro."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/theme/tokens.test.ts",
+      "action": "alterado",
+      "added": 111,
+      "removed": 0,
+      "hunks": [
+        "@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';\n import { join } from 'node:path';\n import { afterEach, describe, expect, it } from 'vitest';\n import {\n+  CHART_TOKENS,\n   dark,\n   fontSizes,\n   fontWeights,",
+        "@@ -94,6 +95,70 @@ describe('tokens', () => {\n     expect(Object.keys(dark).sort()).toEqual(Object.keys(light).sort());\n   });\n \n+  it('CHART_TOKENS lists chart1 to chart8 in order', () => {\n+    expect(CHART_TOKENS).toEqual([\n+      'chart1',\n+      'chart2',\n+      'chart3',\n+      'chart4',\n+      'chart5',\n+      'chart6',\n+      'chart7',\n+      'chart8',\n+    ]);\n+  });\n+\n+  it('light chart palette has the eight colors in order', () => {\n+    expect(CHART_TOKENS.map((t) => light[t])).toEqual([\n+      '#6D4CE2',\n+      '#F47230',\n+      '#0891B2',\n+      '#F2A600',\n+      '#EE7FAC',\n+      '#008A17',\n+      '#257DE0',\n+      '#EC4647',\n+    ]);\n+  });\n+\n+  it('dark chart palette has the eight provisional colors in order', () => {\n+    expect(CHART_TOKENS.map((t) => dark[t])).toEqual([\n+      '#9887EF',\n+      '#E76624',\n+      '#06A3C4',\n+      '#D28E05',\n+      '#E24D8B',\n+      '#0AAC23',\n+      '#338CED',\n+      '#EB6263',\n+    ]);\n+  });\n+\n+  it('marks the dark chart palette as provisional in tokens.ts', () => {\n+    const source = readFileSync(join(import.meta.dirname, 'tokens.ts'), 'utf8');\n+    const darkBlock = source.slice(\n+      source.indexOf('export const dark'),\n+      source.indexOf('export const radii'),\n+    );\n+    const lines = darkBlock.split('\\n');\n+    const at = lines.findIndex((line) => line.trim().startsWith('chart1:'));\n+    expect(at).toBeGreaterThan(0);\n+    expect(lines[at - 1]).toMatch(/^\\s*\\/\\/.*provisória/);\n+  });\n+\n+  it('tokens.css declares --chart-1 to --chart-8 under each theme', () => {\n+    const themes = [\n+      [\":root,\\n[data-theme='light']\", light],\n+      [\"[data-theme='dark']\", dark],\n+    ] as const;\n+    for (const [selector, tokens] of themes) {\n+      const vars = block(selector);\n+      CHART_TOKENS.forEach((token, i) => {\n+        expect(vars[`--chart-${String(i + 1)}`]).toBe(normalize(tokens[token]));\n+      });\n+    }\n+  });\n+\n   it('tokens.css starts with a comment pointing to tokens.ts as the source', () => {\n     expect(css.startsWith('/*')).toBe(true);\n     expect(css.slice(0, css.indexOf('*/'))).toContain('tokens.ts');",
+        "@@ -188,4 +253,50 @@ describe('tokens', () => {\n       },\n     );\n   });\n+\n+  describe('chart layer', () => {\n+    let style: HTMLStyleElement | undefined;\n+    const created: HTMLElement[] = [];\n+\n+    afterEach(() => {\n+      style?.remove();\n+      delete document.documentElement.dataset.theme;\n+      created.splice(0).forEach((el) => {\n+        el.remove();\n+      });\n+    });\n+\n+    it.each(['light', 'dark'] as const)(\n+      'chart palette is overridable by CSS variables at runtime in %s',\n+      (theme) => {\n+        style = document.createElement('style');\n+        style.textContent = css;\n+        document.head.append(style);\n+        document.documentElement.dataset.theme = theme;\n+\n+        const chartVars = Object.fromEntries(\n+          CHART_TOKENS.map((_, i) => [\n+            `--chart-${String(i + 1)}`,\n+            `#0${String(i + 1)}0${String(i + 1)}0${String(i + 1)}`,\n+          ]),\n+        );\n+        const box = document.createElement('div');\n+        for (const [name, value] of Object.entries(chartVars)) box.style.setProperty(name, value);\n+        const child = document.createElement('span');\n+        box.append(child);\n+        const sibling = document.createElement('span');\n+        document.body.append(box, sibling);\n+        created.push(box, sibling);\n+\n+        const read = (el: HTMLElement, name: string): string =>\n+          getComputedStyle(el).getPropertyValue(name).trim();\n+        const tokens = theme === 'light' ? light : dark;\n+        CHART_TOKENS.forEach((token, i) => {\n+          const name = `--chart-${String(i + 1)}`;\n+          expect(read(child, name)).toBe(chartVars[name]);\n+          expect(compact(read(sibling, name))).toBe(compact(tokens[token]));\n+        });\n+      },\n+    );\n+  });\n });"
+      ],
+      "notes": [
+        "Importa a lista das chaves de gráfico para os testes novos.",
+        "Testa os valores e a ordem das oito cores nos dois temas, a marca de provisória no escuro e a presença das variáveis no CSS.",
+        "Testa que as cores de gráfico podem ser trocadas por variável CSS em tempo de execução nos dois temas."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/theme/tokens.ts",
+      "action": "alterado",
+      "added": 35,
+      "removed": 0,
+      "hunks": [
+        "@@ -38,6 +38,16 @@ export const light = {\n   info: '#0369A1',\n   infoSoft: '#DAEEFB',\n \n+  // Paleta categórica dos gráficos: a cor de cada série vem da posição dela (chart1 a chart8).\n+  chart1: '#6D4CE2',\n+  chart2: '#F47230',\n+  chart3: '#0891B2',\n+  chart4: '#F2A600',\n+  chart5: '#EE7FAC',\n+  chart6: '#008A17',\n+  chart7: '#257DE0',\n+  chart8: '#EC4647',\n+\n   shadowSm: '0 1px 2px rgba(42, 24, 96, 0.08)',\n   shadowMd: '0 4px 12px rgba(42, 24, 96, 0.10), 0 1px 3px rgba(42, 24, 96, 0.06)',\n   shadowLg: '0 18px 44px rgba(42, 24, 96, 0.20), 0 4px 12px rgba(42, 24, 96, 0.08)',",
+        "@@ -80,11 +90,36 @@ export const dark = {\n   info: '#38BDF8',\n   infoSoft: '#0C2C42',\n \n+  // Paleta de gráficos provisória: será revista quando o tema escuro for refeito (RN-06).\n+  chart1: '#9887EF',\n+  chart2: '#E76624',\n+  chart3: '#06A3C4',\n+  chart4: '#D28E05',\n+  chart5: '#E24D8B',\n+  chart6: '#0AAC23',\n+  chart7: '#338CED',\n+  chart8: '#EB6263',\n+\n   shadowSm: '0 1px 2px rgba(0, 0, 0, 0.45)',\n   shadowMd: '0 6px 16px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(167, 139, 250, 0.08)',\n   shadowLg: '0 22px 52px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(167, 139, 250, 0.14)',\n } as const;\n \n+/** Chaves da paleta categórica dos gráficos, na ordem das posições de cor 1 a 8. */\n+export const CHART_TOKENS = [\n+  'chart1',\n+  'chart2',\n+  'chart3',\n+  'chart4',\n+  'chart5',\n+  'chart6',\n+  'chart7',\n+  'chart8',\n+] as const;\n+\n+/** Uma chave da paleta de gráficos. */\n+export type ChartToken = (typeof CHART_TOKENS)[number];\n+\n export const radii = { sm: 8, md: 12, lg: 18, xl: 26, pill: 999 } as const;\n \n /** Grade de 4px. */"
+      ],
+      "notes": [
+        "Acrescenta as oito cores de gráfico ao tema claro.",
+        "Acrescenta as oito cores provisórias de gráfico ao tema escuro e exporta a lista e o tipo das chaves da paleta."
+      ],
+      "before": false
+    },
+    {
+      "path": "vostok/rules/project/theme.md",
+      "action": "alterado",
+      "added": 2,
+      "removed": 2,
+      "hunks": [
+        "@@ -3,9 +3,9 @@\n Define o tema padrão Ishtar Sink, a API de tema própria e as regras de cor, estado e movimento.\n \n [project/theme-01]: O tema padrão é o Ishtar Sink, nos temas claro e escuro, com o claro como padrão.\n-[project/theme-02]: A API de tema exige o conjunto completo de tokens nos dois temas; o tipo recusa um tema incompleto.\n+[project/theme-02]: A API de tema exige o conjunto completo de tokens nos dois temas; o tipo recusa um tema incompleto. Exceção: a paleta de gráficos (`chart1` a `chart8`) é inteira ou ausente; sem ela, valem as cores do Ishtar Sink, e uma paleta parcial é recusada pelo tipo.\n [project/theme-03]: `tokens.ts` é a fonte única dos valores; `tokens.css` os espelha, com um comentário no topo apontando `tokens.ts` como origem.\n-[project/theme-04]: A camada de marca (`primary`, `primaryHover`, `primaryBright`, `primarySoft`, `primaryOn` e o gradiente `brand`) pode ser sobrescrita em tempo de execução por variáveis CSS, sem rebuild.\n+[project/theme-04]: A camada de marca (`primary`, `primaryHover`, `primaryBright`, `primarySoft`, `primaryOn` e o gradiente `brand`) e a paleta de gráficos (`--chart-1` a `--chart-8`) podem ser sobrescritas em tempo de execução por variáveis CSS, sem rebuild; o padrão vem do `tokens.css`.\n [project/theme-05]: As verificações de contraste são exportadas, para que um tema próprio passe pelas mesmas regras nos testes da aplicação.\n [project/theme-06]: O fundo de um estado é sempre o token `*Soft` correspondente; `textFaint` nunca é texto de leitura; um estado não depende só do matiz.\n [project/theme-07]: Animações só com tokens `--motion-*`, até 320 ms, respeitando `prefers-reduced-motion`."
+      ],
+      "notes": [
+        "A regra do tema completo ganha a exceção da paleta de gráficos, e a regra da sobrescrita por CSS passa a citar as variáveis de gráfico."
+      ],
+      "before": false
+    }
+  ]
+}

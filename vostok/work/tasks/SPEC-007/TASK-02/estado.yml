@@ -1,0 +1,28 @@
+id: TASK-02
+spec: SPEC-007
+title: "Checagem da paleta"
+description: "Função `checkChartPalette` com faixa de luminosidade, croma e separação em OKLab com simulação de daltonismo."
+profile: padrao
+persona: desenvolvedor
+depends_on: [TASK-01]
+closes_after: []
+wave: 2
+covers: [RF-05, CT-05]
+type: historia
+labels: [SPEC-007, padrao]
+status: pending
+content_hash: b34ec9b5c26c160ef619c758ad617b0f131195504a66712251ae0f75be65134c
+adjustments: 0
+adjusted_at: null
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 0c4be262d23988771d3652cd56e0f36ef2cbea81407c09cb9fc1ffcec8ea3178
+verification_hash: 78bd52bf58fb5eb235afad55437d6d1b256bdd4beeda8360ae2f1d08dbfb4d87
+criteria_hash: 544137ca5648cf8ae4cbc32e2068ec67646eb663ce0c5d7e153324377332ccaf
+state_hash: f8fb281dbba125743de3e84c6392f0e30d518169e5e92b0304dda79b5fed7037

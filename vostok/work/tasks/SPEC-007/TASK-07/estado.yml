@@ -1,0 +1,30 @@
+id: TASK-07
+spec: SPEC-007
+title: "BarChart"
+description: "Barras verticais e horizontais, simples, empilhadas e agrupadas, com eixo de tempo, \"Outros\" somado por categoria, dica aberta pela marca e teclado (parte do `BarChart` do CT-18), no código e no Figma."
+profile: julgamento
+persona: ui-ux-designer
+depends_on: [TASK-05]
+closes_after: []
+wave: 4
+covers: [RF-08, RF-09, RF-25, CT-06, CT-08, CT-09, CT-16, CT-18, CB-02, CB-09]
+type: historia
+labels: [SPEC-007, julgamento]
+status: pending
+content_hash: 2c1d874f8312a6ec4884e7d0ea027273bc549317c030deab6edbfd06203e020b
+adjustments: 1
+adjusted_at: 2026-12-05T18:37:52Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: e2b0ca72b335c77be8536f5f3b1df03cb01b163d855fe389ee3d80dd55f1a640
+verification_hash: 0591a14e165146dc5bdc6c251c857f2dcdc1a0c96106eb924c7aca50cd273ea2
+criteria_hash: ebed7a36e2c278abf2f24069de32355b8c6e124d8d40dd12a16bb6113d440618
+state_hash: 5f48110a3a71d54bcd91053dae5b61455e2b87ea77096f13ffa01be49f3f8af6
+updated_at: 2026-12-05T18:37:52Z
+structure_hash: 31c153d5912d6142ce52d029bb3e5d155253662c4029cb997c7b4324be979f1a

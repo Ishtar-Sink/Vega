@@ -1,0 +1,30 @@
+id: TASK-06
+spec: SPEC-007
+title: "Sparkline e StatCard"
+description: "Componentes `Sparkline` e `StatCard`, com variação por ícone e texto, no código e no Figma."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-03, TASK-04]
+closes_after: []
+wave: 3
+covers: [RF-14, RF-15, RF-25, CT-14]
+type: historia
+labels: [SPEC-007, padrao]
+status: pending
+content_hash: daed147ee421d23c8db29dda5e626aa569a50cea5be674a7aac9a2f6e5ccd8db
+adjustments: 1
+adjusted_at: 2026-12-05T18:37:52Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 4b6e44b6056db644ec56526c8e147330538b65c1f6f06d97eac522e9e5cca2c6
+verification_hash: e614ae662854e5f7da6e9865233ada459e3c21034ab2b1dcfac66ffea4fadc86
+criteria_hash: b936c56c02fbd35f9e1d3ca649e2aba71d6a4846d7cd04ad67f095bdfeb15055
+state_hash: 5c6e94850e01e70051a7a391d059f0a8609695fcd9feb2877bb7bc3fb2ce8979
+updated_at: 2026-12-05T18:37:52Z
+structure_hash: 23c5d516ded90927514631f0615c7faa96663672d48a197f74c7ba2c6d081af0

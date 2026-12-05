@@ -1,0 +1,29 @@
+{
+  "src/theme/contrast.ts": {
+    "@@ -1,10 +1,14 @@": "Define quais cores entram nas checagens de contraste, deixando de fora as cores de gráfico, que podem faltar.",
+    "@@ -46,8 +50,8 @@": "A função que monta cada exigência de contraste passa a usar esse mesmo conjunto de cores."
+  },
+  "src/theme/theme.test.ts": {
+    "@@ -1,6 +1,14 @@": "Cria um auxiliar de teste que tira as oito cores de gráfico de um tema.",
+    "@@ -29,4 +37,34 @@": "Testa que um tema sem a paleta é aceito e que a paleta pela metade ou a falta de primary são recusadas."
+  },
+  "src/theme/theme.ts": {
+    "@@ -1,7 +1,16 @@": "O tipo do tema passa a aceitar a paleta de gráficos inteira ou nenhuma, nunca pela metade."
+  },
+  "src/theme/tokens.css": {
+    "@@ -32,6 +32,14 @@": "Declara as oito variáveis de cor de gráfico do tema claro.",
+    "@@ -68,6 +76,14 @@": "Declara as oito variáveis de cor de gráfico do tema escuro."
+  },
+  "src/theme/tokens.test.ts": {
+    "@@ -2,6 +2,7 @@": "Importa a lista das chaves de gráfico para os testes novos.",
+    "@@ -94,6 +95,70 @@": "Testa os valores e a ordem das oito cores nos dois temas, a marca de provisória no escuro e a presença das variáveis no CSS.",
+    "@@ -188,4 +253,50 @@": "Testa que as cores de gráfico podem ser trocadas por variável CSS em tempo de execução nos dois temas."
+  },
+  "src/theme/tokens.ts": {
+    "@@ -38,6 +38,16 @@": "Acrescenta as oito cores de gráfico ao tema claro.",
+    "@@ -80,11 +90,36 @@": "Acrescenta as oito cores provisórias de gráfico ao tema escuro e exporta a lista e o tipo das chaves da paleta."
+  },
+  "vostok/rules/project/theme.md": {
+    "@@ -3,9 +3,9 @@": "A regra do tema completo ganha a exceção da paleta de gráficos, e a regra da sobrescrita por CSS passa a citar as variáveis de gráfico."
+  }
+}

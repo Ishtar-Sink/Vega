@@ -1,0 +1,28 @@
+id: TASK-03
+spec: SPEC-007
+title: "Núcleo dos gráficos"
+description: "Escalas, eixos, medição do contêiner, cor pela série, agrupamento em \"Outros\", intervalo regular de tempo, rótulos, navegação por teclado e o contexto do `ChartFrame` com o aviso em desenvolvimento fora dele, internos em `src/chart-core`, com testes de unidade; o baseline mede o tamanho do `dist` antes dos gráficos."
+profile: julgamento
+persona: desenvolvedor
+depends_on: [TASK-01]
+closes_after: []
+wave: 2
+covers: [RF-07, RF-08, RF-19, RF-20, RF-21, CT-08, CT-19, CB-04, CB-08, CB-09]
+type: tarefa
+labels: [SPEC-007, julgamento]
+status: pending
+content_hash: eb1c0eb3a47617f047981216d007b0c89dc34cba5173892cf07e060b5b868df5
+adjustments: 0
+adjusted_at: null
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 559c18b339774f241afb0cf1b562c642c89ab1cbfce3e6f9b19b29710dd3d3de
+verification_hash: 688318ff91fe1f7c75548111ddab9b102f102e7010db387e07c1c8c32261e9b9
+criteria_hash: 6152bf995b9717320b1d0a2db6d4e8c34c25021120dc72da9db3302abf792ba6
+state_hash: a578429847c8029e7a78a46c812be7cb181b89c2fb4e0826a6bc6e0599d5921c

@@ -1,0 +1,30 @@
+id: TASK-10
+spec: SPEC-007
+title: "ScatterChart"
+description: "Dispersão de uma ou mais séries em dois eixos numéricos, com os pontos excedentes unidos em \"Outros\", no código e no Figma."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-05]
+closes_after: []
+wave: 4
+covers: [RF-08, RF-12, RF-25, CT-08, CT-12]
+type: historia
+labels: [SPEC-007, padrao]
+status: pending
+content_hash: 068a58aa9a15e6b575b2b030360fffc21f34d448031d29b8220154cf6e92b2f2
+adjustments: 1
+adjusted_at: 2026-12-05T18:37:52Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: a147306cc12b1f41faabaec7c6c6be63639502ca961612d866578dae14402dc3
+verification_hash: 9d228b051a125a649d4eab90322178479165eb1691ccf4a165916605e5e0251e
+criteria_hash: 0d8fea61b0401afdda9af176327f633d15e5accd341ebfa430285fdb878b629f
+state_hash: cc889fc92eeb367c7ae47dfb4808c441cc2e0080180b52ca43c03b41ddb230de
+updated_at: 2026-12-05T18:37:52Z
+structure_hash: bf9db35e6f39e862b5be47b7a9d1717396a005ceae613a835f6733d9c8f6e16c

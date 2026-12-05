@@ -1,0 +1,28 @@
+id: TASK-04
+spec: SPEC-007
+title: "Variáveis de gráfico no Figma"
+description: "Variáveis `chart/1` a `chart/8` no modo claro do arquivo \"Vega\" e paleta escura registrada em `docs/figma.md`."
+profile: mecanica
+persona: desenvolvedor
+depends_on: [TASK-01]
+closes_after: []
+wave: 2
+covers: [RF-22, CT-20]
+type: tarefa
+labels: [SPEC-007, mecanica]
+status: pending
+content_hash: 33df11e83bdea12517edea3354d601080d4222cd1575e93744b387bd9c689059
+adjustments: 0
+adjusted_at: null
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 1c5727e34fb363327e76924cc9801681dabf08b36938f223887647896aa0e1a6
+verification_hash: 046af188a1f6683d1e7eb5be4af4bb7cb7dba42173d6917fd879cab854dbc42f
+criteria_hash: e4246553a489fb170b4c6d2f790bb5fbf141a1b56e3891f352d7c89c7cdba272
+state_hash: 96aadbbed59ca559489c80c4842f62ec5c414da0c74a022cbdcf97a3253750b8

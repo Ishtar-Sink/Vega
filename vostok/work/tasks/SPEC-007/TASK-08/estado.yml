@@ -1,0 +1,30 @@
+id: TASK-08
+spec: SPEC-007
+title: "LineChart"
+description: "Linha, área e área empilhada com linha-guia, \"Outros\" somado por categoria e intervalo regular sem ligar horas vazias, no código e no Figma."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-05]
+closes_after: []
+wave: 4
+covers: [RF-08, RF-10, RF-25, CT-08, CT-10, CB-09]
+type: historia
+labels: [SPEC-007, padrao]
+status: pending
+content_hash: dc10ae3631d63ac39ef83f07cb6ff56a90d002ddb33ea8312081e6fb8a5c3dc1
+adjustments: 1
+adjusted_at: 2026-12-05T18:37:52Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 7fd6cfe83b4c3ca54bd6ad14cb4924a6ea6d1d09e6d569990a173d5d23842dc0
+verification_hash: 8c3ab23749d95aa25e7ee4115960f8d918da11866529dc78ce99c379496970de
+criteria_hash: 95159264914fb63b2f7bd9847a6c877c299ebd3f627b25e9dedcc48556c31acd
+state_hash: aeb3ea439098d42cdb6786141a0f24e18f381952dec745557a85d7324d97ecfe
+updated_at: 2026-12-05T18:37:52Z
+structure_hash: cc3f13e0887a9e33695a4e0cd0ec67cb1aff09a3e7b903b72e2fd2d2033371a3

@@ -1,0 +1,30 @@
+id: TASK-11
+spec: SPEC-007
+title: "Heatmap"
+description: "Grade de células com escala derivada de `chart1`, no código e no Figma."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-05]
+closes_after: []
+wave: 4
+covers: [RF-13, RF-25, CT-13, CB-05]
+type: historia
+labels: [SPEC-007, padrao]
+status: pending
+content_hash: 52fad8390d5fb6995654647c348a4a6dceec988813de457ca2006b76a0a44b3d
+adjustments: 1
+adjusted_at: 2026-12-05T18:37:52Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 20cd09eaa4d07628d354fc032cf1a4f8c43a67cc5f702205f85735bccd8c44e6
+verification_hash: cbfbbe9b2a37feac0f8886c310acff529294b5e4dd4424c72c6ee2a6520b899d
+criteria_hash: a64777b7cdd6426fac011dea4140da5a427a752da305f235a10c4c3414c11274
+state_hash: 056316fd897180bc007e17ce88d42d00b3dc97a49ddf1d26df175875a8686721
+updated_at: 2026-12-05T18:37:52Z
+structure_hash: 827fe83a12ea852e8c6735a47dfc84a58342ba05967e1b37cc40815323d6ce98

@@ -1,10 +1,14 @@
 import type { Theme, ThemeName, ThemeTokens } from './theme';
+import type { ChartToken } from './tokens';
 
 const HEX_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
+/** Tokens que entram nas checagens de contraste: a paleta de gráficos fica fora, porque pode faltar. */
+type ContrastToken = Exclude<keyof ThemeTokens, ChartToken>;
+
 export interface ContrastRequirement {
-  foreground: keyof ThemeTokens;
-  background: keyof ThemeTokens;
+  foreground: ContrastToken;
+  background: ContrastToken;
   minimum: number;
 }
 
@@ -46,8 +50,8 @@ const TEXT_MINIMUM = 4.5;
 const FAINT_MINIMUM = 3;
 
 function req(
-  foreground: keyof ThemeTokens,
-  background: keyof ThemeTokens,
+  foreground: ContrastToken,
+  background: ContrastToken,
   minimum = TEXT_MINIMUM,
 ): ContrastRequirement {
   return { foreground, background, minimum };

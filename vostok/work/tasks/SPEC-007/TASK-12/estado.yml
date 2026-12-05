@@ -1,0 +1,28 @@
+id: TASK-12
+spec: SPEC-007
+title: "ChartFrame"
+description: "Título, legenda, alternância para tabela, estado vazio e o contexto que os gráficos leem, com a rosca dentro do quadro (parte do CT-15 com o total do centro), no código e no Figma."
+profile: julgamento
+persona: ui-ux-designer
+depends_on: [TASK-07, TASK-09]
+closes_after: []
+wave: 5
+covers: [RF-18, RF-25, CT-07, CT-15, CT-17, CB-01, CB-03]
+type: historia
+labels: [SPEC-007, julgamento]
+status: pending
+content_hash: 34440d8d67b44c914543f91edc648f2d04ad473293873bd40816a79ebd94c9eb
+adjustments: 0
+adjusted_at: null
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: e5e66d827b3ead2728fea07659bdd441e1c5e18434dce7fcfa0f688a2da0f47a
+verification_hash: ed8b4896489cccb61d065a2f1965627f5622a3d813d8443ca0024256bbab5352
+criteria_hash: 6e18cd4a8464a3e1dbf947a951a35293ca78c47af3d4851b386a842c19922fda
+state_hash: 3e72fc076bc97b559eb32e7823ae59746ed54001feeac84f13628efa9b96067f

@@ -38,6 +38,16 @@ export const light = {
   info: '#0369A1',
   infoSoft: '#DAEEFB',
 
+  // Paleta categórica dos gráficos: a cor de cada série vem da posição dela (chart1 a chart8).
+  chart1: '#6D4CE2',
+  chart2: '#F47230',
+  chart3: '#0891B2',
+  chart4: '#F2A600',
+  chart5: '#EE7FAC',
+  chart6: '#008A17',
+  chart7: '#257DE0',
+  chart8: '#EC4647',
+
   shadowSm: '0 1px 2px rgba(42, 24, 96, 0.08)',
   shadowMd: '0 4px 12px rgba(42, 24, 96, 0.10), 0 1px 3px rgba(42, 24, 96, 0.06)',
   shadowLg: '0 18px 44px rgba(42, 24, 96, 0.20), 0 4px 12px rgba(42, 24, 96, 0.08)',
@@ -80,10 +90,35 @@ export const dark = {
   info: '#38BDF8',
   infoSoft: '#0C2C42',
 
+  // Paleta de gráficos provisória: será revista quando o tema escuro for refeito (RN-06).
+  chart1: '#9887EF',
+  chart2: '#E76624',
+  chart3: '#06A3C4',
+  chart4: '#D28E05',
+  chart5: '#E24D8B',
+  chart6: '#0AAC23',
+  chart7: '#338CED',
+  chart8: '#EB6263',
+
   shadowSm: '0 1px 2px rgba(0, 0, 0, 0.45)',
   shadowMd: '0 6px 16px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(167, 139, 250, 0.08)',
   shadowLg: '0 22px 52px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(167, 139, 250, 0.14)',
 } as const;
+
+/** Chaves da paleta categórica dos gráficos, na ordem das posições de cor 1 a 8. */
+export const CHART_TOKENS = [
+  'chart1',
+  'chart2',
+  'chart3',
+  'chart4',
+  'chart5',
+  'chart6',
+  'chart7',
+  'chart8',
+] as const;
+
+/** Uma chave da paleta de gráficos. */
+export type ChartToken = (typeof CHART_TOKENS)[number];
 
 export const radii = { sm: 8, md: 12, lg: 18, xl: 26, pill: 999 } as const;
 

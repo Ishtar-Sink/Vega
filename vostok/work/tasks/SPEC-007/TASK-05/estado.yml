@@ -1,0 +1,28 @@
+id: TASK-05
+spec: SPEC-007
+title: "Legenda e dica"
+description: "Componentes `ChartLegend` (clique, teclado e `aria-pressed`, sozinho) e `ChartTooltip` (conteúdo, `formatValue` e `labels`, sozinho), no código e no Figma."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-03, TASK-04]
+closes_after: []
+wave: 3
+covers: [RF-16, RF-17, RF-25, CT-15, CT-16]
+type: historia
+labels: [SPEC-007, padrao]
+status: pending
+content_hash: 2703da59d7bd739431a7845efd0056a5a1d4412b725896880bc9f14de0f770a0
+adjustments: 0
+adjusted_at: null
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: d7c83603264ad541bac38e8552827d383c601b5b6482846ecee9238b2aff71cd
+verification_hash: d0084ab1aaad9a16f6116f4e1a5e276411824b2f58ba960062bc211bf3472a7e
+criteria_hash: d1c21d84563d9671ea9df0dc5d755253e1b42ff16a07ca6acbc56cb04cbfcaec
+state_hash: 633cbe39e5419319f1ebbbd27fb11b48a990f410a4a83006eb9547310b5ca2cd

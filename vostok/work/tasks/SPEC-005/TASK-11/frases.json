@@ -1,0 +1,8 @@
+{
+  "docs/figma.md": {
+    "@@ -84,6 +84,27 @@": "Acrescenta ao mapa de componentes os 21 componentes do lote 3, de EmptyState a Prose, cada um com o id do nó no Figma e o estado em dia, logo depois das linhas do lote 2."
+  },
+  "vostok/work/tasks/SPEC-005/figma/componentes-lote3.json": {
+    "@@ -0,0 +1,351 @@": "Grava o retrato dos 21 componentes do lote 3 lido do Figma: eixos, variantes, descrição e a contagem de valores sem variável, usado pela verificação."
+  }
+}

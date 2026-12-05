@@ -28,3 +28,9 @@
 | 24 | 2026-12-05T14:38:27Z | finish-task | Finalizar a TASK-10 depois da conferência das duas evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 5 pelo usuário |
 | 25 | 2026-12-05T14:38:37Z | finish-task | Finalizar a TASK-12 depois da conferência das duas evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 5 pelo usuário |
 | 26 | 2026-12-05T14:38:50Z | approve-commit | Commitar a onda 5 (TASK-08, TASK-10 e TASK-12) só com os arquivos da SPEC-005 | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: onda 5 com arquivos sem commit |
+| 27 | 2026-12-05T14:38:59Z | approve-task | Aprovar TASK-09 e TASK-11 da onda 6; executar em sequência na própria sessão porque as duas escrevem no mesmo arquivo do Figma | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: onda 6 pendente de aprovação |
+| 28 | 2026-12-05T14:39:03Z | execute-task | Executar a onda 6 em sequência: TASK-09 e depois TASK-11 | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: onda 6 aprovada |
+| 29 | 2026-12-05T14:42:11Z | adjust-task | Ajuste leve na TASK-09: trocar na Falha os textos solto e fora_do_codigo, que também aparecem nas linhas de contagem, por soltos=1 e instancias_fora_do_codigo=1 | C1,C2,C3,C4,C5,C6 | vostok task evidence --antecipada apontou falso positivo (agent/evidence-04) |
+| 30 | 2026-12-05T14:50:31Z | finish-task | Finalizar a TASK-09 depois da conferência das duas evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 6 pelo usuário |
+| 31 | 2026-12-05T14:50:38Z | finish-task | Finalizar a TASK-11 depois da conferência das duas evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 6 pelo usuário |
+| 32 | 2026-12-05T14:51:51Z | approve-commit | Commit da onda 6 (TASK-09 telas de exemplo e TASK-11 lote 3) só com os arquivos da SPEC-005 | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: approve-commit onda 6 |

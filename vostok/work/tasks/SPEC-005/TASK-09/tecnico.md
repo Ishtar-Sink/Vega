@@ -35,3 +35,11 @@ Um script de leitura grava `vostok/work/tasks/SPEC-005/figma/telas.json` com as 
 **Referências**
 
 RF-14 e CT-10; o frame `Formulário` é a base do CT-16, na TASK-13. Arquivos em comum com a TASK-11, da mesma onda: nenhum.
+
+**Como ficou**
+
+- Página `1:3`: frame `Formulário` (`30:193`, x = 0) e frame `Listagem` (`30:255`, x = 1360), ambos com 1280 de largura, fundo `color/bg`, padding `space/8` e gap `space/6`.
+- 23 instâncias de primeiro nível, nenhum nó solto e nenhum valor sem variável nos frames de layout.
+- O RadioGroup do arquivo tem duas opções; a prioridade ficou com "Baixa" e "Alta", sem "Média", para não mudar o componente da TASK-07.
+- A Toolbar não tem espaço de ação: o Button "Novo projeto" fica ao lado dela no frame de layout `Ferramentas`.
+- Os selos ficam num frame `Selo` de 96 de largura, para os cartões terem a mesma largura nos três itens.

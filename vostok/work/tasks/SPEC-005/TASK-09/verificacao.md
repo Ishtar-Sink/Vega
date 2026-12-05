@@ -47,7 +47,7 @@ Resultado esperado: código 0, com as linhas `tela Formulário componentes=...` 
   - Cobre: RF-14, CT-10
   - Onde olhar: as duas linhas `tela ... componentes=...`, com os componentes usados, e as contagens no fim do log.
   - Trecho: `telas_faltando=0`, `componentes_faltando=0`, `soltos=0` e `instancias_de_fora_do_arquivo=0`.
-  - Falha: se aparecer `tela_faltando`, uma das telas não existe; se aparecer `solto`, há um elemento que não é instância; se aparecer `fora_do_codigo`, a tela usa um componente que não é da Vega.
+  - Falha: se aparecer `tela_faltando`, uma das telas não existe; se aparecer `soltos=1`, há um elemento que não é instância; se aparecer `instancias_fora_do_codigo=1`, a tela usa um componente que não é da Vega.
   - Como: lê o retrato da página gravado do Figma e confere cada instância contra os exports de `src/index.ts`.
 - `telas-de-exemplo.png` (manual): print da página "Telas de exemplo" do arquivo "Vega", com os frames `Formulário` e `Listagem`, tirado com `get_screenshot` e anexado pelo usuário ou pelo agente.
   - Título: Formulário e listagem desenhados com a Vega

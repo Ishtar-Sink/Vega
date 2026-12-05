@@ -38,3 +38,12 @@ No fim, um script de leitura grava o retrato do lote em `vostok/work/tasks/SPEC-
 **Referências**
 
 RF-08, RF-10, RF-11, RF-12, RF-13, CT-07 e CT-13; RN-03, RN-04, RN-05, CB-02 e as decisões 14, 15 e 16 da spec. Arquivos em comum com a TASK-09, da mesma onda: nenhum.
+
+**Como ficou**
+
+- Seção "Lote 3" no nó `32:193` da página `0:1`, com os 21 componentes listados no mapa; 14 são componentes simples e 7 são conjuntos (Disclosure 16, Accordion 4, FormActions 2, CardLink 28, CardButton 28, ViewSwitcher 4 e Prose 2 variantes).
+- Propriedades além dos eixos: `aberto` no Disclosure (mostra o conteúdo) e `gaveta` no AppShell (mostra o botão de menu do modo compacto).
+- Disclosure, CardLink, CardButton e ViewSwitcher não têm regra de desabilitado nem de hover própria em todos os casos no CSS: o desabilitado usa opacidade 0,55 e o hover do Disclosure escurece a borda.
+- BrandLogo e ItemSwatch usam gradiente linear de 135° com as paradas ligadas a `gradient/brand-*` e `item-palette/1-*`.
+- O `resize` deixava a altura fixa nos componentes verticais e o texto dos cartões vazava; a altura passou a abraçar o conteúdo, sem mudar ids nem variantes, e os anéis de foco foram reajustados.
+- A leitura do passo 6 deu `unbound: 0` nos 21 componentes.

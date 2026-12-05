@@ -1,0 +1,22 @@
+{
+  "base": "4053614713592f9addf2add58080910e7bd483d5",
+  "frozen": true,
+  "reason": null,
+  "added": 42,
+  "removed": 0,
+  "files": [
+    {
+      "path": "docs/figma.md",
+      "action": "alterado",
+      "added": 42,
+      "removed": 0,
+      "hunks": [
+        "@@ -10,6 +10,48 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d\n \n | Componente | Lote | Nó no Figma | Estado |\n |---|---|---|---|\n+| AlertTriangleIcon | 4 | 13:435 | em dia |\n+| ArrowLeftIcon | 4 | 13:198 | em dia |\n+| BookOpenIcon | 4 | 13:40 | em dia |\n+| CalendarIcon | 4 | 13:692 | em dia |\n+| CheckIcon | 4 | 13:372 | em dia |\n+| ChevronDownIcon | 4 | 13:179 | em dia |\n+| ChevronLeftIcon | 4 | 13:147 | em dia |\n+| ChevronRightIcon | 4 | 13:163 | em dia |\n+| CircleAlertIcon | 4 | 13:457 | em dia |\n+| CircleCheckIcon | 4 | 13:391 | em dia |\n+| ClockIcon | 4 | 13:667 | em dia |\n+| CloseIcon | 4 | 13:217 | em dia |\n+| CloudCheckIcon | 4 | 13:510 | em dia |\n+| DayIcon | 4 | 13:788 | em dia |\n+| DownloadIcon | 4 | 13:274 | em dia |\n+| EyeIcon | 4 | 13:356 | em dia |\n+| FlagIcon | 4 | 13:312 | em dia |\n+| GridIcon | 4 | 13:771 | em dia |\n+| HomeIcon | 4 | 13:21 | em dia |\n+| InfoIcon | 4 | 13:413 | em dia |\n+| LayersIcon | 4 | 13:62 | em dia |\n+| LightbulbIcon | 4 | 13:648 | em dia |\n+| ListIcon | 4 | 13:763 | em dia |\n+| LogOutIcon | 4 | 13:570 | em dia |\n+| MenuIcon | 4 | 13:131 | em dia |\n+| MinusIcon | 4 | 13:252 | em dia |\n+| MoonIcon | 4 | 13:626 | em dia |\n+| PencilIcon | 4 | 13:711 | em dia |\n+| PlusIcon | 4 | 13:236 | em dia |\n+| RefreshIcon | 4 | 13:337 | em dia |\n+| SearchIcon | 4 | 13:730 | em dia |\n+| SettingsIcon | 4 | 13:548 | em dia |\n+| ShelfIcon | 4 | 13:776 | em dia |\n+| SunIcon | 4 | 13:610 | em dia |\n+| TableIcon | 4 | 13:782 | em dia |\n+| TimelineIcon | 4 | 13:796 | em dia |\n+| TimerIcon | 4 | 13:84 | em dia |\n+| TrashIcon | 4 | 13:758 | em dia |\n+| UploadIcon | 4 | 13:296 | em dia |\n+| UserIcon | 4 | 13:529 | em dia |\n+| UsersIcon | 4 | 13:109 | em dia |\n+| WifiOffIcon | 4 | 13:491 | em dia |\n \n ## Do Figma para o código\n "
+      ],
+      "notes": [
+        "Acrescenta ao mapa de componentes os 42 ícones do lote 4, cada um com o id do nó no Figma e o estado em dia."
+      ],
+      "before": false
+    }
+  ]
+}

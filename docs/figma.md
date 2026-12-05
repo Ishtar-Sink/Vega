@@ -10,6 +10,48 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 
 | Componente | Lote | Nó no Figma | Estado |
 |---|---|---|---|
+| AlertTriangleIcon | 4 | 13:435 | em dia |
+| ArrowLeftIcon | 4 | 13:198 | em dia |
+| BookOpenIcon | 4 | 13:40 | em dia |
+| CalendarIcon | 4 | 13:692 | em dia |
+| CheckIcon | 4 | 13:372 | em dia |
+| ChevronDownIcon | 4 | 13:179 | em dia |
+| ChevronLeftIcon | 4 | 13:147 | em dia |
+| ChevronRightIcon | 4 | 13:163 | em dia |
+| CircleAlertIcon | 4 | 13:457 | em dia |
+| CircleCheckIcon | 4 | 13:391 | em dia |
+| ClockIcon | 4 | 13:667 | em dia |
+| CloseIcon | 4 | 13:217 | em dia |
+| CloudCheckIcon | 4 | 13:510 | em dia |
+| DayIcon | 4 | 13:788 | em dia |
+| DownloadIcon | 4 | 13:274 | em dia |
+| EyeIcon | 4 | 13:356 | em dia |
+| FlagIcon | 4 | 13:312 | em dia |
+| GridIcon | 4 | 13:771 | em dia |
+| HomeIcon | 4 | 13:21 | em dia |
+| InfoIcon | 4 | 13:413 | em dia |
+| LayersIcon | 4 | 13:62 | em dia |
+| LightbulbIcon | 4 | 13:648 | em dia |
+| ListIcon | 4 | 13:763 | em dia |
+| LogOutIcon | 4 | 13:570 | em dia |
+| MenuIcon | 4 | 13:131 | em dia |
+| MinusIcon | 4 | 13:252 | em dia |
+| MoonIcon | 4 | 13:626 | em dia |
+| PencilIcon | 4 | 13:711 | em dia |
+| PlusIcon | 4 | 13:236 | em dia |
+| RefreshIcon | 4 | 13:337 | em dia |
+| SearchIcon | 4 | 13:730 | em dia |
+| SettingsIcon | 4 | 13:548 | em dia |
+| ShelfIcon | 4 | 13:776 | em dia |
+| SunIcon | 4 | 13:610 | em dia |
+| TableIcon | 4 | 13:782 | em dia |
+| TimelineIcon | 4 | 13:796 | em dia |
+| TimerIcon | 4 | 13:84 | em dia |
+| TrashIcon | 4 | 13:758 | em dia |
+| UploadIcon | 4 | 13:296 | em dia |
+| UserIcon | 4 | 13:529 | em dia |
+| UsersIcon | 4 | 13:109 | em dia |
+| WifiOffIcon | 4 | 13:491 | em dia |
 
 ## Do Figma para o código
 

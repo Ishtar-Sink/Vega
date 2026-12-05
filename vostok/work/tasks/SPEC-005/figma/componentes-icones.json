@@ -1,0 +1,938 @@
+[
+  {
+    "name": "AlertTriangleIcon",
+    "id": "13:435",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · AlertTriangleIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "ArrowLeftIcon",
+    "id": "13:198",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · ArrowLeftIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "BookOpenIcon",
+    "id": "13:40",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · BookOpenIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "CalendarIcon",
+    "id": "13:692",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · CalendarIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "CheckIcon",
+    "id": "13:372",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · CheckIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "ChevronDownIcon",
+    "id": "13:179",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · ChevronDownIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "ChevronLeftIcon",
+    "id": "13:147",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · ChevronLeftIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "ChevronRightIcon",
+    "id": "13:163",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · ChevronRightIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "CircleAlertIcon",
+    "id": "13:457",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · CircleAlertIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "CircleCheckIcon",
+    "id": "13:391",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · CircleCheckIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "ClockIcon",
+    "id": "13:667",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · ClockIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "CloseIcon",
+    "id": "13:217",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · CloseIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "CloudCheckIcon",
+    "id": "13:510",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · CloudCheckIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "DayIcon",
+    "id": "13:788",
+    "type": "COMPONENT",
+    "description": "@ishtar-sink/vega · DayIcon\nsrc/icons/",
+    "variantAxes": {},
+    "variants": [],
+    "dims": {
+      "DayIcon": "18x18"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "DownloadIcon",
+    "id": "13:274",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · DownloadIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "EyeIcon",
+    "id": "13:356",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · EyeIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "FlagIcon",
+    "id": "13:312",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · FlagIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "GridIcon",
+    "id": "13:771",
+    "type": "COMPONENT",
+    "description": "@ishtar-sink/vega · GridIcon\nsrc/icons/",
+    "variantAxes": {},
+    "variants": [],
+    "dims": {
+      "GridIcon": "18x18"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "HomeIcon",
+    "id": "13:21",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · HomeIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "InfoIcon",
+    "id": "13:413",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · InfoIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "LayersIcon",
+    "id": "13:62",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · LayersIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "LightbulbIcon",
+    "id": "13:648",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · LightbulbIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "ListIcon",
+    "id": "13:763",
+    "type": "COMPONENT",
+    "description": "@ishtar-sink/vega · ListIcon\nsrc/icons/",
+    "variantAxes": {},
+    "variants": [],
+    "dims": {
+      "ListIcon": "18x18"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "LogOutIcon",
+    "id": "13:570",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · LogOutIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "MenuIcon",
+    "id": "13:131",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · MenuIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "MinusIcon",
+    "id": "13:252",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · MinusIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "MoonIcon",
+    "id": "13:626",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · MoonIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "PencilIcon",
+    "id": "13:711",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · PencilIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "PlusIcon",
+    "id": "13:236",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · PlusIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "RefreshIcon",
+    "id": "13:337",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · RefreshIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "SearchIcon",
+    "id": "13:730",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · SearchIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "SettingsIcon",
+    "id": "13:548",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · SettingsIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "ShelfIcon",
+    "id": "13:776",
+    "type": "COMPONENT",
+    "description": "@ishtar-sink/vega · ShelfIcon\nsrc/icons/",
+    "variantAxes": {},
+    "variants": [],
+    "dims": {
+      "ShelfIcon": "18x18"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "SunIcon",
+    "id": "13:610",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · SunIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "TableIcon",
+    "id": "13:782",
+    "type": "COMPONENT",
+    "description": "@ishtar-sink/vega · TableIcon\nsrc/icons/",
+    "variantAxes": {},
+    "variants": [],
+    "dims": {
+      "TableIcon": "18x18"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "TimelineIcon",
+    "id": "13:796",
+    "type": "COMPONENT",
+    "description": "@ishtar-sink/vega · TimelineIcon\nsrc/icons/",
+    "variantAxes": {},
+    "variants": [],
+    "dims": {
+      "TimelineIcon": "18x18"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "TimerIcon",
+    "id": "13:84",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · TimerIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "TrashIcon",
+    "id": "13:758",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · TrashIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "UploadIcon",
+    "id": "13:296",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · UploadIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "UserIcon",
+    "id": "13:529",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · UserIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "UsersIcon",
+    "id": "13:109",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · UsersIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  },
+  {
+    "name": "WifiOffIcon",
+    "id": "13:491",
+    "type": "COMPONENT_SET",
+    "description": "@ishtar-sink/vega · WifiOffIcon\nsrc/icons/",
+    "variantAxes": {
+      "size": [
+        "16",
+        "20",
+        "24"
+      ]
+    },
+    "variants": [
+      "size=16",
+      "size=20",
+      "size=24"
+    ],
+    "dims": {
+      "size=16": "16x16",
+      "size=20": "20x20",
+      "size=24": "24x24"
+    },
+    "unbound": 0
+  }
+]

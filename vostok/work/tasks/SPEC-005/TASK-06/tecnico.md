@@ -39,3 +39,10 @@ Depois, um script de leitura grava o retrato `componentes-icones.json` (nome, n�
 **Referências**
 
 RF-09, RF-12, RF-13, CT-14, RN-03, RN-05. A tarefa corre sozinha na onda 3; o `docs/figma.md` é alterado depois pelas TASK-07, TASK-08, TASK-10, TASK-11, TASK-12 e TASK-14, em ondas seguintes.
+
+**Como ficou**
+
+- Seção "Ícones" no nó `13:2` da página `0:1`, com os 42 nós de `13:21` a `13:796`; o script do passo 4 coube numa chamada só (16,6 KB) e devolveu `montados=42`.
+- A primeira leitura deu `unbound: 4` nos 36 conjuntos: o `combineAsVariants` cria o conjunto com `cornerRadius` 5 nos quatro cantos. A correção zerou o `cornerRadius` dos conjuntos; os componentes de visualização já davam 0.
+- O script de leitura do passo 5 rodou com `figma.setCurrentPageAsync` na página `0:1` e `pagina.findAll`, porque o conector não aceita `figma.loadAllPagesAsync`; o retrato é o mesmo, já que os ícones só existem nessa página.
+- O print `icones.png` saiu do `get_screenshot` da seção, como o passo 6 pede.

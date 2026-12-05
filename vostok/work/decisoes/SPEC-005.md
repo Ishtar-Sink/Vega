@@ -13,3 +13,7 @@
 | 9 | 2026-12-05T13:12:07Z | finish-task | Finalizar as TASK-02, 03 e 05 com as evidências conferidas pelo usuário | C1,C2,C3,C4,C5,C6 | usuário: "EV-01, 02 e 03 ok", "EV-01 e EV-02 ok", "EV-01 ok; salvo o print", "EV-02 ok" |
 | 10 | 2026-12-05T13:53:22Z | finish-task | Finalizar a TASK-04 com as evidências conferidas pelo usuário | C1,C2,C3,C4,C5,C6 | usuário: "EV-01 ok; colo o print" e "EV-02 ok" |
 | 11 | 2026-12-05T13:54:25Z | approve-commit | Commitar as ondas 1 e 2 (TASK-01 a TASK-05): README, docs/figma.md, spec refinada, tarefas, decisões e a issue ISS-001 achada na condução | C1,C2,C3,C4,C5,C6 | SPEC-005; aval 'aprovado /conduct-spec'; agent/boundaries-01 |
+| 12 | 2026-12-05T13:54:34Z | approve-task | Aprovar a TASK-06 (ícones no Figma), única tarefa da onda 3, sem impedimentos | C1,C2,C3,C4,C5,C6 | SPEC-005; vostok task approve validate sem impedimentos |
+| 13 | 2026-12-05T13:54:42Z | execute-task | Executar a onda 3 (TASK-06) na própria sessão, onda de uma tarefa | C1,C2,C3,C4,C5,C6 | SPEC-005; execute-task-12 |
+| 14 | 2026-12-05T14:11:00Z | finish-task | Finalizar a TASK-06 com EV-01 e EV-02 conferidas pelo usuário | C1,C2,C3,C4,C5,C6 | usuário: 'EV-01 e EV-02 ok' |
+| 15 | 2026-12-05T14:11:27Z | approve-commit | Commitar a onda 3 (TASK-06): ícones no mapa, retrato, tarefa, decisões e o conhecimento KNW-002 achado na tarefa | C1,C2,C3,C4,C5,C6 | SPEC-005; aval 'aprovado /conduct-spec'; agent/boundaries-01 |

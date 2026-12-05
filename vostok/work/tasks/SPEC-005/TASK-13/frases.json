@@ -1,0 +1,8 @@
+{
+  "vostok/work/tasks/SPEC-005/figma/caminho-de-volta.json": {
+    "@@ -0,0 +1,155 @@": "Grava o retrato do teste do caminho de volta: o link da cópia do formulário, os nove componentes da Vega usados, o botão trocado para #ff00aa, o retângulo solto, o texto da spec em rascunho gerada e o frame original antes e depois, igual nos dois."
+  },
+  "vostok/config/sequences.yml": {
+    "@@ -2,7 +2,7 @@": "O contador de specs avançou para 7 com a spec em rascunho do teste (SPEC-006, apagada depois); os contadores de issues e conhecimentos já tinham avançado com registros de memória anteriores desta spec."
+  }
+}

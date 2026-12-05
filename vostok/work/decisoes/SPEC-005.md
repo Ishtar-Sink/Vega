@@ -34,3 +34,7 @@
 | 30 | 2026-12-05T14:50:31Z | finish-task | Finalizar a TASK-09 depois da conferência das duas evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 6 pelo usuário |
 | 31 | 2026-12-05T14:50:38Z | finish-task | Finalizar a TASK-11 depois da conferência das duas evidências pelo usuário | C1,C2,C3,C4,C5,C6 | conferência da onda 6 pelo usuário |
 | 32 | 2026-12-05T14:51:51Z | approve-commit | Commit da onda 6 (TASK-09 telas de exemplo e TASK-11 lote 3) só com os arquivos da SPEC-005 | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: approve-commit onda 6 |
+| 33 | 2026-12-05T14:52:00Z | approve-task | Aprovar a TASK-13 (teste do caminho de volta), válida e sem edição manual | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: approve-task TASK-13 |
+| 34 | 2026-12-05T14:52:06Z | execute-task | Executar a onda 7 (TASK-13) na própria sessão, onda de uma tarefa | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: execute-task onda 7 |
+| 35 | 2026-12-05T15:03:14Z | finish-task | Finalizar a TASK-13 com as evidências conferidas pelo usuário | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: finish-task TASK-13; conferência do usuário: todas ok |
+| 36 | 2026-12-05T15:03:24Z | approve-commit | Commit da onda 7 (TASK-13 caminho de volta) só com os arquivos da SPEC-005, incluindo o contador de specs listado em Mudar | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next: approve-commit onda 7 |

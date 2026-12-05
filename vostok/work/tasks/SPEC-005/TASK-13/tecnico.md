@@ -39,3 +39,10 @@ Por fim, a cópia é removida do Figma, o original é retratado de novo e o rasc
 **Referências**
 
 RF-18, CT-16 e CB-03, com FA-04 e RN-02. Lê os retratos `arquivo.json` (TASK-01) e `telas.json` (TASK-09) e o `docs/figma.md` (TASK-02). Única tarefa da onda 7, sem arquivo em comum; a TASK-14 depende dela para contar valores soltos sem a cópia.
+
+**Como ficou**
+
+- Cópia `37:421` do frame `30:193`, com o primeiro Button ("Cancelar", variante secondary) preenchido com `#ff00aa` e o retângulo "Selo promocional" (120×32, amarelo) no fim.
+- A leitura pelo link com `get_design_context` devolveu os mesmos 9 componentes do retrato (Button, Checkbox, PageHeader, RadioGroup, SegmentedField, SelectField, Switch, TextAreaField, TextField) e mostrou o botão com `bg-[#f0a]`, sem variável, e o retângulo sem componente.
+- A spec em rascunho do teste foi a SPEC-006, apagada no fim; o contador em `vostok/config/sequences.yml` ficou em 7, sem reaproveitar o ID.
+- `figma/caminho-de-volta.json` guarda o texto do rascunho e o retrato do frame original antes e depois (56 nós, iguais).

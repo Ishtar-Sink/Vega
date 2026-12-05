@@ -33,7 +33,6 @@
 7. `vostok/work/tasks/SPEC-005/figma/telas.json` (criar): rode com `use_figma` o script de leitura abaixo, sem mudar nada além do que a skill `figma-use` exigir para devolver o valor, e grave o JSON devolvido, sem edição, nesse caminho. O script lista, em cada tela, as instâncias de primeiro nível (com o componente e se ele vem de outro arquivo), os nós que não são instância nem frame de layout (`soltos`) e os valores sem variável dos frames de layout (`unbound`). Confira: `node -e 'console.log(require("./vostok/work/tasks/SPEC-005/figma/telas.json").telas.length)'` imprime `2`.
 
    ```js
-   await figma.loadAllPagesAsync();
    const solto = (n) => {
      let u = 0;
      const bv = n.boundVariables || {};

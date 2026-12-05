@@ -106,6 +106,7 @@ Todo o trabalho no Figma é feito pelo conector MCP do Figma, no arquivo `fileKe
      s.name = nome;
      s.fills = [];
      s.strokes = [];
+     s.cornerRadius = 0; // o Figma cria o conjunto com raio 5 nos cantos (KNW-002)
      s.description = "@ishtar-sink/vega · " + nome + "\nsrc/" + pasta + "/";
      return s;
    }
@@ -132,7 +133,6 @@ Todo o trabalho no Figma é feito pelo conector MCP do Figma, no arquivo `fileKe
 
    ```js
    const NOMES = __NOMES__;
-   await figma.loadAllPagesAsync();
    const ligado = (n, k) => Boolean(n.boundVariables && n.boundVariables[k]);
    const tintaSolta = (p) => p.visible !== false && (p.type === "SOLID" ? !(p.boundVariables && p.boundVariables.color) : Array.isArray(p.gradientStops) && p.gradientStops.some((s) => !(s.boundVariables && s.boundVariables.color)));
    const comEstilo = (id) => typeof id === "string" && id !== "";

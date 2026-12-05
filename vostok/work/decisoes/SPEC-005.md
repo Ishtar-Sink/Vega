@@ -17,3 +17,8 @@
 | 13 | 2026-12-05T13:54:42Z | execute-task | Executar a onda 3 (TASK-06) na própria sessão, onda de uma tarefa | C1,C2,C3,C4,C5,C6 | SPEC-005; execute-task-12 |
 | 14 | 2026-12-05T14:11:00Z | finish-task | Finalizar a TASK-06 com EV-01 e EV-02 conferidas pelo usuário | C1,C2,C3,C4,C5,C6 | usuário: 'EV-01 e EV-02 ok' |
 | 15 | 2026-12-05T14:11:27Z | approve-commit | Commitar a onda 3 (TASK-06): ícones no mapa, retrato, tarefa, decisões e o conhecimento KNW-002 achado na tarefa | C1,C2,C3,C4,C5,C6 | SPEC-005; aval 'aprovado /conduct-spec'; agent/boundaries-01 |
+| 16 | 2026-12-05T14:12:07Z | adjust-task | Ajustar TASK-07 a 12 e 14 sem mudar a spec: tirar o loadAllPagesAsync recusado pelo conector (figma.root.findAll já lê todas as páginas) e zerar o raio 5 que o combineAsVariants põe no conjunto (TASK-07, 08, 10, 11 e 12) | C1,C2,C3,C4,C5,C6 | KNW-002; teste no conector: loadAllPagesAsync is not a supported API |
+| 17 | 2026-12-05T14:12:31Z | approve-task | Aprovar a TASK-07 (lote 1: ações e campos), única da onda 4, sem impedimentos | C1,C2,C3,C4,C5,C6 | SPEC-005; vostok task approve validate sem impedimentos |
+| 18 | 2026-12-05T14:12:34Z | execute-task | Executar a onda 4 (TASK-07) na própria sessão, onda de uma tarefa | C1,C2,C3,C4,C5,C6 | SPEC-005; execute-task-12 |
+| 19 | 2026-12-05T14:25:27Z | finish-task | Finalizar a TASK-07 depois de o usuário aceitar EV-01 e EV-02 | C1,C2,C3,C4,C5,C6 | conferência do usuário: EV-01 e EV-02 ok |
+| 20 | 2026-12-05T14:25:51Z | approve-commit | Commitar a onda 4 (TASK-07) e os ajustes da decisão 16 nas tarefas seguintes, só com arquivos da SPEC-005 | C1,C2,C3,C4,C5,C6 | TASK-07 done; aval da SPEC-005 |

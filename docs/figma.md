@@ -52,6 +52,16 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 | UserIcon | 4 | 13:529 | em dia |
 | UsersIcon | 4 | 13:109 | em dia |
 | WifiOffIcon | 4 | 13:491 | em dia |
+| Button | 1 | 15:133 | em dia |
+| Checkbox | 1 | 18:44 | em dia |
+| IconButton | 1 | 16:28 | em dia |
+| MenuButton | 1 | 16:82 | em dia |
+| RadioGroup | 1 | 18:190 | em dia |
+| SegmentedField | 1 | 18:239 | em dia |
+| SelectField | 1 | 17:76 | em dia |
+| Switch | 1 | 18:78 | em dia |
+| TextAreaField | 1 | 17:100 | em dia |
+| TextField | 1 | 17:42 | em dia |
 
 ## Do Figma para o código
 

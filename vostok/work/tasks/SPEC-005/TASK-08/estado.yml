@@ -11,9 +11,9 @@ covers: [RF-06, RF-10, RF-11, RF-12, RF-13, CT-05, CT-07, CT-08, CT-09]
 type: tarefa
 labels: [SPEC-005, mecanica]
 status: pending
-content_hash: 1dfee300af2cffcd237458c7316655a24c9fd08cfe0ceb712f18fd835397862e
-adjustments: 1
-adjusted_at: 2026-12-05T11:44:15Z
+content_hash: 384a5b9bb256c063d98f8b9eafe19a8a11307bfac480237a1553f6cea71794d9
+adjustments: 2
+adjusted_at: 2026-12-05T14:12:16Z
 approved_at: null
 approved_hash: null
 attempts: 0
@@ -22,9 +22,9 @@ regression_result: null
 evidence_result: null
 waiting_on: []
 waiting_reason: null
-execution_hash: 45445fb0b40708bb8da0df363c4c9f6156c5ecf751d8e857bffffa7080a184a6
+execution_hash: 761fb386e01521910042cec9d812fc83c1ed27017059cdb61f192b45365d62b1
 verification_hash: bef396ce7fcf89ab3f9e106a79c32de90c14458becd6800ac20daf8679cb7279
 criteria_hash: 42d1bb6ea93691c23bf0887323182b9926b7e0743ace8bcd30f77a54ffa38c3b
-state_hash: 421a7c233f6b35ccc842a92ba8b3ceed99d866ffc96c61921c61fc8b714ff023
-updated_at: 2026-12-05T11:44:15Z
-structure_hash: f5090f953a78cb688029067ecc92782780b67d08c2954cc7929df8129a7b3475
+state_hash: 2ec259cd20383b33b479d6d3d3c79b4fa7fcddb9d83167ed030ba06be131bc13
+updated_at: 2026-12-05T14:12:16Z
+structure_hash: f2f0acfc64683de7f2c6e771e9ab759b72761e46592ee820040a3b21eed30122

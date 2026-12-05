@@ -21,7 +21,6 @@ Nenhum passo muda `src/` (RN-01). Só a tabela da seção "## Componentes" de `d
 
    ```js
    const URL_ARQUIVO = '<URL_ARQUIVO>';
-   await figma.loadAllPagesAsync();
    const ligada = (n, campo) => Boolean(n.boundVariables && n.boundVariables[campo]);
    function pinturasSoltas(pinturas, estilo) {
      if (typeof estilo === 'string' && estilo !== '') return 0;

@@ -77,7 +77,7 @@
    | `loading` | `[aria-busy='true']` ou a classe de carregamento |
    | valor de `variant`, `tone` ou `size` | a classe `.<valor>` ou o atributo `[data-<eixo>='<valor>']` com esse valor |
 
-   5. Junte as variantes com `figma.combineAsVariants`; o conjunto tem o nome exportado (RN-03) e cada variante o nome `<eixo>=<valor>` (RN-04), com os eixos na ordem da tabela, separados por `, `, como `state=error`. Componente sem eixo (CB-02) fica como `COMPONENT` simples, sem conjunto.
+   5. Junte as variantes com `figma.combineAsVariants` e zere o raio do conjunto com `cornerRadius = 0`, que o Figma cria com 5 nos cantos (KNW-002); o conjunto tem o nome exportado (RN-03) e cada variante o nome `<eixo>=<valor>` (RN-04), com os eixos na ordem da tabela, separados por `, `, como `state=error`. Componente sem eixo (CB-02) fica como `COMPONENT` simples, sem conjunto.
    6. Grave a descrição do conjunto (ou do componente simples) com exatamente duas linhas: `@ishtar-sink/vega · <NomeExportado>` e `src/<pasta>/`, com a pasta da tabela (RF-13); exemplo: `@ishtar-sink/vega · ColorPicker` e `src/color-field/`.
    7. Tire `get_screenshot` do conjunto e compare com o JSX e o CSS: cores, raios, espaços, tipografia e ícones; corrija a diferença antes do próximo componente.
 
@@ -86,7 +86,6 @@
 
    ```js
    const NOMES = ["Autocomplete", "TagField", "ColorField", "ColorPicker", "Calendar", "DateField", "TimeField", "DateTimeField", "PeriodField", "MoneyField"];
-   await figma.loadAllPagesAsync();
    const solto = (n) => {
      let u = 0;
      const bv = n.boundVariables || {};

@@ -39,3 +39,11 @@ Cada conjunto é montado numa chamada `use_figma` que começa com um script de a
 **Referências**
 
 RF-06, RF-10, RF-11, RF-13, CT-05, CT-06, CT-07, CB-02, RN-03, RN-04. A tarefa corre sozinha na onda 4. O `docs/figma.md` é alterado na onda 5 pelas TASK-08, TASK-10 e TASK-12, que o Coordenador executa em sequência.
+
+**Como ficou**
+
+- Seção "Lote 1 · Ações e campos" no nó `15:2` da página `0:1`, com os conjuntos Button `15:133` (50 variantes), IconButton `16:28`, MenuButton `16:82`, TextField `17:42`, SelectField `17:76`, TextAreaField `17:100`, Checkbox `18:44`, Switch `18:78`, RadioGroup `18:190` e SegmentedField `18:239`.
+- Propriedades além dos eixos: texto `label` no Button, booleana `aberto` no MenuButton (mostra o menu com Editar e Excluir), `ajuda` no TextField e `checked` no Checkbox e no Switch (camadas "marcado" e "ligado").
+- O `combineAsVariants` posiciona as variantes pela largura de cada uma e elas se sobrepunham; as variantes foram redistribuídas numa grade uniforme, com 32 px entre colunas e linhas.
+- O `setBoundVariableForPaint` descarta a opacidade da tinta: o hover do success (22%) foi refeito com a opacidade aplicada depois da ligação.
+- A leitura do passo 7 deu `unbound: 0` nos 10 conjuntos, sem ajuste.

@@ -1,0 +1,32 @@
+.axisText {
+  fill: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.gridLine {
+  stroke: var(--border);
+  stroke-width: calc(var(--space) / 4);
+  shape-rendering: crispEdges;
+}
+
+.mark {
+  transition: opacity var(--motion-fast) var(--motion-ease-standard);
+}
+
+.mark:focus-visible {
+  outline: calc(var(--space) / 2) solid var(--primary);
+  outline-offset: calc(var(--space) / 2);
+}
+
+/* Não há token de opacidade; é número, não cor. */
+.dimmed {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}

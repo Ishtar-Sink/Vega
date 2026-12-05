@@ -1,0 +1,8 @@
+{
+  "docs/figma.md": {
+    "@@ -118,4 +118,17 @@": "Troca a recusa do tema escuro por uma explicação de que o arquivo tem só o modo claro, e acrescenta a tabela das oito cores de gráfico com o valor claro e o escuro provisório."
+  },
+  "vostok/work/tasks/SPEC-007/figma/variaveis-chart.json": {
+    "@@ -0,0 +1 @@": "Cria o retrato das oito variáveis de gráfico lidas de volta do Figma, na coleção Vega, no modo claro."
+  }
+}

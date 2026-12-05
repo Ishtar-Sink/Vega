@@ -3,7 +3,7 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-007
-- **Status:** pending
+- **Status:** done
 - **Onda:** 2
 - **Dependências:** TASK-01
 
@@ -22,10 +22,10 @@ Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 - **Tipo:** tarefa
 - **Descrição:** Variáveis `chart/1` a `chart/8` no modo claro do arquivo "Vega" e paleta escura registrada em `docs/figma.md`.
 - **Critérios de aceite:**
-  - [ ] O arquivo "Vega" do Figma tem as variáveis `chart/1` a `chart/8`, do tipo cor, com os valores do tema claro do código, no único modo "light" da coleção "Vega" (RF-22, CT-20).
-  - [ ] Cada variável de gráfico aponta para a variável CSS `--chart-N` do código e só pode ser usada em preenchimento e traço, nunca em texto (RF-22).
-  - [ ] A seção "Tema escuro" de `docs/figma.md` explica que o arquivo tem só o modo claro e registra os oito valores escuros provisórios da paleta de gráficos, iguais aos do código (RF-22, CT-20).
-  - [ ] O mapa de componentes e as demais seções de `docs/figma.md` ficam como estavam.
+  - [x] O arquivo "Vega" do Figma tem as variáveis `chart/1` a `chart/8`, do tipo cor, com os valores do tema claro do código, no único modo "light" da coleção "Vega" (RF-22, CT-20).
+  - [x] Cada variável de gráfico aponta para a variável CSS `--chart-N` do código e só pode ser usada em preenchimento e traço, nunca em texto (RF-22).
+  - [x] A seção "Tema escuro" de `docs/figma.md` explica que o arquivo tem só o modo claro e registra os oito valores escuros provisórios da paleta de gráficos, iguais aos do código (RF-22, CT-20).
+  - [x] O mapa de componentes e as demais seções de `docs/figma.md` ficam como estavam.
 - **Rótulos:** SPEC-007, mecanica
 - **Estimativa:** mecanica
 - **Bloqueada por:** TASK-01

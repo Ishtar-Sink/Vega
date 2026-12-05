@@ -33,6 +33,10 @@ As fórmulas e as matrizes são as do script de referência que fixou os número
 | `deltaE` e `toOklch` exportadas só do arquivo | Testar só por `checkChartPalette` | O CT-05 pede os ΔE de pares que passam, que a checagem não devolve |
 | Casos de teste com `#6E4DE3`, `#FFF37A` (L 0,950) e `#808080` | Outros valores | Cada um produz só a violação pedida, conferido no script de referência |
 
+**Como foi verificado**
+
+Os 16 testes de `src/theme/chart-palette.test.ts` passam, entre eles os seis ΔE de referência (20,5, 19,8 e 17,0 no claro; 38,2, 22,5 e 10,1 no escuro). A pasta `src/theme` passa no TypeScript, no ESLint e no Prettier, e `chart-palette.ts` tem 198 linhas, dentro do limite de 200. A regressão contra o baseline passou com os quatro comandos iguais. Os seis critérios de conclusão foram comprovados nas evidências e no código.
+
 **Riscos**
 
 - Uma mudança nas paletas da TASK-01 desloca os ΔE de referência: os seis casos de ΔE falham e apontam a cor.

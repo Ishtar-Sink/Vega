@@ -31,11 +31,19 @@ A Verificação deriva os valores esperados de `tokens.ts` e compara com o retra
 | Valores no documento em maiúsculas, como em `tokens.ts` | Minúsculas, como no CSS | O documento cita o código-fonte; a Verificação compara sem diferenciar maiúsculas |
 | Retrato com toda variável que tem `chart` no nome | Só as oito esperadas | Uma variável criada com nome errado aparece como `sobrando` |
 
+**O que foi feito**
+
+As variáveis `chart/1` a `chart/8` estão na coleção "Vega", no modo "light", com os IDs `VariableID:44:334` a `VariableID:44:341`. Cada uma aponta para `var(--chart-N)` e só aceita preenchimento e traço. A seção "Tema escuro" de `docs/figma.md` registra a paleta escura provisória, e a diff mostra mudanças só depois de `## Tema escuro`, com as três seções de sempre.
+
+**Como foi verificado**
+
+A Verificação leu de volta pelo conector e imprimiu `colecao=Vega`, `modos=light`, `total=8`, `faltando=0`, `diferentes=0`, `sobrando=0`, `sintaxe_errada=0`, `escopo_errado=0`, `doc_faltando=0`, `doc_diferentes=0` e `doc_provisorio=sim`. A evidência manual do print foi retirada a pedido do usuário (ajuste 1), e a leitura de volta pelo conector vale como conferência.
+
 **Riscos**
 
 - A coleção "Vega" falta, está duplicada ou ganhou um segundo modo: o script não grava nada e o passo 3 para.
 - O conector do Figma muda a forma de `codeSyntax` ou `scopes`: a Verificação acusa `sintaxe_errada` ou `escopo_errado`, e o passo 4 é ajustado só no que a skill `figma-use` exigir.
-- O print do painel de variáveis depende do usuário, quando a ferramenta não o tira.
+- A conferência das variáveis é a leitura de volta pelo conector, comparada com `src/theme/tokens.ts`; não há print do painel, que o conector não tira.
 
 **Referências**
 

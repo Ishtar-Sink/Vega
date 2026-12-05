@@ -1,0 +1,22 @@
+{
+  "base": "3215ce12d61574639be21d0093c8e24106a7f59e",
+  "frozen": true,
+  "reason": null,
+  "added": 14,
+  "removed": 1,
+  "files": [
+    {
+      "path": "docs/figma.md",
+      "action": "alterado",
+      "added": 14,
+      "removed": 1,
+      "hunks": [
+        "@@ -118,4 +118,17 @@ O agente lê o desenho com `get_design_context` e `get_screenshot` e compara com\n \n ## Tema escuro\n \n-Recusado: o plano Free não aceitou um segundo modo na coleção \"Vega\", e o arquivo tem só o tema claro. O tema escuro fica fora desta entrega.\n+O plano Free aceita um único modo de variáveis, e o arquivo tem só o tema claro: a coleção \"Vega\" não tem o modo escuro. Os valores escuros das variáveis `color/*` ficam no código, no objeto `dark` de `src/theme/tokens.ts`.\n+\n+As variáveis da paleta de gráficos, `chart/1` a `chart/8`, têm no arquivo só o valor claro. Os valores escuros delas ficam registrados aqui. Eles são provisórios e serão revistos quando o tema escuro for refeito.\n+\n+| Variável | Claro | Escuro (provisório) |\n+|---|---|---|\n+| `chart/1` | `#6D4CE2` | `#9887EF` |\n+| `chart/2` | `#F47230` | `#E76624` |\n+| `chart/3` | `#0891B2` | `#06A3C4` |\n+| `chart/4` | `#F2A600` | `#D28E05` |\n+| `chart/5` | `#EE7FAC` | `#E24D8B` |\n+| `chart/6` | `#008A17` | `#0AAC23` |\n+| `chart/7` | `#257DE0` | `#338CED` |\n+| `chart/8` | `#EC4647` | `#EB6263` |"
+      ],
+      "notes": [
+        "Troca a recusa do tema escuro por uma explicação de que o arquivo tem só o modo claro, e acrescenta a tabela das oito cores de gráfico com o valor claro e o escuro provisório."
+      ],
+      "before": false
+    }
+  ]
+}

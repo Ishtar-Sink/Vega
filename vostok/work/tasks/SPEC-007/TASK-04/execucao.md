@@ -96,4 +96,3 @@ As variáveis são criadas no arquivo "Vega" do Figma, pelo conector MCP do Figm
 
    Confira: `sed -n '/^## Tema escuro/,$p' docs/figma.md | grep -c '^| `chart/'` imprime `8`.
 7. Verificação (rodar): execute o bloco de "Verificação" a partir da raiz do projeto. Confira: as contagens todas em `0`, `doc_provisorio=sim` e código de saída 0. Com diferença nas variáveis, rode de novo os passos 3 e 4 (o passo 3 atualiza as variáveis existentes); com diferença no documento, refaça os passos 5 e 6.
-8. Print das variáveis (Figma): peça ao usuário um print da janela de variáveis locais do arquivo "Vega" (coleção "Vega", grupo `chart`, coluna do modo "light"), ou tire-o se a ferramenta permitir, e anexe-o como a evidência `variaveis-chart.png`. Confira: a imagem mostra as variáveis `1` a `8` do grupo `chart` com as amostras de cor.

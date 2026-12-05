@@ -118,4 +118,17 @@ O agente lê o desenho com `get_design_context` e `get_screenshot` e compara com
 
 ## Tema escuro
 
-Recusado: o plano Free não aceitou um segundo modo na coleção "Vega", e o arquivo tem só o tema claro. O tema escuro fica fora desta entrega.
+O plano Free aceita um único modo de variáveis, e o arquivo tem só o tema claro: a coleção "Vega" não tem o modo escuro. Os valores escuros das variáveis `color/*` ficam no código, no objeto `dark` de `src/theme/tokens.ts`.
+
+As variáveis da paleta de gráficos, `chart/1` a `chart/8`, têm no arquivo só o valor claro. Os valores escuros delas ficam registrados aqui. Eles são provisórios e serão revistos quando o tema escuro for refeito.
+
+| Variável | Claro | Escuro (provisório) |
+|---|---|---|
+| `chart/1` | `#6D4CE2` | `#9887EF` |
+| `chart/2` | `#F47230` | `#E76624` |
+| `chart/3` | `#0891B2` | `#06A3C4` |
+| `chart/4` | `#F2A600` | `#D28E05` |
+| `chart/5` | `#EE7FAC` | `#E24D8B` |
+| `chart/6` | `#008A17` | `#0AAC23` |
+| `chart/7` | `#257DE0` | `#338CED` |
+| `chart/8` | `#EC4647` | `#EB6263` |

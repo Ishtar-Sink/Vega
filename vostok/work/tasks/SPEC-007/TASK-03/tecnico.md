@@ -41,10 +41,27 @@ A acessibilidade fica em `useChartKeyboard` (tabindex itinerante: só a marca at
 | Setas param nas bordas, sem dar a volta | Dar a volta da última à primeira | A spec fixa limite nas bordas; dar a volta confunde quem navega sem ver o gráfico (CT-18). |
 | Posição ativa limitada ao tamanho atual da grade | Voltar à primeira marca quando a grade muda | Esconder uma série encolhe a grade; limitar mantém a parada de Tab numa marca que existe sem perder o lugar. |
 | Série com `colorSlot` repetido recebe a menor posição livre e avisa | Lançar erro ou aceitar duas séries com a mesma cor | O CB-08 pede o aviso em desenvolvimento e a próxima livre; erro quebraria a tela em produção. |
-| `ResizeObserver` falso que informa a largura na hora em que observa | Medir com `getBoundingClientRect` no primeiro desenho | O navegador também informa a largura logo depois de observar; um só caminho de medida, e o jsdom, que não tem layout, fica controlável (CT-19, CB-04). |
+| `useChartWidth` lê a largura com `getBoundingClientRect` assim que o contêiner é ligado e segue com o `ResizeObserver` | Só o `ResizeObserver`, como o plano previa | Corrigido na conferência do print: no print headless o primeiro aviso do observador chegava depois da pintura e o gráfico saía vazio. Com a leitura na ligação o gráfico desenha já no primeiro quadro. O teste `draws at once with the width read when the container is attached` cobre o caso. |
 | Eixo com `aria-hidden` e rótulos em `var(--text-muted)` | Eixo acessível com texto colorido pela série | Os valores já estão no nome de cada marca e na tabela; o texto nunca usa a cor da série (RNF-08). |
 | Comparação de tamanho no `dist/index.js` como publicado | Minificar de novo para medir | O build de biblioteca ES do Vite não tira os espaços; medir o arquivo publicado é estável e mais conservador para o limite de 40 KB, que a TASK-13 confere com o número do baseline. |
 | Arquivo extra `keyboard.utils.ts` com `nextPosition` e `clampPosition` | Lógica de teclas dentro do hook | [project/code-style-09]: funções puras ficam em `*.utils.ts` e são testadas sem React. |
+
+**Correções da conferência do print**
+
+O usuário conferiu o print `chart-core-360.png` e apontou dois defeitos. Cada um ganhou um teste de regressão.
+
+- `CHART_MARGIN.right` passou de 8 para 24, porque o último rótulo do eixo de horas ("12:00") saía cortado. O teste `leaves room on the right for half of the last bottom label`, em `chart-core.constants.test.ts`, fixa o valor 24.
+- `useChartWidth` passou a ler a largura com `getBoundingClientRect` na ligação do contêiner. Antes, o print headless saía sem gráficos. O teste `draws at once with the width read when the container is attached` cobre a correção.
+
+**Desvios do executor**
+
+- `KeyboardEvent` sem argumento de tipo no teclado, por causa do ESLint.
+- `Fragment` por marca no `ChartAxis`, com `key` em cada par de grade e rótulo.
+- O anel completo do `arcPath` desenhado em dois subcaminhos, o círculo externo e o interno, em vez de um arco só.
+
+**Como foi verificado**
+
+Os 12 arquivos de teste e os 70 testes de `src/chart-core` passam. TypeScript, ESLint e Prettier passam, não há cor literal, nenhum arquivo de produção passa de 200 linhas e nada do núcleo é exportado pelo índice. O print `chart-core-360.png` mostra, nos dois temas, as oito barras coloridas mais "Outros", os rótulos dos eixos em cinza e a linha interrompida às 10:00. O aviso "Falha apareceu: `src/chart-core`" na EV-01 é um falso positivo: o texto da Falha cita a pasta, que aparece legitimamente na saída.
 
 **Riscos**
 

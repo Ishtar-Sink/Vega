@@ -1,0 +1,11 @@
+{
+  "src/theme/index.ts": {
+    "@@ -13,8 +13,12 @@": "Exporta a checagem da paleta, os nomes das cores de gráfico e os tipos da violação, sem expor as funções auxiliares de cor."
+  },
+  "src/theme/chart-palette.ts": {
+    "@@ -0,0 +1,198 @@": "Cria a checagem da paleta de gráficos: converte as cores para OKLab, simula daltonismo e aponta cores fora da faixa de luminosidade ou croma e vizinhas parecidas demais."
+  },
+  "src/theme/chart-palette.test.ts": {
+    "@@ -0,0 +1,138 @@": "Cria os testes da checagem: distâncias de referência, conversão OKLCH, paletas padrão sem problemas e cada tipo de violação apontado."
+  }
+}

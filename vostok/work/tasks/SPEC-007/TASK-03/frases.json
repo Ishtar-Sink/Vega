@@ -1,0 +1,80 @@
+{
+  "src/chart-core/chart-axis.test.tsx": {
+    "@@ -0,0 +1,84 @@": "Testa que o eixo desenha um rótulo e uma linha de grade por marca, fica escondido do leitor de tela e usa só a cor de texto suave."
+  },
+  "src/chart-core/chart-axis.tsx": {
+    "@@ -0,0 +1,46 @@": "Cria o eixo interno dos gráficos, com linhas de grade e rótulos à esquerda ou embaixo, fora do leitor de tela."
+  },
+  "src/chart-core/chart-core.constants.test.ts": {
+    "@@ -0,0 +1,33 @@": "Testa os textos padrão em português, o limite de oito cores com \"Outros\" na cor da borda e, como regressão, a margem direita que guarda metade do último rótulo do eixo."
+  },
+  "src/chart-core/chart-core.constants.ts": {
+    "@@ -0,0 +1,25 @@": "Define os textos padrão em português, o limite de oito cores, a chave e a cor de \"Outros\" e as medidas do desenho, com a margem direita larga o bastante para o último rótulo do eixo."
+  },
+  "src/chart-core/chart-core.module.css": {
+    "@@ -0,0 +1,32 @@": "Cria os estilos do eixo, da grade, do foco e do esmaecimento das marcas, só com tokens do tema e sem animação com movimento reduzido."
+  },
+  "src/chart-core/chart-core.styles.test.ts": {
+    "@@ -0,0 +1,42 @@": "Testa que os estilos animam só com tokens de movimento, desligam a animação com movimento reduzido e não têm cor literal."
+  },
+  "src/chart-core/chart-core.types.ts": {
+    "@@ -0,0 +1,112 @@": "Define os tipos das séries, dos textos, da paleta resolvida e os tipos internos de escalas, teclado e eixo."
+  },
+  "src/chart-core/chart-frame-context.test.tsx": {
+    "@@ -0,0 +1,45 @@": "Testa que o gráfico com duas ou mais séries avisa fora do quadro e fica em silêncio dentro dele, com uma série ou em produção."
+  },
+  "src/chart-core/chart-frame-context.ts": {
+    "@@ -0,0 +1,19 @@": "Cria o contexto do quadro de gráfico e o aviso, só em desenvolvimento, para gráficos com várias séries fora dele."
+  },
+  "src/chart-core/format.utils.test.ts": {
+    "@@ -0,0 +1,12 @@": "Testa a formatação dos números no idioma pedido e o nome acessível de cada marca."
+  },
+  "src/chart-core/format.utils.ts": {
+    "@@ -0,0 +1,12 @@": "Formata os valores no idioma pedido e monta o nome de cada marca com série, categoria e valor."
+  },
+  "src/chart-core/keyboard.utils.test.ts": {
+    "@@ -0,0 +1,35 @@": "Testa o movimento por setas, Home e End na grade de marcas, parando nas bordas."
+  },
+  "src/chart-core/keyboard.utils.ts": {
+    "@@ -0,0 +1,48 @@": "Calcula a próxima marca pela tecla pressionada, sem dar a volta nas bordas."
+  },
+  "src/chart-core/path.utils.test.ts": {
+    "@@ -0,0 +1,60 @@": "Testa os caminhos de linha e área que quebram no ponto ausente e os arcos da rosca."
+  },
+  "src/chart-core/path.utils.ts": {
+    "@@ -0,0 +1,122 @@": "Desenha os caminhos de linha, área e fatia de rosca, levantando a caneta onde falta dado."
+  },
+  "src/chart-core/scale.utils.test.ts": {
+    "@@ -0,0 +1,76 @@": "Testa o eixo com números redondos e o zero, as faixas das categorias e o empilhamento com negativos."
+  },
+  "src/chart-core/scale.utils.ts": {
+    "@@ -0,0 +1,88 @@": "Cria as escalas linear e por faixas, o domínio arredondado com o zero e o empilhamento de positivos e negativos separados."
+  },
+  "src/chart-core/series.utils.test.ts": {
+    "@@ -0,0 +1,112 @@": "Testa a cor pela posição, a posição fixa, a repetida com aviso, o grupo \"Outros\" e que esconder uma série não muda as cores."
+  },
+  "src/chart-core/series.utils.ts": {
+    "@@ -0,0 +1,84 @@": "Dá a cada série a cor pela posição, junta da nona em diante em \"Outros\" e soma os valores delas."
+  },
+  "src/chart-core/time.utils.test.ts": {
+    "@@ -0,0 +1,54 @@": "Testa a grade regular de horas e dias em hora local, sem pular hora sem dado."
+  },
+  "src/chart-core/time.utils.ts": {
+    "@@ -0,0 +1,41 @@": "Monta os intervalos de hora ou de dia em hora local, sem pular os vazios, e formata os rótulos."
+  },
+  "src/chart-core/use-chart-keyboard.test.tsx": {
+    "@@ -0,0 +1,129 @@": "Testa que as marcas têm uma só parada de Tab e que as setas, Home e End movem o foco."
+  },
+  "src/chart-core/use-chart-keyboard.ts": {
+    "@@ -0,0 +1,29 @@": "Cria o hook de teclado com uma só marca focável por vez, movendo o foco entre as marcas."
+  },
+  "src/chart-core/use-chart-width.test.tsx": {
+    "@@ -0,0 +1,72 @@": "Testa que o gráfico mede a largura do contêiner, desenha de imediato com a largura lida na ligação, redesenha quando ela muda e não desenha com largura zero."
+  },
+  "src/chart-core/use-chart-width.ts": {
+    "@@ -0,0 +1,25 @@": "Cria o hook que mede a largura do contêiner já na ligação e acompanha as mudanças."
+  },
+  "src/test/chart.ts": {
+    "@@ -0,0 +1,73 @@": "Cria um medidor de tamanho falso para os testes de gráfico, com a largura controlada."
+  }
+}

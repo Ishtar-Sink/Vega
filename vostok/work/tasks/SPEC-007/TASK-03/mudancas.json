@@ -1,0 +1,347 @@
+{
+  "base": "3215ce12d61574639be21d0093c8e24106a7f59e",
+  "frozen": true,
+  "reason": null,
+  "added": 1510,
+  "removed": 0,
+  "files": [
+    {
+      "path": "src/chart-core/chart-axis.test.tsx",
+      "action": "criado",
+      "added": 84,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,84 @@\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+import { render } from '@testing-library/react';\n+import { ChartAxis } from './chart-axis';\n+import type { ChartAxisProps } from './chart-core.types';\n+\n+const css = readFileSync(join(import.meta.dirname, 'chart-core.module.css'), 'utf8');\n+const block = (selector: string) =>\n+  new RegExp(selector.replace('.', '\\\\.') + '\\\\s*\\\\{([^}]*)\\\\}').exec(css)?.[1] ?? '';\n+\n+const LEFT_TICKS = [\n+  { value: '0', position: 200 },\n+  { value: '50', position: 100 },\n+  { value: '100', position: 0 },\n+];\n+\n+function renderAxis(props: ChartAxisProps) {\n+  return render(\n+    <svg>\n+      <ChartAxis {...props} />\n+    </svg>,\n+  );\n+}\n+\n+describe('ChartAxis', () => {\n+  it('draws a label and a grid line per tick on the left axis', () => {\n+    const { container } = renderAxis({ orientation: 'left', length: 400, ticks: LEFT_TICKS });\n+    const texts = [...container.querySelectorAll('text')];\n+    const lines = [...container.querySelectorAll('line')];\n+    expect(texts.map((t) => t.textContent)).toEqual(['0', '50', '100']);\n+    expect(lines).toHaveLength(3);\n+    for (const line of lines) {\n+      expect(line).toHaveAttribute('x1', '0');\n+      expect(line).toHaveAttribute('x2', '400');\n+    }\n+    expect(lines[0]).toHaveAttribute('y1', '200');\n+    expect(lines[0]).toHaveAttribute('y2', '200');\n+    expect(texts[0]).toHaveAttribute('y', '200');\n+    expect(texts[0]).toHaveAttribute('x', '-8');\n+    expect(texts[0]).toHaveAttribute('text-anchor', 'end');\n+  });\n+\n+  it('places bottom labels below the plot', () => {\n+    const { container } = renderAxis({\n+      orientation: 'bottom',\n+      length: 200,\n+      ticks: [{ value: 'Seg', position: 40 }],\n+    });\n+    const text = container.querySelector('text');\n+    const line = container.querySelector('line');\n+    expect(text).toHaveAttribute('x', '40');\n+    expect(text).toHaveAttribute('y', '208');\n+    expect(line).toHaveAttribute('x1', '40');\n+    expect(line).toHaveAttribute('x2', '40');\n+    expect(line).toHaveAttribute('y1', '0');\n+    expect(line).toHaveAttribute('y2', '200');\n+  });\n+\n+  it('hides the axis from assistive technology', () => {\n+    const { container } = renderAxis({ orientation: 'left', length: 400, ticks: LEFT_TICKS });\n+    expect(container.querySelector('svg > g')).toHaveAttribute('aria-hidden', 'true');\n+  });\n+\n+  it('uses text tokens for labels, never series colors', () => {\n+    const { container } = renderAxis({ orientation: 'left', length: 400, ticks: LEFT_TICKS });\n+    for (const text of container.querySelectorAll('text')) {\n+      expect(text).toHaveClass('axisText');\n+      expect(text.getAttribute('style') ?? '').not.toContain('--chart-');\n+    }\n+    const axisText = block('.axisText');\n+    expect(axisText).toContain('fill: var(--text-muted)');\n+    expect(axisText).toContain('font-family: var(--font-body)');\n+    expect(axisText).toContain('font-size: var(--font-size-xs)');\n+    expect(axisText).not.toContain('--chart-');\n+  });\n+\n+  it('draws grid lines with the border token', () => {\n+    const { container } = renderAxis({ orientation: 'left', length: 400, ticks: LEFT_TICKS });\n+    for (const line of container.querySelectorAll('line')) {\n+      expect(line).toHaveClass('gridLine');\n+    }\n+    expect(block('.gridLine')).toContain('stroke: var(--border)');\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa que o eixo desenha um rótulo e uma linha de grade por marca, fica escondido do leitor de tela e usa só a cor de texto suave."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/chart-axis.tsx",
+      "action": "criado",
+      "added": 46,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,46 @@\n+import { Fragment } from 'react';\n+import { AXIS_LABEL_GAP } from './chart-core.constants';\n+import styles from './chart-core.module.css';\n+import type { ChartAxisProps } from './chart-core.types';\n+\n+/**\n+ * Eixo com grade e rótulos. `length` é o tamanho da área do gráfico no sentido das linhas de\n+ * grade (largura no eixo `left`, altura no `bottom`); quem usa envolve o eixo num\n+ * `<g transform=\"translate(margem)\">`.\n+ */\n+export function ChartAxis({ orientation, ticks, length }: ChartAxisProps) {\n+  // Fora da árvore de acessibilidade: os valores já estão no nome de cada marca e na tabela.\n+  return (\n+    <g aria-hidden=\"true\">\n+      {ticks.map(({ value, position }) =>\n+        orientation === 'left' ? (\n+          <Fragment key={value}>\n+            <line className={styles.gridLine} x1={0} x2={length} y1={position} y2={position} />\n+            <text\n+              className={styles.axisText}\n+              x={-AXIS_LABEL_GAP}\n+              y={position}\n+              textAnchor=\"end\"\n+              dominantBaseline=\"middle\"\n+            >\n+              {value}\n+            </text>\n+          </Fragment>\n+        ) : (\n+          <Fragment key={value}>\n+            <line className={styles.gridLine} x1={position} x2={position} y1={0} y2={length} />\n+            <text\n+              className={styles.axisText}\n+              x={position}\n+              y={length + AXIS_LABEL_GAP}\n+              textAnchor=\"middle\"\n+              dominantBaseline=\"hanging\"\n+            >\n+              {value}\n+            </text>\n+          </Fragment>\n+        ),\n+      )}\n+    </g>\n+  );\n+}"
+      ],
+      "notes": [
+        "Cria o eixo interno dos gráficos, com linhas de grade e rótulos à esquerda ou embaixo, fora do leitor de tela."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/chart-core.constants.test.ts",
+      "action": "criado",
+      "added": 33,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,33 @@\n+import {\n+  CHART_MARGIN,\n+  DEFAULT_CHART_LABELS,\n+  MAX_COLOR_SLOTS,\n+  OTHERS_COLOR,\n+  OTHERS_KEY,\n+} from './chart-core.constants';\n+\n+describe('chart-core constants', () => {\n+  it('has the default labels in Portuguese', () => {\n+    expect(DEFAULT_CHART_LABELS).toEqual({\n+      showTable: 'Ver tabela',\n+      showChart: 'Ver gráfico',\n+      others: 'Outros',\n+      empty: 'Sem dados para mostrar',\n+      legend: 'Legenda',\n+      increase: 'Alta',\n+      decrease: 'Queda',\n+      noChange: 'Estável',\n+    });\n+  });\n+\n+  it('caps the palette at eight colors with a neutral Others', () => {\n+    expect(MAX_COLOR_SLOTS).toBe(8);\n+    expect(OTHERS_KEY).toBe('__others__');\n+    expect(OTHERS_COLOR).toBe('var(--border-strong)');\n+  });\n+\n+  // Regressão: com margem direita de 8, o último rótulo do eixo de horas (\"12:00\") saía cortado.\n+  it('leaves room on the right for half of the last bottom label', () => {\n+    expect(CHART_MARGIN.right).toBe(24);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa os textos padrão em português, o limite de oito cores com \"Outros\" na cor da borda e, como regressão, a margem direita que guarda metade do último rótulo do eixo."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/chart-core.constants.ts",
+      "action": "criado",
+      "added": 25,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,25 @@\n+import type { ChartLabels, OthersKey } from './chart-core.types';\n+\n+/** Textos padrão dos gráficos, em pt-br. */\n+export const DEFAULT_CHART_LABELS: ChartLabels = {\n+  showTable: 'Ver tabela',\n+  showChart: 'Ver gráfico',\n+  others: 'Outros',\n+  empty: 'Sem dados para mostrar',\n+  legend: 'Legenda',\n+  increase: 'Alta',\n+  decrease: 'Queda',\n+  noChange: 'Estável',\n+};\n+\n+export const MAX_COLOR_SLOTS = 8;\n+export const OTHERS_KEY: OthersKey = '__others__';\n+export const OTHERS_COLOR = 'var(--border-strong)';\n+\n+// As medidas são coordenadas do SVG, não estilo, por isso ficam aqui e não em tokens.\n+export const CHART_HEIGHT = 240;\n+// A margem direita guarda metade do último rótulo do eixo de baixo, que fica centrado na borda.\n+export const CHART_MARGIN = { top: 8, right: 24, bottom: 28, left: 44 } as const;\n+/** Distância do rótulo ao eixo, em unidades do SVG. */\n+export const AXIS_LABEL_GAP = 8;\n+export const DEFAULT_LOCALE = 'pt-BR';"
+      ],
+      "notes": [
+        "Define os textos padrão em português, o limite de oito cores, a chave e a cor de \"Outros\" e as medidas do desenho, com a margem direita larga o bastante para o último rótulo do eixo."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/chart-core.module.css",
+      "action": "criado",
+      "added": 32,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,32 @@\n+.axisText {\n+  fill: var(--text-muted);\n+  font-family: var(--font-body);\n+  font-size: var(--font-size-xs);\n+  font-variant-numeric: tabular-nums;\n+}\n+\n+.gridLine {\n+  stroke: var(--border);\n+  stroke-width: calc(var(--space) / 4);\n+  shape-rendering: crispEdges;\n+}\n+\n+.mark {\n+  transition: opacity var(--motion-fast) var(--motion-ease-standard);\n+}\n+\n+.mark:focus-visible {\n+  outline: calc(var(--space) / 2) solid var(--primary);\n+  outline-offset: calc(var(--space) / 2);\n+}\n+\n+/* Não há token de opacidade; é número, não cor. */\n+.dimmed {\n+  opacity: 0.4;\n+}\n+\n+@media (prefers-reduced-motion: reduce) {\n+  .mark {\n+    transition: none;\n+  }\n+}"
+      ],
+      "notes": [
+        "Cria os estilos do eixo, da grade, do foco e do esmaecimento das marcas, só com tokens do tema e sem animação com movimento reduzido."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/chart-core.styles.test.ts",
+      "action": "criado",
+      "added": 42,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,42 @@\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+\n+const css = readFileSync(join(import.meta.dirname, 'chart-core.module.css'), 'utf8');\n+const block = (selector: string) => {\n+  const escaped = selector.replace(/[.:]/g, (char) => '\\\\' + char);\n+  return new RegExp('(?:^|\\\\n)' + escaped + '\\\\s*\\\\{([^}]*)\\\\}').exec(css)?.[1] ?? '';\n+};\n+\n+describe('chart-core styles', () => {\n+  it('fades marks only with motion tokens', () => {\n+    expect(block('.mark')).toMatch(\n+      /transition:\\s*opacity var\\(--motion-fast\\) var\\(--motion-ease-standard\\)/,\n+    );\n+    const declarations = css.match(/(?:transition|animation):[^;]*/g) ?? [];\n+    for (const declaration of declarations.filter((d) => !/:\\s*none/.test(d))) {\n+      expect(declaration).toContain('var(--motion-');\n+    }\n+  });\n+\n+  it('turns transitions off with reduced motion', () => {\n+    expect(css).toMatch(\n+      /@media \\(prefers-reduced-motion: reduce\\)\\s*\\{\\s*\\.mark\\s*\\{[^}]*transition:\\s*none/,\n+    );\n+  });\n+\n+  it('shows a focus ring on the focused mark', () => {\n+    expect(block('.mark:focus-visible')).toContain(\n+      'outline: calc(var(--space) / 2) solid var(--primary)',\n+    );\n+  });\n+\n+  it('dims a mark without changing its color', () => {\n+    const dimmed = block('.dimmed');\n+    expect(dimmed).toContain('opacity:');\n+    expect(dimmed).not.toContain('fill');\n+  });\n+\n+  it('declares no literal color', () => {\n+    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa que os estilos animam só com tokens de movimento, desligam a animação com movimento reduzido e não têm cor literal."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/chart-core.types.ts",
+      "action": "criado",
+      "added": 112,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,112 @@\n+import type { KeyboardEvent } from 'react';\n+\n+/** Posição de cor da paleta categórica, de 1 a 8. */\n+export type ColorSlot = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;\n+\n+/** Série de um gráfico. */\n+export interface ChartSeries<K extends string = string> {\n+  /** Identifica a série nos dados. */\n+  key: K;\n+  /** Nome que aparece na legenda, na dica e na tabela. */\n+  name: string;\n+  /** Fixa a posição de cor, de 1 a 8; sem ela, vale a posição da série na lista. */\n+  colorSlot?: ColorSlot;\n+}\n+\n+/** Textos dos gráficos, para traduzir ou trocar. */\n+export interface ChartLabels {\n+  /** Botão que troca o gráfico pela tabela. */\n+  showTable: string;\n+  /** Botão que volta da tabela para o gráfico. */\n+  showChart: string;\n+  /** Nome da série que junta as excedentes, da 9ª em diante. */\n+  others: string;\n+  /** Mensagem sem dados. */\n+  empty: string;\n+  /** Nome acessível da legenda. */\n+  legend: string;\n+  /** Variação para cima. */\n+  increase: string;\n+  /** Variação para baixo. */\n+  decrease: string;\n+  /** Sem variação. */\n+  noChange: string;\n+}\n+\n+/** Chave da série \"Outros\". */\n+export type OthersKey = '__others__';\n+\n+/** Série com a cor resolvida. */\n+export interface ResolvedSeries<K extends string = string> {\n+  /** Chave da série, ou a de \"Outros\". */\n+  key: K | OthersKey;\n+  /** Nome exibido. */\n+  name: string;\n+  /** Cor como variável CSS, ex.: `var(--chart-3)`. */\n+  color: string;\n+  /** Posição de cor; `null` em \"Outros\". */\n+  slot: ColorSlot | null;\n+  /** Chaves que a série representa: `[key]` ou, em \"Outros\", todas as excedentes. */\n+  keys: readonly K[];\n+}\n+\n+/** Resultado da resolução das cores das séries. */\n+export interface ResolvedPalette<K extends string = string> {\n+  /** Todas as séries, com \"Outros\" no fim quando houver excedentes. */\n+  all: readonly ResolvedSeries<K>[];\n+  /** As séries que não estão escondidas. */\n+  visible: readonly ResolvedSeries<K>[];\n+  /** Chaves das séries agrupadas em \"Outros\". */\n+  overflow: readonly K[];\n+}\n+\n+/** Intervalo do eixo de tempo. */\n+export type TimeBucket = 'hour' | 'day';\n+\n+export interface ChartPoint {\n+  x: number;\n+  y: number;\n+}\n+\n+export interface LinearScale {\n+  map: (value: number) => number;\n+  ticks: (count?: number) => number[];\n+}\n+\n+export interface BandScale {\n+  map: (key: string) => number;\n+  bandwidth: number;\n+}\n+\n+export interface ChartPosition {\n+  row: number;\n+  column: number;\n+}\n+\n+export interface ChartKeyboardOptions {\n+  rows: number;\n+  columns: number;\n+}\n+\n+export interface ChartKeyboard {\n+  active: ChartPosition;\n+  setActive: (position: ChartPosition) => void;\n+  onKeyDown: (event: KeyboardEvent) => void;\n+  tabIndexOf: (row: number, column: number) => 0 | -1;\n+  isActive: (row: number, column: number) => boolean;\n+}\n+\n+export interface ChartTick {\n+  value: string;\n+  position: number;\n+}\n+\n+export interface ChartAxisProps {\n+  orientation: 'bottom' | 'left';\n+  ticks: readonly ChartTick[];\n+  length: number;\n+}\n+\n+export interface ChartFrameContextValue {\n+  inFrame: true;\n+}"
+      ],
+      "notes": [
+        "Define os tipos das séries, dos textos, da paleta resolvida e os tipos internos de escalas, teclado e eixo."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/chart-frame-context.test.tsx",
+      "action": "criado",
+      "added": 45,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,45 @@\n+import { render } from '@testing-library/react';\n+import { ChartFrameContext, useChartFrameWarning } from './chart-frame-context';\n+\n+function Probe({ count }: { count: number }) {\n+  useChartFrameWarning('BarChart', count);\n+  return null;\n+}\n+\n+describe('useChartFrameWarning', () => {\n+  it('warns outside a ChartFrame with two or more series', () => {\n+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);\n+    render(<Probe count={2} />);\n+    expect(warn).toHaveBeenCalledWith(\n+      'BarChart: com duas ou mais séries, use o gráfico dentro de um ChartFrame, que mostra a legenda e a tabela.',\n+    );\n+    warn.mockRestore();\n+  });\n+\n+  it('does not warn with a single series', () => {\n+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);\n+    render(<Probe count={1} />);\n+    expect(warn).not.toHaveBeenCalled();\n+    warn.mockRestore();\n+  });\n+\n+  it('does not warn inside a ChartFrame', () => {\n+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);\n+    render(\n+      <ChartFrameContext value={{ inFrame: true }}>\n+        <Probe count={3} />\n+      </ChartFrameContext>,\n+    );\n+    expect(warn).not.toHaveBeenCalled();\n+    warn.mockRestore();\n+  });\n+\n+  it('does not warn in production', () => {\n+    vi.stubEnv('NODE_ENV', 'production');\n+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);\n+    render(<Probe count={2} />);\n+    expect(warn).not.toHaveBeenCalled();\n+    warn.mockRestore();\n+    vi.unstubAllEnvs();\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa que o gráfico com duas ou mais séries avisa fora do quadro e fica em silêncio dentro dele, com uma série ou em produção."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/chart-frame-context.ts",
+      "action": "criado",
+      "added": 19,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,19 @@\n+import { createContext, useContext, useEffect } from 'react';\n+import type { ChartFrameContextValue } from './chart-core.types';\n+import { isDevelopment } from './series.utils';\n+\n+/** Contexto que o `ChartFrame` (TASK-12) fornece com `{ inFrame: true }` (RF-18, RN-03). */\n+export const ChartFrameContext = createContext<ChartFrameContextValue | null>(null);\n+\n+/** Avisa, em desenvolvimento, quando um gráfico com duas ou mais séries fica fora do `ChartFrame`. */\n+export function useChartFrameWarning(componentName: string, seriesCount: number): void {\n+  const frame = useContext(ChartFrameContext);\n+  const shouldWarn = frame === null && seriesCount >= 2;\n+  useEffect(() => {\n+    if (!shouldWarn || !isDevelopment()) return;\n+    console.warn(\n+      componentName +\n+        ': com duas ou mais séries, use o gráfico dentro de um ChartFrame, que mostra a legenda e a tabela.',\n+    );\n+  }, [shouldWarn, componentName]);\n+}"
+      ],
+      "notes": [
+        "Cria o contexto do quadro de gráfico e o aviso, só em desenvolvimento, para gráficos com várias séries fora dele."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/format.utils.test.ts",
+      "action": "criado",
+      "added": 12,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,12 @@\n+import { defaultFormatValue, markLabel } from './format.utils';\n+\n+describe('format', () => {\n+  it('formats numbers in pt-BR by default', () => {\n+    expect(defaultFormatValue()(1234.5)).toBe('1.234,5');\n+    expect(defaultFormatValue('en-US')(1234.5)).toBe('1,234.5');\n+  });\n+\n+  it('names a mark with series, category and value', () => {\n+    expect(markLabel('Retrabalho', '08:00', '12')).toBe('Retrabalho, 08:00: 12');\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa a formatação dos números no idioma pedido e o nome acessível de cada marca."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/format.utils.ts",
+      "action": "criado",
+      "added": 12,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,12 @@\n+import { DEFAULT_LOCALE } from './chart-core.constants';\n+\n+/** Formatação padrão dos valores no `locale`. */\n+export function defaultFormatValue(locale: string = DEFAULT_LOCALE): (value: number) => string {\n+  const format = new Intl.NumberFormat(locale);\n+  return (value) => format.format(value);\n+}\n+\n+/** Nome acessível de cada marca: série, categoria e valor (RF-19). */\n+export function markLabel(seriesName: string, category: string, formatted: string): string {\n+  return `${seriesName}, ${category}: ${formatted}`;\n+}"
+      ],
+      "notes": [
+        "Formata os valores no idioma pedido e monta o nome de cada marca com série, categoria e valor."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/keyboard.utils.test.ts",
+      "action": "criado",
+      "added": 35,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,35 @@\n+import { clampPosition, nextPosition } from './keyboard.utils';\n+\n+const move = (row: number, column: number, key: string) => nextPosition({ row, column }, key, 3, 4);\n+\n+describe('keyboard positions', () => {\n+  it('moves across columns and rows', () => {\n+    expect(move(0, 0, 'ArrowRight')).toEqual({ row: 0, column: 1 });\n+    expect(move(0, 0, 'ArrowDown')).toEqual({ row: 1, column: 0 });\n+    expect(move(1, 1, 'ArrowLeft')).toEqual({ row: 1, column: 0 });\n+    expect(move(1, 1, 'ArrowUp')).toEqual({ row: 0, column: 1 });\n+  });\n+\n+  it('jumps to the first and last column', () => {\n+    expect(move(2, 1, 'End')).toEqual({ row: 2, column: 3 });\n+    expect(move(2, 1, 'Home')).toEqual({ row: 2, column: 0 });\n+  });\n+\n+  it('stops at the edges without wrapping', () => {\n+    expect(move(0, 0, 'ArrowLeft')).toEqual({ row: 0, column: 0 });\n+    expect(move(0, 0, 'ArrowUp')).toEqual({ row: 0, column: 0 });\n+    expect(move(2, 3, 'ArrowRight')).toEqual({ row: 2, column: 3 });\n+    expect(move(2, 3, 'ArrowDown')).toEqual({ row: 2, column: 3 });\n+  });\n+\n+  it('ignores other keys', () => {\n+    expect(move(0, 0, 'Enter')).toBeNull();\n+    expect(move(0, 0, 'a')).toBeNull();\n+    expect(move(0, 0, 'Tab')).toBeNull();\n+  });\n+\n+  it('clamps a position to a smaller grid', () => {\n+    expect(clampPosition({ row: 2, column: 3 }, 2, 2)).toEqual({ row: 1, column: 1 });\n+    expect(clampPosition({ row: 1, column: 1 }, 0, 0)).toEqual({ row: 0, column: 0 });\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa o movimento por setas, Home e End na grade de marcas, parando nas bordas."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/keyboard.utils.ts",
+      "action": "criado",
+      "added": 48,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,48 @@\n+import type { ChartPosition } from './chart-core.types';\n+\n+function clamp(n: number, size: number): number {\n+  return Math.min(Math.max(0, n), Math.max(0, size - 1));\n+}\n+\n+/** Limita a posição ao tamanho da grade. */\n+export function clampPosition(\n+  position: ChartPosition,\n+  rows: number,\n+  columns: number,\n+): ChartPosition {\n+  return { row: clamp(position.row, rows), column: clamp(position.column, columns) };\n+}\n+\n+/** Próxima posição pela tecla, sem dar a volta nas bordas; `null` numa tecla sem efeito. */\n+export function nextPosition(\n+  position: ChartPosition,\n+  key: string,\n+  rows: number,\n+  columns: number,\n+): ChartPosition | null {\n+  const { row, column } = position;\n+  let next: ChartPosition;\n+  switch (key) {\n+    case 'ArrowRight':\n+      next = { row, column: column + 1 };\n+      break;\n+    case 'ArrowLeft':\n+      next = { row, column: column - 1 };\n+      break;\n+    case 'ArrowDown':\n+      next = { row: row + 1, column };\n+      break;\n+    case 'ArrowUp':\n+      next = { row: row - 1, column };\n+      break;\n+    case 'Home':\n+      next = { row, column: 0 };\n+      break;\n+    case 'End':\n+      next = { row, column: columns - 1 };\n+      break;\n+    default:\n+      return null;\n+  }\n+  return clampPosition(next, rows, columns);\n+}"
+      ],
+      "notes": [
+        "Calcula a próxima marca pela tecla pressionada, sem dar a volta nas bordas."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/path.utils.test.ts",
+      "action": "criado",
+      "added": 60,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,60 @@\n+import { arcPath, areaPath, linePath } from './path.utils';\n+\n+describe('paths', () => {\n+  it('draws a line through the points', () => {\n+    expect(\n+      linePath([\n+        { x: 0, y: 10 },\n+        { x: 10, y: 20 },\n+      ]),\n+    ).toBe('M0,10L10,20');\n+    expect(linePath([])).toBe('');\n+  });\n+\n+  it('breaks the line at a missing point', () => {\n+    expect(\n+      linePath([{ x: 0, y: 10 }, { x: 10, y: 20 }, null, { x: 30, y: 5 }, { x: 40, y: 15 }]),\n+    ).toBe('M0,10L10,20M30,5L40,15');\n+  });\n+\n+  it('rounds coordinates to two decimals', () => {\n+    expect(linePath([null, { x: 1.234, y: 5.678 }])).toBe('M1.23,5.68');\n+  });\n+\n+  it('closes the area down to its base', () => {\n+    expect(\n+      areaPath(\n+        [\n+          { x: 0, y: 10 },\n+          { x: 10, y: 20 },\n+        ],\n+        [\n+          { x: 0, y: 50 },\n+          { x: 10, y: 50 },\n+        ],\n+      ),\n+    ).toBe('M0,10L10,20L10,50L0,50Z');\n+  });\n+\n+  it('splits the area at a missing point', () => {\n+    const top = [{ x: 0, y: 10 }, { x: 10, y: 20 }, null, { x: 30, y: 5 }, { x: 40, y: 15 }];\n+    const base = [{ x: 0, y: 50 }, { x: 10, y: 50 }, null, { x: 30, y: 50 }, { x: 40, y: 50 }];\n+    expect(areaPath(top, base)).toBe('M0,10L10,20L10,50L0,50ZM30,5L40,15L40,50L30,50Z');\n+  });\n+\n+  it('draws a donut slice clockwise from the top', () => {\n+    expect(arcPath(50, 50, 30, 40, 0, Math.PI / 2)).toBe(\n+      'M50,10A40,40,0,0,1,90,50L80,50A30,30,0,0,0,50,20Z',\n+    );\n+    expect(arcPath(50, 50, 30, 40, 0, 1.5 * Math.PI)).toBe(\n+      'M50,10A40,40,0,1,1,10,50L20,50A30,30,0,1,0,50,20Z',\n+    );\n+  });\n+\n+  it('draws a full ring in two halves', () => {\n+    const path = arcPath(50, 50, 30, 40, 0, 2 * Math.PI);\n+    expect(path.match(/A40,40/g)).toHaveLength(2);\n+    expect(path.match(/A30,30/g)).toHaveLength(2);\n+    expect(path).not.toContain('NaN');\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa os caminhos de linha e área que quebram no ponto ausente e os arcos da rosca."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/path.utils.ts",
+      "action": "criado",
+      "added": 122,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,122 @@\n+import type { ChartPoint } from './chart-core.types';\n+\n+// Duas casas; `-0` vira `0`.\n+function num(n: number): string {\n+  return String(Math.round(n * 100) / 100 + 0);\n+}\n+\n+function pair(point: ChartPoint): string {\n+  return num(point.x) + ',' + num(point.y);\n+}\n+\n+/** Caminho da linha; um ponto `null` levanta a caneta (CB-09). */\n+export function linePath(points: readonly (ChartPoint | null)[]): string {\n+  let path = '';\n+  let penDown = false;\n+  for (const point of points) {\n+    if (!point) {\n+      penDown = false;\n+      continue;\n+    }\n+    path += (penDown ? 'L' : 'M') + pair(point);\n+    penDown = true;\n+  }\n+  return path;\n+}\n+\n+function segments(\n+  top: readonly (ChartPoint | null)[],\n+  base: readonly (ChartPoint | null)[],\n+): [ChartPoint, ChartPoint][][] {\n+  const result: [ChartPoint, ChartPoint][][] = [];\n+  let current: [ChartPoint, ChartPoint][] = [];\n+  top.forEach((point, i) => {\n+    const under = base[i];\n+    if (point && under) {\n+      current.push([point, under]);\n+      return;\n+    }\n+    if (current.length > 0) result.push(current);\n+    current = [];\n+  });\n+  if (current.length > 0) result.push(current);\n+  return result;\n+}\n+\n+/** Caminho da área entre o topo e a base, dividido onde falta um ponto. */\n+export function areaPath(\n+  top: readonly (ChartPoint | null)[],\n+  base: readonly (ChartPoint | null)[],\n+): string {\n+  return segments(top, base)\n+    .map((segment) => {\n+      const upper = segment.map(([point]) => pair(point));\n+      const lower = segment.map(([, under]) => pair(under)).reverse();\n+      return 'M' + upper.join('L') + 'L' + lower.join('L') + 'Z';\n+    })\n+    .join('');\n+}\n+\n+function polar(cx: number, cy: number, r: number, a: number): string {\n+  return pair({ x: cx + r * Math.sin(a), y: cy - r * Math.cos(a) });\n+}\n+\n+function slice(\n+  cx: number,\n+  cy: number,\n+  inner: number,\n+  outer: number,\n+  start: number,\n+  end: number,\n+): string {\n+  const large = end - start > Math.PI ? '1' : '0';\n+  return (\n+    'M' +\n+    polar(cx, cy, outer, start) +\n+    'A' +\n+    num(outer) +\n+    ',' +\n+    num(outer) +\n+    ',0,' +\n+    large +\n+    ',1,' +\n+    polar(cx, cy, outer, end) +\n+    'L' +\n+    polar(cx, cy, inner, end) +\n+    'A' +\n+    num(inner) +\n+    ',' +\n+    num(inner) +\n+    ',0,' +\n+    large +\n+    ',0,' +\n+    polar(cx, cy, inner, start) +\n+    'Z'\n+  );\n+}\n+\n+// Círculo fechado em duas metades; o sentido oposto do interno abre o furo do anel.\n+function circle(cx: number, cy: number, r: number, start: number, sweep: string): string {\n+  const arc = 'A' + num(r) + ',' + num(r) + ',0,0,' + sweep + ',';\n+  const from = polar(cx, cy, r, start);\n+  const half = sweep === '1' ? start + Math.PI : start - Math.PI;\n+  return 'M' + from + arc + polar(cx, cy, r, half) + arc + from + 'Z';\n+}\n+\n+/**\n+ * Fatia da rosca, com ângulos em radianos, `0` às 12 horas e sentido horário.\n+ * O anel completo sai em duas metades: o arco SVG com início igual ao fim não desenha nada.\n+ */\n+export function arcPath(\n+  cx: number,\n+  cy: number,\n+  inner: number,\n+  outer: number,\n+  start: number,\n+  end: number,\n+): string {\n+  if (end - start >= 2 * Math.PI - 1e-9) {\n+    return circle(cx, cy, outer, start, '1') + circle(cx, cy, inner, start, '0');\n+  }\n+  return slice(cx, cy, inner, outer, start, end);\n+}"
+      ],
+      "notes": [
+        "Desenha os caminhos de linha, área e fatia de rosca, levantando a caneta onde falta dado."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/scale.utils.test.ts",
+      "action": "criado",
+      "added": 76,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,76 @@\n+import { bandScale, linearScale, niceDomain, stackValues } from './scale.utils';\n+\n+describe('scales', () => {\n+  it('rounds the domain to nice numbers and includes zero', () => {\n+    expect(niceDomain(0, 87)).toEqual([0, 100]);\n+    expect(niceDomain(3, 7)).toEqual([0, 8]);\n+    expect(niceDomain(0, 12)).toEqual([0, 12.5]);\n+    expect(niceDomain(0, 0.9)).toEqual([0, 1]);\n+  });\n+\n+  it('extends the domain below zero for negative values', () => {\n+    expect(niceDomain(-12, 30)).toEqual([-20, 30]);\n+    expect(niceDomain(-5, -1)).toEqual([-5, 0]);\n+  });\n+\n+  it('falls back to zero to one without data', () => {\n+    expect(niceDomain(0, 0)).toEqual([0, 1]);\n+    expect(niceDomain(Infinity, -Infinity)).toEqual([0, 1]);\n+  });\n+\n+  it('maps values linearly', () => {\n+    const scale = linearScale([0, 100], [200, 0]);\n+    expect(scale.map(25)).toBe(150);\n+    expect(scale.map(0)).toBe(200);\n+    expect(scale.map(100)).toBe(0);\n+    expect(linearScale([-20, 30], [0, 100]).map(0)).toBe(40);\n+    expect(linearScale([5, 5], [0, 100]).map(5)).toBe(0);\n+  });\n+\n+  it('makes nice ticks', () => {\n+    expect(linearScale([0, 100], [200, 0]).ticks()).toEqual([0, 20, 40, 60, 80, 100]);\n+    expect(linearScale([0, 100], [200, 0]).ticks(2)).toEqual([0, 50, 100]);\n+    expect(linearScale([-20, 30], [0, 100]).ticks()).toEqual([-20, -10, 0, 10, 20, 30]);\n+    expect(linearScale([0, 1], [0, 1]).ticks()).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1]);\n+    expect(linearScale([0, 12.5], [0, 1]).ticks()).toEqual([0, 2.5, 5, 7.5, 10, 12.5]);\n+  });\n+\n+  it('splits a range into bands', () => {\n+    const bands = bandScale(['a', 'b', 'c', 'd'], [0, 400]);\n+    expect(bands.bandwidth).toBe(80);\n+    expect(bands.map('a')).toBe(10);\n+    expect(bands.map('b')).toBe(110);\n+    expect(bands.map('d')).toBe(310);\n+    const tight = bandScale(['a', 'b', 'c', 'd'], [0, 400], 0);\n+    expect(tight.bandwidth).toBe(100);\n+    expect(tight.map('b')).toBe(100);\n+    expect(bands.map('x')).toBeNaN();\n+    expect(bandScale([], [0, 400]).bandwidth).toBe(0);\n+  });\n+\n+  it('stacks positives up and negatives down', () => {\n+    expect(\n+      stackValues([\n+        [3, -2, 4],\n+        [-1, -1, 2],\n+      ]),\n+    ).toEqual([\n+      [\n+        [0, 3],\n+        [0, -2],\n+        [3, 7],\n+      ],\n+      [\n+        [0, -1],\n+        [-1, -2],\n+        [0, 2],\n+      ],\n+    ]);\n+    expect(stackValues([[0, 5]])).toEqual([\n+      [\n+        [0, 0],\n+        [0, 5],\n+      ],\n+    ]);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa o eixo com números redondos e o zero, as faixas das categorias e o empilhamento com negativos."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/scale.utils.ts",
+      "action": "criado",
+      "added": 88,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,88 @@\n+import type { BandScale, LinearScale } from './chart-core.types';\n+\n+// Tira o erro de ponto flutuante de contas como 0,1 × 3.\n+function round12(n: number): number {\n+  return Number(n.toPrecision(12));\n+}\n+\n+const NICE_FACTORS = [1, 2, 2.5, 5, 10];\n+\n+function niceStep(raw: number): number {\n+  const exp = Math.floor(Math.log10(raw));\n+  const f = round12(raw / 10 ** exp);\n+  let factor = 10;\n+  for (const candidate of NICE_FACTORS) {\n+    if (candidate >= f) {\n+      factor = candidate;\n+      break;\n+    }\n+  }\n+  return round12(factor * 10 ** exp);\n+}\n+\n+/** Domínio arredondado para números redondos, sempre com o zero. */\n+export function niceDomain(min: number, max: number, count = 5): [number, number] {\n+  if (!Number.isFinite(min) || !Number.isFinite(max)) return [0, 1];\n+  // Incluir o zero mantém um só eixo com a base no zero (RN-05).\n+  const lo = Math.min(0, min);\n+  const hi = Math.max(0, max);\n+  if (lo === hi) return [0, 1];\n+  const step = niceStep((hi - lo) / count);\n+  return [round12(Math.floor(lo / step) * step), round12(Math.ceil(hi / step) * step)];\n+}\n+\n+/** Escala linear do domínio para o intervalo, com marcas redondas. */\n+export function linearScale(\n+  domain: readonly [number, number],\n+  range: readonly [number, number],\n+): LinearScale {\n+  const [d0, d1] = domain;\n+  const [r0, r1] = range;\n+  return {\n+    map: (value) => (d0 === d1 ? r0 : r0 + ((value - d0) / (d1 - d0)) * (r1 - r0)),\n+    ticks: (count = 5) => {\n+      if (d0 === d1) return [d0];\n+      const step = niceStep((d1 - d0) / count);\n+      const ticks: number[] = [];\n+      for (let i = Math.ceil(round12(d0 / step)); round12(i * step) <= d1; i += 1) {\n+        ticks.push(round12(i * step));\n+      }\n+      return ticks;\n+    },\n+  };\n+}\n+\n+/** Divide o intervalo em faixas iguais, uma por chave. */\n+export function bandScale(\n+  keys: readonly string[],\n+  range: readonly [number, number],\n+  padding = 0.2,\n+): BandScale {\n+  const [r0, r1] = range;\n+  const step = keys.length === 0 ? 0 : (r1 - r0) / keys.length;\n+  return {\n+    bandwidth: step * (1 - padding),\n+    map: (key) => {\n+      const i = keys.indexOf(key);\n+      return i < 0 ? NaN : r0 + i * step + (step * padding) / 2;\n+    },\n+  };\n+}\n+\n+/** Empilha cada linha: positivos para cima do zero e negativos para baixo, separados (CB-02). */\n+export function stackValues(rows: readonly (readonly number[])[]): [number, number][][] {\n+  return rows.map((row) => {\n+    let pos = 0;\n+    let neg = 0;\n+    return row.map((v): [number, number] => {\n+      if (v >= 0) {\n+        const segment: [number, number] = [pos, pos + v];\n+        pos += v;\n+        return segment;\n+      }\n+      const segment: [number, number] = [neg, neg + v];\n+      neg += v;\n+      return segment;\n+    });\n+  });\n+}"
+      ],
+      "notes": [
+        "Cria as escalas linear e por faixas, o domínio arredondado com o zero e o empilhamento de positivos e negativos separados."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/series.utils.test.ts",
+      "action": "criado",
+      "added": 112,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,112 @@\n+import type { ChartSeries } from './chart-core.types';\n+import { othersValue, resolveSeries, seriesColor } from './series.utils';\n+\n+const series = (n: number): ChartSeries[] =>\n+  Array.from({ length: n }, (_, i) => ({\n+    key: 's' + String(i + 1),\n+    name: 'Série ' + String(i + 1),\n+  }));\n+\n+const repeated: ChartSeries[] = [\n+  { key: 'a', name: 'Alfa', colorSlot: 2 },\n+  { key: 'b', name: 'Beta', colorSlot: 2 },\n+  { key: 'c', name: 'Gama' },\n+];\n+\n+const slotOf = (list: readonly { key: string; slot: unknown }[], key: string) =>\n+  list.find((item) => item.key === key)?.slot;\n+\n+describe('series colors', () => {\n+  it('maps a slot to its chart variable', () => {\n+    expect(seriesColor(3)).toBe('var(--chart-3)');\n+  });\n+\n+  it('colors series by their position in the list', () => {\n+    const { all } = resolveSeries(series(3));\n+    expect(all.map((s) => s.color)).toEqual(['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']);\n+    expect(all.map((s) => s.slot)).toEqual([1, 2, 3]);\n+    expect(all.map((s) => s.keys)).toEqual([['s1'], ['s2'], ['s3']]);\n+  });\n+\n+  it('honors a fixed color slot', () => {\n+    const { all } = resolveSeries([\n+      { key: 'a', name: 'A' },\n+      { key: 'b', name: 'B', colorSlot: 1 },\n+      { key: 'c', name: 'C' },\n+    ]);\n+    expect(slotOf(all, 'b')).toBe(1);\n+    expect(slotOf(all, 'a')).toBe(2);\n+    expect(slotOf(all, 'c')).toBe(3);\n+  });\n+\n+  it('warns and gives a repeated slot the next free one', () => {\n+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);\n+    const { all } = resolveSeries(repeated);\n+    expect(slotOf(all, 'a')).toBe(2);\n+    expect(slotOf(all, 'b')).toBe(1);\n+    expect(slotOf(all, 'c')).toBe(3);\n+    expect(warn).toHaveBeenCalledTimes(1);\n+    expect(warn).toHaveBeenCalledWith(\n+      'ChartSeries: a posição de cor 2 já é da série Alfa; a série Beta recebe a próxima livre.',\n+    );\n+    warn.mockRestore();\n+  });\n+\n+  it('does not warn in production', () => {\n+    vi.stubEnv('NODE_ENV', 'production');\n+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);\n+    const { all } = resolveSeries(repeated);\n+    expect(warn).not.toHaveBeenCalled();\n+    expect(slotOf(all, 'b')).toBe(1);\n+    warn.mockRestore();\n+    vi.unstubAllEnvs();\n+  });\n+\n+  it('groups series from the ninth on into Others', () => {\n+    const { all, overflow } = resolveSeries(series(10));\n+    expect(all).toHaveLength(9);\n+    expect(all.slice(0, 8).map((s) => s.color)).toEqual(\n+      Array.from({ length: 8 }, (_, i) => 'var(--chart-' + String(i + 1) + ')'),\n+    );\n+    expect(all[8]).toEqual({\n+      key: '__others__',\n+      name: 'Outros',\n+      color: 'var(--border-strong)',\n+      slot: null,\n+      keys: ['s9', 's10'],\n+    });\n+    expect(overflow).toEqual(['s9', 's10']);\n+    expect(all.some((s) => s.color.includes('--chart-9'))).toBe(false);\n+  });\n+\n+  it('names Others with the given label', () => {\n+    expect(resolveSeries(series(9), [], 'Other').all[8]?.name).toBe('Other');\n+  });\n+\n+  it('sends the ninth series to Others even with a fixed slot', () => {\n+    const list = series(10).map((s, i) => (i === 8 ? { ...s, colorSlot: 3 as const } : s));\n+    const { all, overflow } = resolveSeries(list);\n+    expect(all[2]?.color).toBe('var(--chart-3)');\n+    expect(overflow).toEqual(['s9', 's10']);\n+  });\n+\n+  it('keeps the colors when a series is hidden', () => {\n+    const { all, visible } = resolveSeries(series(3), ['s1']);\n+    expect(visible.map((s) => [s.key, s.color])).toEqual([\n+      ['s2', 'var(--chart-2)'],\n+      ['s3', 'var(--chart-3)'],\n+    ]);\n+    expect(all.map((s) => s.color)).toEqual(['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']);\n+  });\n+\n+  it('hides Others only when all its series are hidden', () => {\n+    expect(resolveSeries(series(10), ['s9']).visible).toHaveLength(9);\n+    expect(resolveSeries(series(10), ['s9', 's10']).visible).toHaveLength(8);\n+  });\n+\n+  it('sums the overflow values per datum', () => {\n+    const value = (d: Record<string, number>, key: string) => d[key] ?? 0;\n+    expect(othersValue(value, ['s9', 's10'])({ s1: 5, s9: 3, s10: 4 })).toBe(7);\n+    expect(othersValue(value, [])({ s1: 5 })).toBe(0);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa a cor pela posição, a posição fixa, a repetida com aviso, o grupo \"Outros\" e que esconder uma série não muda as cores."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/series.utils.ts",
+      "action": "criado",
+      "added": 84,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,84 @@\n+import {\n+  DEFAULT_CHART_LABELS,\n+  MAX_COLOR_SLOTS,\n+  OTHERS_COLOR,\n+  OTHERS_KEY,\n+} from './chart-core.constants';\n+import type { ChartSeries, ColorSlot, ResolvedPalette, ResolvedSeries } from './chart-core.types';\n+\n+// O aviso fica para o bundler de quem usa: `import.meta.env.DEV` sumiria no build da biblioteca.\n+export function isDevelopment(): boolean {\n+  return typeof process === 'undefined' || process.env.NODE_ENV !== 'production';\n+}\n+\n+/** Variável CSS da cor de uma posição da paleta. */\n+export function seriesColor(slot: ColorSlot): string {\n+  return `var(--chart-${String(slot)})`;\n+}\n+\n+const SLOTS: readonly ColorSlot[] = [1, 2, 3, 4, 5, 6, 7, 8];\n+\n+function assignSlots<K extends string>(series: readonly ChartSeries<K>[]): ColorSlot[] {\n+  const owners = new Map<ColorSlot, string>();\n+  const slots: (ColorSlot | undefined)[] = series.map((item) => {\n+    const slot = item.colorSlot;\n+    if (slot === undefined) return undefined;\n+    const owner = owners.get(slot);\n+    if (owner === undefined) {\n+      owners.set(slot, item.name);\n+      return slot;\n+    }\n+    if (isDevelopment()) {\n+      console.warn(\n+        'ChartSeries: a posição de cor ' +\n+          String(slot) +\n+          ' já é da série ' +\n+          owner +\n+          '; a série ' +\n+          item.name +\n+          ' recebe a próxima livre.',\n+      );\n+    }\n+    return undefined;\n+  });\n+  const free = SLOTS.filter((slot) => !owners.has(slot));\n+  return slots.map((slot) => slot ?? free.shift() ?? MAX_COLOR_SLOTS);\n+}\n+\n+/**\n+ * Resolve a cor de cada série. A cor segue a série, e esconder uma não muda a cor das demais\n+ * (RN-01); da 9ª em diante, as séries viram uma só, \"Outros\", na cor da borda (RN-02).\n+ */\n+export function resolveSeries<K extends string>(\n+  series: readonly ChartSeries<K>[],\n+  hiddenKeys: readonly K[] = [],\n+  othersName: string = DEFAULT_CHART_LABELS.others,\n+): ResolvedPalette<K> {\n+  const colored = series.slice(0, MAX_COLOR_SLOTS);\n+  const overflow = series.slice(MAX_COLOR_SLOTS).map((s) => s.key);\n+  const slots = assignSlots(colored);\n+  const all: ResolvedSeries<K>[] = colored.map((item, index) => {\n+    const slot = slots[index] ?? MAX_COLOR_SLOTS;\n+    return { key: item.key, name: item.name, color: seriesColor(slot), slot, keys: [item.key] };\n+  });\n+  if (overflow.length > 0) {\n+    all.push({\n+      key: OTHERS_KEY,\n+      name: othersName,\n+      color: OTHERS_COLOR,\n+      slot: null,\n+      keys: overflow,\n+    });\n+  }\n+  const hidden = new Set(hiddenKeys);\n+  const visible = all.filter((item) => !item.keys.every((key) => hidden.has(key)));\n+  return { all, visible, overflow };\n+}\n+\n+/** Soma, por dado, os valores das séries agrupadas em \"Outros\". */\n+export function othersValue<D, K extends string>(\n+  value: (d: D, key: K) => number,\n+  overflow: readonly K[],\n+): (d: D) => number {\n+  return (d) => overflow.reduce((sum, key) => sum + value(d, key), 0);\n+}"
+      ],
+      "notes": [
+        "Dá a cada série a cor pela posição, junta da nona em diante em \"Outros\" e soma os valores delas."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/time.utils.test.ts",
+      "action": "criado",
+      "added": 54,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,54 @@\n+import { bucketStart, formatBucket, timeBuckets } from './time.utils';\n+\n+const tz = process.env.TZ;\n+beforeAll(() => {\n+  process.env.TZ = 'America/Sao_Paulo';\n+});\n+afterAll(() => {\n+  process.env.TZ = tz;\n+});\n+\n+describe('time buckets', () => {\n+  it('keeps a regular hourly grid when an hour is missing', () => {\n+    const dates = [\n+      new Date(2026, 11, 5, 8, 15),\n+      new Date(2026, 11, 5, 10, 40),\n+      new Date(2026, 11, 5, 8, 50),\n+    ];\n+    expect(timeBuckets(dates, 'hour').map((d) => formatBucket(d, 'hour'))).toEqual([\n+      '08:00',\n+      '09:00',\n+      '10:00',\n+    ]);\n+  });\n+\n+  it('walks days across the year', () => {\n+    const dates = [new Date(2026, 11, 30, 14), new Date(2027, 0, 2, 3)];\n+    expect(timeBuckets(dates, 'day').map((d) => formatBucket(d, 'day'))).toEqual([\n+      '30/12',\n+      '31/12',\n+      '01/01',\n+      '02/01',\n+    ]);\n+  });\n+\n+  it('returns no bucket without dates', () => {\n+    expect(timeBuckets([], 'hour')).toEqual([]);\n+  });\n+\n+  it('starts buckets at the local hour', () => {\n+    expect(bucketStart(new Date('2026-12-05T11:47:00Z'), 'hour')).toBe(\n+      Date.parse('2026-12-05T11:00:00Z'),\n+    );\n+  });\n+\n+  it('buckets by local day, not UTC', () => {\n+    expect(bucketStart(new Date('2026-12-05T02:30:00Z'), 'day')).toBe(\n+      Date.parse('2026-12-04T03:00:00Z'),\n+    );\n+  });\n+\n+  it('formats with the locale', () => {\n+    expect(formatBucket(new Date(2026, 11, 5, 8), 'day', 'en-US')).toBe('12/05');\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa a grade regular de horas e dias em hora local, sem pular hora sem dado."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/time.utils.ts",
+      "action": "criado",
+      "added": 41,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,41 @@\n+import { DEFAULT_LOCALE } from './chart-core.constants';\n+import type { TimeBucket } from './chart-core.types';\n+\n+// Tudo em hora local: o fuso de quem vê o gráfico.\n+\n+/** Início do intervalo que contém a data, em milissegundos. */\n+export function bucketStart(date: Date, bucket: TimeBucket): number {\n+  const copy = new Date(date.getTime());\n+  if (bucket === 'hour') copy.setMinutes(0, 0, 0);\n+  else copy.setHours(0, 0, 0, 0);\n+  return copy.getTime();\n+}\n+\n+/** Grade regular de intervalos do menor ao maior dado, sem pular intervalo sem dado (CB-09). */\n+export function timeBuckets(dates: readonly Date[], bucket: TimeBucket): Date[] {\n+  if (dates.length === 0) return [];\n+  const times = dates.map((d) => d.getTime());\n+  const start = bucketStart(new Date(Math.min(...times)), bucket);\n+  const end = bucketStart(new Date(Math.max(...times)), bucket);\n+  const buckets: Date[] = [];\n+  const cursor = new Date(start);\n+  while (cursor.getTime() <= end) {\n+    buckets.push(new Date(cursor.getTime()));\n+    if (bucket === 'hour') cursor.setHours(cursor.getHours() + 1);\n+    else cursor.setDate(cursor.getDate() + 1);\n+  }\n+  return buckets;\n+}\n+\n+/** Rótulo do intervalo: hora e minuto, ou dia e mês, no `locale`. */\n+export function formatBucket(\n+  date: Date,\n+  bucket: TimeBucket,\n+  locale: string = DEFAULT_LOCALE,\n+): string {\n+  const options: Intl.DateTimeFormatOptions =\n+    bucket === 'hour'\n+      ? { hour: '2-digit', minute: '2-digit' }\n+      : { day: '2-digit', month: '2-digit' };\n+  return new Intl.DateTimeFormat(locale, options).format(date);\n+}"
+      ],
+      "notes": [
+        "Monta os intervalos de hora ou de dia em hora local, sem pular os vazios, e formata os rótulos."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/use-chart-keyboard.test.tsx",
+      "action": "criado",
+      "added": 129,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,129 @@\n+import { fireEvent, render, screen } from '@testing-library/react';\n+import userEvent from '@testing-library/user-event';\n+import { useChartKeyboard } from './use-chart-keyboard';\n+\n+function Grid({ rows = 3, columns = 4 }: { rows?: number; columns?: number }) {\n+  const { tabIndexOf, onKeyDown } = useChartKeyboard({ rows, columns });\n+  return (\n+    <>\n+      <button type=\"button\">Antes</button>\n+      <svg role=\"group\" aria-label=\"Grade\">\n+        {Array.from({ length: rows }, (_, r) =>\n+          Array.from({ length: columns }, (_, c) => (\n+            <rect\n+              key={String(r) + '-' + String(c)}\n+              role=\"img\"\n+              aria-label={'Série ' + String(r + 1) + ', Categoria ' + String(c + 1)}\n+              tabIndex={tabIndexOf(r, c)}\n+              data-row={r}\n+              data-column={c}\n+              onKeyDown={onKeyDown}\n+            />\n+          )),\n+        )}\n+      </svg>\n+      <button type=\"button\">Depois</button>\n+    </>\n+  );\n+}\n+\n+const mark = (name: string) => screen.getByRole('img', { name });\n+\n+async function focusFirst(user: ReturnType<typeof userEvent.setup>) {\n+  await user.tab();\n+  await user.tab();\n+}\n+\n+describe('useChartKeyboard', () => {\n+  it('has a single tab stop', async () => {\n+    const user = userEvent.setup();\n+    const { container } = render(<Grid />);\n+    expect(container.querySelectorAll('rect[tabindex=\"0\"]')).toHaveLength(1);\n+    await user.tab();\n+    expect(screen.getByRole('button', { name: 'Antes' })).toHaveFocus();\n+    await user.tab();\n+    expect(mark('Série 1, Categoria 1')).toHaveFocus();\n+    await user.tab();\n+    expect(screen.getByRole('button', { name: 'Depois' })).toHaveFocus();\n+  });\n+\n+  it('moves between categories with left and right', async () => {\n+    const user = userEvent.setup();\n+    render(<Grid />);\n+    await focusFirst(user);\n+    await user.keyboard('{ArrowRight}');\n+    expect(mark('Série 1, Categoria 2')).toHaveFocus();\n+    await user.keyboard('{ArrowLeft}');\n+    expect(mark('Série 1, Categoria 1')).toHaveFocus();\n+  });\n+\n+  it('moves between series with up and down', async () => {\n+    const user = userEvent.setup();\n+    render(<Grid />);\n+    await focusFirst(user);\n+    await user.keyboard('{ArrowDown}');\n+    expect(mark('Série 2, Categoria 1')).toHaveFocus();\n+    await user.keyboard('{ArrowUp}');\n+    expect(mark('Série 1, Categoria 1')).toHaveFocus();\n+  });\n+\n+  it('jumps with Home and End', async () => {\n+    const user = userEvent.setup();\n+    render(<Grid />);\n+    await focusFirst(user);\n+    await user.keyboard('{ArrowDown}{End}');\n+    expect(mark('Série 2, Categoria 4')).toHaveFocus();\n+    await user.keyboard('{Home}');\n+    expect(mark('Série 2, Categoria 1')).toHaveFocus();\n+  });\n+\n+  it('stops at the edges without wrapping', async () => {\n+    const user = userEvent.setup();\n+    render(<Grid />);\n+    await focusFirst(user);\n+    await user.keyboard('{ArrowLeft}{ArrowUp}');\n+    expect(mark('Série 1, Categoria 1')).toHaveFocus();\n+    await user.keyboard('{End}{ArrowRight}');\n+    expect(mark('Série 1, Categoria 4')).toHaveFocus();\n+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');\n+    expect(mark('Série 3, Categoria 4')).toHaveFocus();\n+  });\n+\n+  it('returns to the last active mark on the next Tab', async () => {\n+    const user = userEvent.setup();\n+    render(<Grid />);\n+    await focusFirst(user);\n+    await user.keyboard('{ArrowRight}');\n+    await user.tab();\n+    expect(screen.getByRole('button', { name: 'Depois' })).toHaveFocus();\n+    await user.tab({ shift: true });\n+    expect(mark('Série 1, Categoria 2')).toHaveFocus();\n+  });\n+\n+  it('prevents scrolling only on handled keys', () => {\n+    render(<Grid />);\n+    const first = mark('Série 1, Categoria 1');\n+    expect(fireEvent.keyDown(first, { key: 'ArrowRight' })).toBe(false);\n+    expect(fireEvent.keyDown(first, { key: 'a' })).toBe(true);\n+  });\n+\n+  it('works with a single row', async () => {\n+    const user = userEvent.setup();\n+    render(<Grid rows={1} columns={3} />);\n+    await focusFirst(user);\n+    await user.keyboard('{ArrowDown}');\n+    expect(mark('Série 1, Categoria 1')).toHaveFocus();\n+    await user.keyboard('{ArrowRight}');\n+    expect(mark('Série 1, Categoria 2')).toHaveFocus();\n+  });\n+\n+  it('keeps the tab stop inside a smaller grid', async () => {\n+    const user = userEvent.setup();\n+    const { container, rerender } = render(<Grid />);\n+    await focusFirst(user);\n+    await user.keyboard('{End}');\n+    rerender(<Grid columns={2} />);\n+    expect(mark('Série 1, Categoria 2')).toHaveAttribute('tabindex', '0');\n+    expect(container.querySelectorAll('rect[tabindex=\"0\"]')).toHaveLength(1);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa que as marcas têm uma só parada de Tab e que as setas, Home e End movem o foco."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/use-chart-keyboard.ts",
+      "action": "criado",
+      "added": 29,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,29 @@\n+import { type KeyboardEvent, useState } from 'react';\n+import type { ChartKeyboard, ChartKeyboardOptions, ChartPosition } from './chart-core.types';\n+import { clampPosition, nextPosition } from './keyboard.utils';\n+\n+/**\n+ * Tabindex itinerante: só a marca ativa entra no Tab, e as setas, Home e End movem o foco.\n+ * Gráficos de uma dimensão (rosca, dispersão) usam `rows: 1`; a marca leva `data-row` e\n+ * `data-column`.\n+ */\n+export function useChartKeyboard({ rows, columns }: ChartKeyboardOptions): ChartKeyboard {\n+  const [position, setPosition] = useState<ChartPosition>({ row: 0, column: 0 });\n+  // A grade encolhe quando uma série é escondida.\n+  const active = clampPosition(position, rows, columns);\n+  const isActive = (row: number, column: number) => row === active.row && column === active.column;\n+  const tabIndexOf = (row: number, column: number): 0 | -1 => (isActive(row, column) ? 0 : -1);\n+  const onKeyDown = (event: KeyboardEvent) => {\n+    const next = nextPosition(active, event.key, rows, columns);\n+    if (!next) return;\n+    event.preventDefault();\n+    setPosition(next);\n+    event.currentTarget\n+      .closest('svg')\n+      ?.querySelector<SVGElement>(\n+        '[data-row=\"' + String(next.row) + '\"][data-column=\"' + String(next.column) + '\"]',\n+      )\n+      ?.focus();\n+  };\n+  return { active, setActive: setPosition, onKeyDown, tabIndexOf, isActive };\n+}"
+      ],
+      "notes": [
+        "Cria o hook de teclado com uma só marca focável por vez, movendo o foco entre as marcas."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/use-chart-width.test.tsx",
+      "action": "criado",
+      "added": 72,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,72 @@\n+import { render, screen } from '@testing-library/react';\n+import { mockResizeObserver, restoreResizeObserver } from '../test/chart';\n+import { useChartWidth } from './use-chart-width';\n+\n+function Probe() {\n+  const { ref, width } = useChartWidth<HTMLDivElement>();\n+  return (\n+    <div ref={ref} data-testid=\"box\">\n+      {width > 0 ? <svg data-testid=\"chart\" width={width} /> : null}\n+    </div>\n+  );\n+}\n+\n+afterEach(() => {\n+  restoreResizeObserver();\n+});\n+\n+describe('useChartWidth', () => {\n+  it('measures the container width', () => {\n+    mockResizeObserver(480);\n+    render(<Probe />);\n+    expect(screen.getByTestId('chart')).toHaveAttribute('width', '480');\n+  });\n+\n+  it('redraws when the width changes', () => {\n+    const observer = mockResizeObserver(480);\n+    render(<Probe />);\n+    observer.resize(320);\n+    expect(screen.getByTestId('chart')).toHaveAttribute('width', '320');\n+  });\n+\n+  it('rounds the width down', () => {\n+    const observer = mockResizeObserver(480);\n+    render(<Probe />);\n+    observer.resize(320.7);\n+    expect(screen.getByTestId('chart')).toHaveAttribute('width', '320');\n+  });\n+\n+  it('draws nothing while the width is zero', () => {\n+    const observer = mockResizeObserver(0);\n+    render(<Probe />);\n+    expect(screen.queryByTestId('chart')).toBeNull();\n+    observer.resize(200);\n+    expect(screen.getByTestId('chart')).toHaveAttribute('width', '200');\n+  });\n+\n+  // Regressão: num print headless, a captura saía antes do primeiro aviso do observador e o gráfico\n+  // ficava vazio; a largura agora é lida assim que o contêiner é ligado ao hook.\n+  it('draws at once with the width read when the container is attached', () => {\n+    class SilentResizeObserver implements ResizeObserver {\n+      observe(): void {}\n+      unobserve(): void {}\n+      disconnect(): void {}\n+    }\n+    vi.stubGlobal('ResizeObserver', SilentResizeObserver);\n+    const rect = vi\n+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')\n+      .mockReturnValue({ width: 360.4 } as DOMRect);\n+    render(<Probe />);\n+    expect(screen.getByTestId('chart')).toHaveAttribute('width', '360');\n+    rect.mockRestore();\n+    vi.unstubAllGlobals();\n+  });\n+\n+  it('stops observing on unmount', () => {\n+    mockResizeObserver(480);\n+    const disconnect = vi.spyOn(globalThis.ResizeObserver.prototype, 'disconnect');\n+    const { unmount } = render(<Probe />);\n+    unmount();\n+    expect(disconnect).toHaveBeenCalled();\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa que o gráfico mede a largura do contêiner, desenha de imediato com a largura lida na ligação, redesenha quando ela muda e não desenha com largura zero."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/chart-core/use-chart-width.ts",
+      "action": "criado",
+      "added": 25,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,25 @@\n+import { type RefCallback, useCallback, useState } from 'react';\n+\n+/**\n+ * Mede a largura do contêiner com `ResizeObserver`. Com largura `0` (aba oculta), o gráfico\n+ * não desenha o SVG até a largura existir (CB-04).\n+ */\n+export function useChartWidth<T extends HTMLElement>(): { ref: RefCallback<T>; width: number } {\n+  const [width, setWidth] = useState(0);\n+  // O React 19 chama a limpeza devolvida pelo ref.\n+  const ref = useCallback((node: T | null) => {\n+    if (!node) return;\n+    // Lê a largura já na ligação: o primeiro aviso do observador pode chegar só depois da pintura.\n+    const initial = Math.floor(node.getBoundingClientRect().width);\n+    if (initial > 0) setWidth(initial);\n+    const observer = new ResizeObserver((entries) => {\n+      const entry = entries[0];\n+      if (entry) setWidth(Math.floor(entry.contentRect.width));\n+    });\n+    observer.observe(node);\n+    return () => {\n+      observer.disconnect();\n+    };\n+  }, []);\n+  return { ref, width };\n+}"
+      ],
+      "notes": [
+        "Cria o hook que mede a largura do contêiner já na ligação e acompanha as mudanças."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/test/chart.ts",
+      "action": "criado",
+      "added": 73,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,73 @@\n+import { act } from '@testing-library/react';\n+\n+// O jsdom não implementa o `ResizeObserver`; os testes de gráfico instalam este, com a largura controlada.\n+const original: typeof ResizeObserver | undefined =\n+  'ResizeObserver' in globalThis ? globalThis.ResizeObserver : undefined;\n+\n+function entry(target: Element, width: number): ResizeObserverEntry {\n+  return {\n+    target,\n+    contentRect: { x: 0, y: 0, top: 0, left: 0, width, height: 0, right: width, bottom: 0 },\n+  } as unknown as ResizeObserverEntry;\n+}\n+\n+/**\n+ * Instala um `ResizeObserver` falso que informa a largura dada a cada alvo observado.\n+ * Devolve `resize`, que muda a largura e avisa todos os observadores.\n+ */\n+export function mockResizeObserver(width = 480): { resize: (width: number) => void } {\n+  let current = width;\n+  const observers = new Set<FakeResizeObserver>();\n+\n+  class FakeResizeObserver implements ResizeObserver {\n+    targets = new Set<Element>();\n+    callback: ResizeObserverCallback;\n+\n+    constructor(callback: ResizeObserverCallback) {\n+      this.callback = callback;\n+      observers.add(this);\n+    }\n+\n+    observe(target: Element): void {\n+      this.targets.add(target);\n+      // O navegador também informa a largura logo depois de observar.\n+      this.callback([entry(target, current)], this);\n+    }\n+\n+    unobserve(target: Element): void {\n+      this.targets.delete(target);\n+    }\n+\n+    disconnect(): void {\n+      this.targets.clear();\n+      observers.delete(this);\n+    }\n+\n+    notify(): void {\n+      if (this.targets.size === 0) return;\n+      this.callback(\n+        [...this.targets].map((target) => entry(target, current)),\n+        this,\n+      );\n+    }\n+  }\n+\n+  globalThis.ResizeObserver = FakeResizeObserver;\n+  return {\n+    resize(next) {\n+      current = next;\n+      act(() => {\n+        for (const observer of observers) observer.notify();\n+      });\n+    },\n+  };\n+}\n+\n+/** Devolve o `ResizeObserver` original do ambiente, ou o remove se não havia. */\n+export function restoreResizeObserver(): void {\n+  if (original) {\n+    globalThis.ResizeObserver = original;\n+    return;\n+  }\n+  Reflect.deleteProperty(globalThis, 'ResizeObserver');\n+}"
+      ],
+      "notes": [
+        "Cria um medidor de tamanho falso para os testes de gráfico, com a largura controlada."
+      ],
+      "before": false
+    }
+  ]
+}

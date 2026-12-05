@@ -1,0 +1,30 @@
+id: TASK-12
+spec: SPEC-005
+title: "Montar o lote 4: Timer, Countdown e ConnectionStatus"
+description: "Monta Timer, Countdown e ConnectionStatus com variantes, e grava as linhas no mapa."
+profile: mecanica
+persona: ui-ux-designer
+depends_on: [TASK-07]
+closes_after: []
+wave: 5
+covers: [RF-09, RF-10, RF-12, RF-13, CT-14]
+type: tarefa
+labels: [SPEC-005, mecanica]
+status: pending
+content_hash: 07ef1ec97a8ee895c888df56448185a723b79d5398669b228d449ec1703bf42c
+adjustments: 2
+adjusted_at: 2026-12-05T12:18:25Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: d65a44d121c065b519532a1b3d1ae98329f9a89fcd2a2bd17944d34d19aefb52
+verification_hash: 70c3e09d6d43e85f92e970f0c4377597956349ae0ac7e7b4a1724a463924b5b6
+criteria_hash: 4edd7fc531692702b05254039e86c3122936cfc4fb8c63536d202c536c533b5e
+state_hash: 1bb81c9c25b86c5a43f70904f645388e5af9843e4f916c93f4aa0cf5462918ed
+updated_at: 2026-12-05T12:18:25Z
+structure_hash: 6b15727b2867be0c0777eda35e5c66ee9c9de8aadc93cbc28c64763a955a2e61

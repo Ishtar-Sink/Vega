@@ -1,0 +1,30 @@
+id: TASK-06
+spec: SPEC-005
+title: "Montar os ícones"
+description: "Monta os ícones de `src/icons` (interface com `size=16/20/24`, visualização em 18 px) ligados às variáveis de cor, cada um com a descrição no formato de \"Contratos e interfaces\", e grava as linhas deles no mapa."
+profile: mecanica
+persona: ui-ux-designer
+depends_on: [TASK-02, TASK-03]
+closes_after: []
+wave: 3
+covers: [RF-09, RF-12, RF-13, CT-14]
+type: tarefa
+labels: [SPEC-005, mecanica]
+status: pending
+content_hash: 8c1bab9b326e255364e418c317c725d6f00aa8575a49ac7643f96c577d01c24e
+adjustments: 1
+adjusted_at: 2026-12-05T11:44:15Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 766137eadbfb0dd4c1c7d7400651b4c79a860d11ab4d7661b49b9ecab283ccc9
+verification_hash: 3677c41d71ad97e44d261889d2ff5ec60dd50d0d85c08e195c4959790042a0f1
+criteria_hash: 3850b019605cb5578130e097cfbdd6d6d07cc7e07f8a8ca4146f1a25b6e3f8bf
+state_hash: 5f335516f5fe561842d241648a43926598512c74ec5058e204ed73ea7c2a0e57
+updated_at: 2026-12-05T11:44:15Z
+structure_hash: fa7d477629ecfc18b4aeb34a1c1162717168648f632ae6a43f0d6b7d045c4a82

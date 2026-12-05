@@ -1,0 +1,30 @@
+id: TASK-11
+spec: SPEC-005
+title: "Montar o lote 3"
+description: "Monta os 21 componentes do lote 3, de EmptyState a Prose, com variantes e estados, e grava as linhas no mapa."
+profile: mecanica
+persona: ui-ux-designer
+depends_on: [TASK-08]
+closes_after: []
+wave: 6
+covers: [RF-08, RF-10, RF-11, RF-12, RF-13, CT-07, CT-13]
+type: tarefa
+labels: [SPEC-005, mecanica]
+status: pending
+content_hash: 065e3f7251e75864596cdc7979b5fa5768c855eb1166a4d59ad8f66125d1d948
+adjustments: 2
+adjusted_at: 2026-12-05T12:18:25Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: d2b79ef7db6f54aba86f282c7d0f1b51f5b4f222956918f8ecb60060a671d125
+verification_hash: 631e4d75271879deaa6056875f4ce8eb4631ce9335e84cd6698832571edb6dcc
+criteria_hash: d6310a34503e3ab3a6cfcc8b8db68beeb8fdb5e06a10072212b1f9b76eb37e7b
+state_hash: 27650f000dc78e639388908373e551b4756713d71779137c8d0e121b37e5f69b
+updated_at: 2026-12-05T12:18:25Z
+structure_hash: 3a7f84ad7ce28a8a6064f03ba230a236002c1569076ee8194ea956dfc934a509

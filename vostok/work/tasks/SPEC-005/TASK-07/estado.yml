@@ -1,0 +1,30 @@
+id: TASK-07
+spec: SPEC-005
+title: "Montar o lote 1: ações e campos"
+description: "Monta Button, IconButton, MenuButton, TextField, SelectField, TextAreaField, Checkbox, Switch, RadioGroup e SegmentedField com o produto completo dos eixos, o eixo `state` e a descrição, e grava as linhas no mapa."
+profile: mecanica
+persona: ui-ux-designer
+depends_on: [TASK-02, TASK-03, TASK-04, TASK-05, TASK-06]
+closes_after: []
+wave: 4
+covers: [RF-06, RF-10, RF-11, RF-13, CT-05, CT-06, CT-07, CB-02]
+type: tarefa
+labels: [SPEC-005, mecanica]
+status: pending
+content_hash: ab9a1e86f695fb2532ce21775f458ce63f0f4cf25b267da1d28fe8b434904417
+adjustments: 1
+adjusted_at: 2026-12-05T11:44:15Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 28390098688187fb2940939f49c1b2c4f679012c015d8c2d15a330766929ac3b
+verification_hash: fa47f6a7a802fd8b134a7fcaafab5a2fac8b0fb6479ac922879e09912adf9c5c
+criteria_hash: 63806de85f10fea6f1769dba6fd085e8709b3e2a98c8a7304a29610aed52a501
+state_hash: fd34ead4c93cf21d6890eb610f846ddaf0192003ea717716fcfd022683fe4342
+updated_at: 2026-12-05T11:44:15Z
+structure_hash: 36dc4ab3ef52f67877baa66197c6f36488f04fa8f6681e59287cc403eec491d8

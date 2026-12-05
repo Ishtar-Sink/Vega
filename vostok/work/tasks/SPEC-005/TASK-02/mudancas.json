@@ -1,0 +1,35 @@
+{
+  "base": "33cf7d1906aaa55c9ac63c287c6aa5900805fc9c",
+  "frozen": true,
+  "reason": null,
+  "added": 28,
+  "removed": 0,
+  "files": [
+    {
+      "path": "README.md",
+      "action": "alterado",
+      "added": 4,
+      "removed": 0,
+      "hunks": [
+        "@@ -150,6 +150,10 @@ it('o tema próprio passa no contraste AA', () => {\n });\n ```\n \n+## Figma\n+\n+Os tokens e os componentes da Vega também estão no Figma, no arquivo \"Vega\", para desenhar telas e propor mudanças sem escrever código. O link do arquivo, o mapa de cada componente e o caminho de um desenho até uma spec estão em [docs/figma.md](docs/figma.md).\n+\n ## Sobre o nome\n \n Vega, a estrela mais brilhante da Lira, é a referência de brilho da astronomia: por séculos, o brilho de todas as outras estrelas foi medido em relação a ela, que é o ponto zero da escala de magnitude. A biblioteca é a referência visual contra a qual todos os produtos do Ishtar Sink se medem, mesmo os que escolhem uma cor própria."
+      ],
+      "notes": [
+        "Adiciona a seção Figma, com o link para o documento do Figma."
+      ],
+      "before": false
+    },
+    {
+      "path": "docs/figma.md",
+      "action": "criado",
+      "added": 24,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,24 @@\n+# Vega no Figma\n+\n+Arquivo: https://www.figma.com/design/Arzmo5h6QLuT1Yn2aokL5X\n+\n+A biblioteca da Vega no Figma, na equipe \"Victor Batalha's team\" (plano Free). O código é a fonte de verdade: as variáveis, os estilos e as variantes do Figma vêm de `src/theme/tokens.ts` e dos componentes em `src/`, nunca o contrário.\n+\n+## Componentes\n+\n+Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó do conjunto de variantes ou do componente no Figma. O estado é `em dia` ou `desatualizado`, quando o componente mudou no código depois de entrar no Figma, até um lote atualizá-lo.\n+\n+| Componente | Lote | Nó no Figma | Estado |\n+|---|---|---|---|\n+\n+## Do Figma para o código\n+\n+1. Copie o link do frame (botão direito › Copiar link).\n+2. Envie o link no chat pedindo para criar uma spec a partir do desenho.\n+3. O agente lê o frame, compara com os componentes e abre a spec em rascunho.\n+\n+O agente lê o desenho com `get_design_context` e `get_screenshot` e compara com os componentes de `src/`. A spec em rascunho cita o link do frame, os componentes da Vega usados e o que difere do código: componente novo, variante nova ou token novo. Um elemento que não é instância de um componente do arquivo entra como candidato a componente novo. O desenho nunca muda o código direto: a spec segue o fluxo normal.\n+\n+## Tema escuro\n+\n+Recusado: o plano Free não aceitou um segundo modo na coleção \"Vega\", e o arquivo tem só o tema claro. O tema escuro fica fora desta entrega."
+      ],
+      "notes": [
+        "Cria o documento do Figma com o link do arquivo, a tabela de componentes, o caminho de volta e o tema escuro."
+      ],
+      "before": false
+    }
+  ]
+}

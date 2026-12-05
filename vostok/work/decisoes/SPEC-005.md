@@ -1,0 +1,15 @@
+# Decisões autônomas: SPEC-005
+
+| # | Data | Etapa | Decisão | Checagens | Fonte |
+|---|---|---|---|---|---|
+| 1 | 2026-12-05T11:40:15Z | approve-spec | Reaprovar a spec depois do ajuste das frações de espaço (RF-22, CT-21) | C1,C2,C3,C4,C5,C6 | usuário: "space/0_25 (Recommended)" |
+| 2 | 2026-12-05T11:44:44Z | approve-task | Aprovar a TASK-01 (arquivo Vega, checagem do plano Free e páginas) | C1,C2,C3,C4,C5,C6 | SPEC-005 RF-01, RF-15; aval do usuário |
+| 3 | 2026-12-05T11:44:50Z | execute-task | Executar a onda 1 (TASK-01) na própria sessão | C1,C2,C3,C4,C5,C6 | SPEC-005 RF-01; aval do usuário |
+| 4 | 2026-12-05T11:57:17Z | adjust-task | Ajustar a TASK-01: o create_new_file devolve o link sem o nome do arquivo; o retrato grava o nome lido do Figma e a Verificação confere a chave no link e o nome Vega | C1,C2,C3,C4,C5,C6 | SPEC-005 RF-01; retorno do create_new_file |
+| 5 | 2026-12-05T12:17:38Z | finish-task | Finalizar a TASK-01 com as evidências conferidas pelo usuário | C1,C2,C3,C4,C5,C6 | usuário: "EV-01 ok; vou anexar o print" e "EV-02 ok" |
+| 6 | 2026-12-05T12:18:21Z | adjust-task | Ajustar a Verificação das TASK-02 a 05 e 09 a 14: o script de várias linhas vai para uma função chamada logo depois do rótulo, sem mudar o que confere | C1,C2,C3,C4,C5,C6 | ISS-001; falha do vostok task check na TASK-01 |
+| 7 | 2026-12-05T12:18:31Z | approve-task | Aprovar a onda 2: TASK-02 (documento), TASK-03 (cores), TASK-04 (raio e espaço) e TASK-05 (textos e sombras) | C1,C2,C3,C4,C5,C6 | SPEC-005 RF-01 a RF-22; aval do usuário |
+| 8 | 2026-12-05T12:18:51Z | execute-task | Executar a onda 2 com um subagente por tarefa (TASK-03, 04 e 05 primeiro; TASK-02 na vaga seguinte, pelo limite de 3) | C1,C2,C3,C4,C5,C6 | execute-task passo 5; aval do usuário |
+| 9 | 2026-12-05T13:12:07Z | finish-task | Finalizar as TASK-02, 03 e 05 com as evidências conferidas pelo usuário | C1,C2,C3,C4,C5,C6 | usuário: "EV-01, 02 e 03 ok", "EV-01 e EV-02 ok", "EV-01 ok; salvo o print", "EV-02 ok" |
+| 10 | 2026-12-05T13:53:22Z | finish-task | Finalizar a TASK-04 com as evidências conferidas pelo usuário | C1,C2,C3,C4,C5,C6 | usuário: "EV-01 ok; colo o print" e "EV-02 ok" |
+| 11 | 2026-12-05T13:54:25Z | approve-commit | Commitar as ondas 1 e 2 (TASK-01 a TASK-05): README, docs/figma.md, spec refinada, tarefas, decisões e a issue ISS-001 achada na condução | C1,C2,C3,C4,C5,C6 | SPEC-005; aval 'aprovado /conduct-spec'; agent/boundaries-01 |

@@ -1,0 +1,3 @@
+<!-- Escrito no planejamento com o que a tarefa vai fazer e enriquecido na conclusão com o que foi feito. -->
+
+O arquivo "Vega" no Figma passa a ter os dez campos avançados da biblioteca (busca com sugestões, etiquetas, cor, calendário, data, hora, data e hora, período e dinheiro), cada um com os estados de uso. Quem desenha telas passa a montar formulários completos sem improvisar esses campos. Todos usam as cores, medidas e textos do tema, então seguem o código quando o tema muda. O risco é o desenho ficar diferente do componente real; cada um é comparado com o código antes de entrar. Libera a conferência final do mapa de componentes.

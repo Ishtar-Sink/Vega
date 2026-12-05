@@ -150,6 +150,10 @@ it('o tema próprio passa no contraste AA', () => {
 });
 ```
 
+## Figma
+
+Os tokens e os componentes da Vega também estão no Figma, no arquivo "Vega", para desenhar telas e propor mudanças sem escrever código. O link do arquivo, o mapa de cada componente e o caminho de um desenho até uma spec estão em [docs/figma.md](docs/figma.md).
+
 ## Sobre o nome
 
 Vega, a estrela mais brilhante da Lira, é a referência de brilho da astronomia: por séculos, o brilho de todas as outras estrelas foi medido em relação a ela, que é o ponto zero da escala de magnitude. A biblioteca é a referência visual contra a qual todos os produtos do Ishtar Sink se medem, mesmo os que escolhem uma cor própria.

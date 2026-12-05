@@ -1,0 +1,30 @@
+id: TASK-13
+spec: SPEC-005
+title: "Testar o caminho de volta"
+description: "Duplica o frame de formulário, altera um botão e acrescenta um elemento solto (texto ou retângulo sem componente) na cópia, confere que a spec lista o elemento como candidato a componente novo, gera a spec em rascunho pelo link e apaga a cópia e a spec depois do teste."
+profile: mecanica
+persona: qa
+depends_on: [TASK-02, TASK-09]
+closes_after: []
+wave: 7
+covers: [RF-18, CT-16, CB-03]
+type: tarefa
+labels: [SPEC-005, mecanica]
+status: pending
+content_hash: aa22cacc927df387a0e6897823a884ac0241e915a397e37d6cdbce66754442d8
+adjustments: 2
+adjusted_at: 2026-12-05T12:18:25Z
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: 5a24b9db0c8adb11debcae985dd3f627c677afdcaecc3b5a9ecd9f4df9b2f804
+verification_hash: da8243dae48eb3afe5810aa6c8bcfe07340572cead0bb0d9173bab54434116e6
+criteria_hash: e52773e49cad545a1b5870f26267f1294c8671bb47f519228a3646568bc7a5a7
+state_hash: d5b56143340bfa899a8d683bf6f5cd38896259d639a7a301131579811bd4a4f4
+updated_at: 2026-12-05T12:18:25Z
+structure_hash: 9904cee54903c3eb46612273224b17db63d9c26c33e5740c558fbdde4f36f77f

@@ -27,3 +27,10 @@
 | 23 | 2026-12-06T17:39:47Z | execute-task | Executar a onda 5 (TASK-12, ChartFrame) com opus, perfil julgamento, num subagente | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next SPEC-007; perfil julgamento da TASK-12 |
 | 24 | 2026-12-06T17:50:16Z | finish-task | Finalizar a TASK-12 depois da conferência aceita pelo usuário e da troca de Checkbox e CheckIcon no retrato, autorizada por ele | C1,C2,C3,C4,C5,C6 | respostas do usuário: Trocar os dois; Aceitar como está |
 | 25 | 2026-12-06T17:52:17Z | approve-commit | Commitar a onda 5 (TASK-12, ChartFrame) só com os arquivos da SPEC-007 | C1,C2,C3,C4,C5,C6 | aval da SPEC-007, commit por onda |
+| 26 | 2026-12-06T17:52:23Z | approve-task | Aprovar a TASK-13 (exportações, documentação e versão 0.4.0) | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next; task approve validate sem pendência |
+| 27 | 2026-12-06T17:52:29Z | execute-task | Iniciar a TASK-13 com sonnet, perfil padrão, pela persona desenvolvedor | C1,C2,C3,C4,C5,C6 | vostok task status SPEC-007 |
+| 28 | 2026-12-06T18:04:06Z | adjust-spec | Ajustar o RNF-07 para medir o acréscimo dos gráficos no JS minificado e comprimido com gzip | C1,C2,C3,C4,C5,C6 | resposta do usuário: Medir comprimido (gzip) |
+| 29 | 2026-12-06T18:04:48Z | approve-spec | Reaprovar a SPEC-007 depois do ajuste do RNF-07 pedido pelo usuário e das correções do revisor | C1,C2,C3,C4,C5,C6 | resposta do usuário: Medir comprimido (gzip); revisão sem mudança de escopo |
+| 30 | 2026-12-06T18:06:29Z | adjust-task | Ajustar a medida de tamanho da TASK-13 para gzip, seguindo o RNF-07 ajustado pelo usuário | C1,C2,C3,C4,C5,C6 | SPEC-007 RNF-07, ajuste 5 |
+| 31 | 2026-12-06T18:18:52Z | execute-task | Commit e push em ../org (docs/identidade-ecossistema.md, branch docs/tokens-da-vega, 8ac9e96) com o aval do usuário no momento | C1,C2,C3,C4,C5,C6 | resposta do usuário: Commit e push |
+| 32 | 2026-12-06T18:32:26Z | finish-task | Ajustar só as evidências da TASK-13 (Falha por extenso e comandos numa linha, pela ISS-001) e finalizá-la; sem print a conferir | C1,C2,C3,C4,C5,C6 | rules agent/evidence-04; memória ISS-001 |

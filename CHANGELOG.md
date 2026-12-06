@@ -2,6 +2,83 @@
 
 Este arquivo segue o [versionamento semântico](https://semver.org/lang/pt-BR/): cada versão agrupa as mudanças em Adicionado, Alterado, Corrigido e Removido, com o motivo de cada uma.
 
+## [0.4.0] - 2026-12-06
+
+Paleta categórica de oito cores e dez componentes de gráfico em SVG próprio, pedidos pelo monitor de uso dos agentes, mas genéricos para qualquer produto do ecossistema. A versão não traz dependência nova e é compatível com a 0.3.0: nenhum componente existente perdeu prop nem mudou o padrão, e um tema próprio sem a paleta de gráficos continua compilando.
+
+### Adicionado
+
+- **Paleta de gráficos:** os tokens `chart1` a `chart8` em `light` e `dark` e as variáveis `--chart-1` a `--chart-8` do `tokens.css`, para que toda série de gráfico tenha cor própria, separada da marca e dos estados.
+  - A ordem é fixa e a primeira cor é o violeta da marca. No tema claro, as oito são `#6D4CE2`, `#F47230`, `#0891B2`, `#F2A600`, `#EE7FAC`, `#008A17`, `#257DE0` e `#EC4647`.
+  - A paleta do tema escuro é provisória: ela será revista na spec do novo tema escuro, e os valores podem mudar até lá sem aviso de quebra.
+- **Checagem da paleta:** `checkChartPalette`, `CHART_TOKENS`, `ChartToken`, `ChartPaletteViolation` e `ChartVision`, para que um tema próprio passe nos testes pelas mesmas regras da paleta padrão.
+  - Cada cor precisa de luminosidade dentro da faixa (0,43 a 0,78 no claro; 0,48 a 0,70 no escuro) e de croma mínimo de 0,10, ambos em OKLCH.
+  - As cores vizinhas precisam de separação mínima de 15 na visão normal e de 8 com protanopia e deuteranopia simuladas, porque o gráfico não pode depender só do matiz.
+- **Componentes de gráfico:** dez componentes, todos com `aria-label` obrigatório, textos trocáveis por `labels` e sem cor fixa.
+  - `BarChart`, com `orientation` (`vertical` ou `horizontal`), `layout` (`single`, `stacked` ou `grouped`) e `timeBucket` para eixos de hora ou dia.
+  - `LineChart`, com `variant` `line`, `area` ou `stacked-area` e uma linha-guia que acompanha o ponteiro e a dica.
+  - `DonutChart`, com até 6 fatias, "Outros" para as excedentes e o total no centro.
+  - `ScatterChart`, para pontos em dois eixos numéricos, com uma cor por série.
+  - `Heatmap`, com a intensidade derivada de `chart1`, para cruzar duas categorias, como dia e hora.
+  - `StatCard`, com o número, a variação com ícone e texto (nunca só a cor) e uma tendência opcional.
+  - `Sparkline`, o traço pequeno para dentro de tabelas e cartões.
+  - `ChartLegend`, que liga e desliga séries sem mudar a cor das outras.
+  - `ChartTooltip`, a dica que os gráficos mostram ao passar o ponteiro ou navegar pelo teclado.
+  - `ChartFrame`, o quadro com título, legenda, alternância para tabela e aviso de vazio. Gráfico com duas ou mais séries fica dentro dele.
+- **Regras comuns dos gráficos:** valem para todos os componentes, para que o produto não decida cor nem acessibilidade caso a caso.
+  - A cor vem da posição da série em `series`, ou de `colorSlot`, nunca do valor. Da 9ª série em diante, o excedente vira "Outros", na cor neutra.
+  - Cada gráfico tem uma parada de Tab, e as setas movem o foco entre as marcas.
+  - `labels` troca os textos e `formatValue` formata os números. `hiddenKeys` esconde séries sem mudar as cores das outras.
+- **Tipos públicos:** `BarChartProps`, `LineChartProps`, `DonutChartProps`, `ScatterChartProps`, `HeatmapProps`, `StatCardProps`, `SparklineProps`, `ChartLegendProps`, `ChartTooltipProps`, `ChartFrameProps`, `ChartSeries` e `ChartLabels`.
+
+### Alterado
+
+- **`ThemeTokens` aceita a paleta de gráficos inteira ou ausente.** Um tema próprio sem `chart1` a `chart8` continua compilando e usa a paleta do Ishtar Sink; uma paleta parcial é recusada pelo tipo. Assim, quem já tem tema próprio não precisa mudar nada para atualizar.
+- **Como trocar a paleta:** o produto sobrescreve `--chart-1` a `--chart-8` no próprio CSS, nos dois temas, e declara os mesmos valores no objeto do tema, para a checagem conferir o que o CSS mostra. Os valores abaixo são de exemplo, não os da Vega.
+
+```css
+[data-theme='light'] {
+  --chart-1: #1d4ed8;
+  --chart-2: #c2410c;
+  --chart-3: #0e7490;
+  --chart-4: #a16207;
+  --chart-5: #be185d;
+  --chart-6: #15803d;
+  --chart-7: #6d28d9;
+  --chart-8: #b91c1c;
+}
+
+[data-theme='dark'] {
+  --chart-1: #60a5fa;
+  --chart-2: #fb923c;
+  --chart-3: #22d3ee;
+  --chart-4: #facc15;
+  --chart-5: #f472b6;
+  --chart-6: #4ade80;
+  --chart-7: #a78bfa;
+  --chart-8: #f87171;
+}
+```
+
+```ts
+import { checkChartPalette } from '@ishtar-sink/vega';
+import { meuTema } from './tema';
+
+it('a paleta de gráficos do tema próprio passa na checagem', () => {
+  expect(checkChartPalette(meuTema)).toEqual([]);
+});
+```
+
+- **Regra de tema da Vega:** a exigência de todos os tokens nos dois temas ganhou a exceção da paleta de gráficos, que é inteira ou ausente.
+
+### Corrigido
+
+- Nenhuma correção nesta versão.
+
+### Removido
+
+- Nada removido nesta versão.
+
 ## [0.3.0] - 2026-11-10
 
 Componentes de tempo e conexão, pedidos pelo Synestia (KT-002) para simulados, contagem até a prova e uso sem internet, mas genéricos para qualquer produto do ecossistema. A versão é compatível com a 0.2.0: nenhum componente existente perdeu prop nem mudou o padrão.

@@ -1,0 +1,26 @@
+{
+  "src/index.ts": {
+    "@@ -165,31 +165,25 @@": "Publica os dez gráficos e seus tipos pelo índice do pacote e troca a lista do tema por uma reexportação do tema inteiro, que traz a checagem da paleta."
+  },
+  "src/index.test.ts": {
+    "@@ -86,11 +86,26 @@": "Importa os tipos novos dos gráficos, da paleta e da visão de daltonismo para a lista de tipos públicos.",
+    "@@ -202,6 +217,16 @@": "Inclui os dez componentes de gráfico na lista de exportações esperadas.",
+    "@@ -221,6 +246,8 @@": "Inclui a checagem da paleta e a lista de tokens de gráfico nas exportações esperadas.",
+    "@@ -310,11 +337,26 @@": "Confere que os tipos dos gráficos, das cores e da visão de daltonismo saem do índice.",
+    "@@ -335,6 +377,73 @@": "Acrescenta o teste de que nenhuma peça interna do núcleo dos gráficos sai pelo pacote."
+  },
+  "package.json": {
+    "@@ -1,6 +1,6 @@": "Sobe a versão do pacote de 0.3.0 para 0.4.0."
+  },
+  "CHANGELOG.md": {
+    "@@ -2,6 +2,83 @@": "Acrescenta a entrada da versão 0.4.0 com a paleta, os dez gráficos, a paleta opcional num tema próprio e o exemplo de CSS."
+  },
+  "README.md": {
+    "@@ -12,6 +12,7 @@": "Acrescenta aos temas o item da paleta de gráficos, opcional e trocada por variáveis CSS.",
+    "@@ -29,8 +30,9 @@": "Acrescenta o grupo Gráficos na tabela de componentes e na frase das versões.",
+    "@@ -128,6 +130,105 @@": "Cria a seção Gráficos com a paleta nos dois temas, as regras de uso, o exemplo de quadro com barras e a troca das cores."
+  },
+  "vostok/work/tasks/SPEC-007/figma/conferencia.json": {
+    "@@ -0,0 +1 @@": "Grava a leitura de volta dos dez gráficos do Figma, sem valor solto, para a conferência final."
+  }
+}

@@ -12,6 +12,7 @@ A Vega nasce da extração do `@atria/ui` e do `@atria/theme`, a biblioteca e o 
 - **Paleta própria.** Uma aplicação cria o próprio tema com a API de tema da Vega, preenchendo os mesmos tokens (`bg`, `surface`, `primary`, `success`, os `*Soft`…) nos dois temas, e passa esse tema para os componentes. Nenhum componente tem cor fixa.
 - **Contraste verificado.** A Vega traz as verificações de contraste que o tema padrão usa (AA para texto), para que um tema próprio passe pelas mesmas regras nos testes da aplicação.
 - **Troca em tempo de execução.** A camada de marca pode ser sobrescrita sem rebuild, o que permite o white label por instância nos produtos que o oferecem.
+- **Paleta de gráficos.** Oito cores categóricas nos dois temas, a escura ainda provisória. Ela é opcional num tema próprio e, para trocá-la, basta sobrescrever as variáveis `--chart-*`, sem rebuild.
 
 ## Componentes
 
@@ -29,8 +30,9 @@ A Vega nasce da extração do `@atria/ui` e do `@atria/theme`, a biblioteca e o 
 | Navegação | `AppShell`, `Sidebar`, `BottomNav`, `Topbar`, na 0.2.0 |
 | Conteúdo | `Prose`, na 0.2.0, pela entrada `@ishtar-sink/vega/prose` |
 | Tempo e conexão | `Timer`, `Countdown`, `ConnectionStatus`, `formatDuration`, `daysBetween`, na 0.3.0 |
+| Gráficos | `BarChart`, `LineChart`, `DonutChart`, `ScatterChart`, `Heatmap`, `StatCard`, `Sparkline`, `ChartLegend`, `ChartTooltip`, `ChartFrame`, `checkChartPalette`, `CHART_TOKENS`, na 0.4.0 |
 
-Os grupos Ações, Campos, Data e hora, Dinheiro, Estrutura, Diálogos e avisos, Estados e Marca e itens entraram na 0.1.0; o que a tabela marca com 0.2.0, e os grupos Ícones de interface, Navegação e Conteúdo, entraram na 0.2.0; o grupo Tempo e conexão entrou na 0.3.0.
+Os grupos Ações, Campos, Data e hora, Dinheiro, Estrutura, Diálogos e avisos, Estados e Marca e itens entraram na 0.1.0; o que a tabela marca com 0.2.0, e os grupos Ícones de interface, Navegação e Conteúdo, entraram na 0.2.0; o grupo Tempo e conexão entrou na 0.3.0; o grupo Gráficos entrou na 0.4.0.
 
 ## Princípios
 
@@ -126,6 +128,105 @@ export function Simulado({ fim, hoje, entregar }: { fim: number; hoje: string; e
     </>
   );
 }
+```
+
+## Gráficos
+
+Os gráficos são SVG próprio, sem dependência nova. A cor de cada série vem da paleta categórica, que tem oito posições nos dois temas. A escura é provisória até a spec do novo tema escuro.
+
+| Token | Variável CSS | Claro | Escuro (provisório) |
+|---|---|---|---|
+| `chart1` | `--chart-1` | `#6D4CE2` | `#9887EF` |
+| `chart2` | `--chart-2` | `#F47230` | `#E76624` |
+| `chart3` | `--chart-3` | `#0891B2` | `#06A3C4` |
+| `chart4` | `--chart-4` | `#F2A600` | `#D28E05` |
+| `chart5` | `--chart-5` | `#EE7FAC` | `#E24D8B` |
+| `chart6` | `--chart-6` | `#008A17` | `#0AAC23` |
+| `chart7` | `--chart-7` | `#257DE0` | `#338CED` |
+| `chart8` | `--chart-8` | `#EC4647` | `#EB6263` |
+
+Regras de uso:
+
+- A cor segue a posição da série em `series`, nunca o valor. Esconder uma série não muda a cor das outras.
+- O limite é de oito cores: da 9ª série em diante, o excedente vira "Outros", na cor neutra.
+- Gráfico com duas ou mais séries fica dentro de um `ChartFrame`, que garante a legenda e a tabela, porque três das cores claras ficam abaixo de 3:1 contra o fundo.
+- As cores de estado (`success`, `warning`, `danger`, `info`) nunca viram série.
+- Nada de dois eixos verticais no mesmo gráfico.
+
+```tsx
+import { BarChart, ChartFrame } from '@ishtar-sink/vega';
+
+const series = [
+  { key: 'aprovadas', name: 'Aprovadas' },
+  { key: 'recusadas', name: 'Recusadas' },
+] as const;
+
+const dados = [
+  { dia: 'Seg', aprovadas: 12, recusadas: 3 },
+  { dia: 'Ter', aprovadas: 18, recusadas: 5 },
+  { dia: 'Qua', aprovadas: 9, recusadas: 2 },
+];
+
+const colunas = [
+  { key: 'dia', header: 'Dia', value: (d: (typeof dados)[number]) => d.dia },
+  { key: 'aprovadas', header: 'Aprovadas', value: (d: (typeof dados)[number]) => d.aprovadas },
+  { key: 'recusadas', header: 'Recusadas', value: (d: (typeof dados)[number]) => d.recusadas },
+];
+
+export function Pedidos() {
+  return (
+    <ChartFrame title="Pedidos por dia" series={series} data={dados} columns={colunas}>
+      {({ hiddenKeys }) => (
+        <BarChart
+          aria-label="Pedidos por dia"
+          data={dados}
+          series={series}
+          x={(d) => d.dia}
+          value={(d, k) => d[k]}
+          layout="stacked"
+          hiddenKeys={hiddenKeys}
+        />
+      )}
+    </ChartFrame>
+  );
+}
+```
+
+A paleta é opcional num tema próprio: sem ela, vale a do Ishtar Sink. Para trocá-la, o produto sobrescreve `--chart-1` a `--chart-8` nos dois temas, com valores de exemplo como estes, e declara os mesmos valores no objeto do tema.
+
+```css
+[data-theme='light'] {
+  --chart-1: #1d4ed8;
+  --chart-2: #c2410c;
+  --chart-3: #0e7490;
+  --chart-4: #a16207;
+  --chart-5: #be185d;
+  --chart-6: #15803d;
+  --chart-7: #6d28d9;
+  --chart-8: #b91c1c;
+}
+
+[data-theme='dark'] {
+  --chart-1: #60a5fa;
+  --chart-2: #fb923c;
+  --chart-3: #22d3ee;
+  --chart-4: #facc15;
+  --chart-5: #f472b6;
+  --chart-6: #4ade80;
+  --chart-7: #a78bfa;
+  --chart-8: #f87171;
+}
+```
+
+Um teste da aplicação confere que a paleta própria passa nas mesmas regras da padrão:
+
+```ts
+import { checkChartPalette } from '@ishtar-sink/vega';
+import { meuTema } from './tema';
+
+it('a paleta de gráficos do tema próprio passa na checagem', () => {
+  expect(checkChartPalette(meuTema)).toEqual([]);
+});
 ```
 
 ## Tema próprio

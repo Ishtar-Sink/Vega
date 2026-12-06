@@ -64,20 +64,15 @@ process.exit(Object.values(n).some((v) => v > 0) ? 1 : 0);
 '
 }
 # evidência: exportacoes.txt
-pnpm vitest run src/index.test.ts --reporter=verbose
-pnpm exec eslint src/index.ts src/index.test.ts --max-warnings 0
-pnpm exec prettier --check src/index.ts src/index.test.ts package.json
-pnpm typecheck
-( n=$(wc -l < src/index.ts); echo "src/index.ts: $n linhas"; test "$n" -le 200 && echo 'OK: índice com até 200 linhas' )
+pnpm vitest run src/index.test.ts --reporter=verbose && pnpm exec eslint src/index.ts src/index.test.ts --max-warnings 0 && pnpm exec prettier --check src/index.ts src/index.test.ts package.json && pnpm typecheck && ( n=$(wc -l < src/index.ts); echo "src/index.ts: $n linhas"; test "$n" -le 200 && echo 'OK: índice com até 200 linhas' )
 # evidência: suite-completa.txt
-pnpm test
-pnpm lint
+pnpm test && pnpm lint
 # evidência: build-0-4.txt
 ( set -e; rm -rf dist; pnpm build >/dev/null 2>&1; node --input-type=module -e "const vega = await import('@ishtar-sink/vega'); const novos = ['BarChart', 'LineChart', 'DonutChart', 'ScatterChart', 'Heatmap', 'StatCard', 'Sparkline', 'ChartLegend', 'ChartTooltip', 'ChartFrame', 'checkChartPalette', 'CHART_TOKENS']; const internos = ['DEFAULT_CHART_LABELS', 'resolveSeries', 'seriesColor', 'othersValue', 'niceDomain', 'linearScale', 'bandScale', 'stackValues', 'timeBuckets', 'formatBucket', 'linePath', 'areaPath', 'arcPath', 'defaultFormatValue', 'markLabel', 'useChartWidth', 'useChartKeyboard', 'ChartFrameContext', 'useChartFrameWarning', 'ChartAxis', 'OTHERS_KEY', 'OTHERS_COLOR']; const faltam = novos.filter((n) => !(n in vega)); const vazados = internos.filter((n) => n in vega); console.log('exportações no dist/index.js: ' + Object.keys(vega).length); console.log('novos no dist/index.js: ' + novos.filter((n) => n in vega).join(', ')); console.log('internos de chart-core no índice: ' + vazados.length); console.log('CHART_TOKENS: ' + (vega.CHART_TOKENS ?? []).join(' ')); console.log('checkChartPalette(ishtarSinkTheme): ' + (typeof vega.checkChartPalette === 'function' ? JSON.stringify(vega.checkChartPalette(vega.ishtarSinkTheme)) : 'ausente')); if (faltam.length > 0 || vazados.length > 0) { console.log('ERRO: faltam ' + faltam.join(', ') + '; internos ' + vazados.join(', ')); process.exit(1); } if (JSON.stringify(vega.checkChartPalette(vega.ishtarSinkTheme)) !== '[]') { console.log('ERRO: a paleta padrão não passa na checagem'); process.exit(1); } console.log('OK: os dez gráficos e a checagem da paleta no índice, sem internos de chart-core')" )
 # evidência: dependencias.txt
 node --input-type=module -e "import { readFileSync } from 'node:fs'; import { execSync } from 'node:child_process'; const ordena = (o) => JSON.stringify(Object.entries(o ?? {}).sort(([a], [b]) => a.localeCompare(b))); const antes = JSON.parse(execSync('git show v0.3.0:package.json', { encoding: 'utf8' })); const depois = JSON.parse(readFileSync('package.json', 'utf8')); console.log('versão: ' + antes.version + ' -> ' + depois.version); console.log('dependencies da 0.3.0: ' + ordena(antes.dependencies)); console.log('dependencies agora: ' + ordena(depois.dependencies)); const iguais = ordena(antes.dependencies) === ordena(depois.dependencies); console.log('dependencies iguais: ' + (iguais ? 'sim' : 'não')); if (!iguais || depois.version !== '0.4.0') { console.log('ERRO: dependência nova ou versão diferente de 0.4.0'); process.exit(1); } console.log('OK: versão 0.4.0 sem dependência de runtime nova desde a 0.3.0');"
 # evidência: tamanho-dist.txt
-( set -e; R="$PWD"; D=$(mktemp -d node_modules/.vega-size-XXXX); trap 'git -C "$R" worktree remove --force "$R/$D/v030" >/dev/null 2>&1 || true; rm -rf "$R/$D"' EXIT; git worktree add --detach --quiet "$D/v030" v0.3.0; ln -s "$R/node_modules" "$D/v030/node_modules"; ( cd "$D/v030" && "$R/node_modules/.bin/vite" build --minify --outDir "$R/$D/antes" --emptyOutDir --logLevel error >/dev/null 2>&1 ); "$R/node_modules/.bin/vite" build --minify --outDir "$D/depois" --emptyOutDir --logLevel error >/dev/null 2>&1; A=$(wc -c < "$D/antes/index.js"); B=$(wc -c < "$D/depois/index.js"); echo "index.js minificado na 0.3.0: $A bytes"; echo "index.js minificado agora: $B bytes"; echo "acrescimo_bytes=$((B - A))"; echo "limite_bytes=40960"; if [ $((B - A)) -gt 40960 ]; then echo 'ERRO: os gráficos passam de 40 KB no JS minificado'; exit 1; fi; echo 'OK: os gráficos acrescentam no máximo 40 KB ao JS minificado' )
+( set -e; R="$PWD"; D=$(mktemp -d node_modules/.vega-size-XXXX); trap 'git -C "$R" worktree remove --force "$R/$D/v030" >/dev/null 2>&1 || true; rm -rf "$R/$D"' EXIT; git worktree add --detach --quiet "$D/v030" v0.3.0; ln -s "$R/node_modules" "$D/v030/node_modules"; ( cd "$D/v030" && "$R/node_modules/.bin/vite" build --minify --outDir "$R/$D/antes" --emptyOutDir --logLevel error >/dev/null 2>&1 ); "$R/node_modules/.bin/vite" build --minify --outDir "$D/depois" --emptyOutDir --logLevel error >/dev/null 2>&1; A=$(gzip -9 -n -c "$D/antes/index.js" | wc -c); B=$(gzip -9 -n -c "$D/depois/index.js" | wc -c); echo "index.js minificado e com gzip na 0.3.0: $A bytes"; echo "index.js minificado e com gzip agora: $B bytes"; echo "acrescimo_bytes=$((B - A))"; echo "limite_bytes=40960"; if [ $((B - A)) -gt 40960 ]; then echo 'ERRO: os gráficos passam de 40 KB no JS minificado com gzip'; exit 1; fi; echo 'OK: os gráficos acrescentam no máximo 40 KB ao JS minificado com gzip' )
 # evidência: changelog.txt
 node --input-type=module -e "import { readFileSync } from 'node:fs'; const version = JSON.parse(readFileSync('package.json', 'utf8')).version; if (version !== '0.4.0') { console.log('ERRO: versão ' + version + ' no package.json'); process.exit(1); } console.log('versão do package.json: ' + version); const log = readFileSync('CHANGELOG.md', 'utf8'); const start = log.indexOf('## [0.4.0]'); if (start < 0) { console.log('ERRO: entrada [0.4.0] ausente'); process.exit(1); } const end = log.indexOf('## [0.3.0]'); const entry = log.slice(start, end < 0 ? undefined : end); console.log(entry.split('\n')[0]); const q = String.fromCharCode(96); const groups = ['### Adicionado', '### Alterado', '### Corrigido', '### Removido']; const need = ['BarChart', 'LineChart', 'DonutChart', 'ScatterChart', 'Heatmap', 'StatCard', 'Sparkline', 'ChartLegend', 'ChartTooltip', 'ChartFrame', 'checkChartPalette', 'CHART_TOKENS', 'ChartToken', 'ChartPaletteViolation', 'ChartSeries', 'ChartLabels', 'ThemeTokens', 'hiddenKeys', 'colorSlot']; const missingGroups = groups.filter((g) => !entry.includes(g)); const missing = need.filter((n) => !entry.includes(q + n + q)); const css = (entry.match(new RegExp(q + q + q + 'css\\\\n([\\\\s\\\\S]*?)' + q + q + q)) ?? ['', ''])[1]; const vars = [1, 2, 3, 4, 5, 6, 7, 8].filter((i) => (css.match(new RegExp('--chart-' + i + ':', 'g')) ?? []).length >= 2).length; console.log('grupos: ' + groups.filter((g) => entry.includes(g)).join(', ')); console.log('itens conferidos: ' + (need.length - missing.length) + ' de ' + need.length); console.log('exemplo de CSS com os dois temas: ' + (css.includes('[data-theme=') && css.includes('light') && css.includes('dark') ? 'sim' : 'não')); console.log('variáveis --chart-N nos dois temas: ' + vars + ' de 8'); console.log('paleta provisória citada: ' + (entry.includes('provisória') ? 'sim' : 'não')); if (missingGroups.length > 0 || missing.length > 0 || vars !== 8 || !entry.includes('provisória')) { console.log('ERRO: faltam no CHANGELOG ' + [...missingGroups, ...missing].join(', ')); process.exit(1); } console.log('OK: CHANGELOG da 0.4.0 com os quatro grupos, os gráficos, a paleta opcional e o exemplo de CSS');"
 # evidência: readme-pacote.txt
@@ -98,7 +93,7 @@ Resultado esperado: código 0. `exportacoes.txt` com um `✓` por teste de `src/
   - Cobre: RF-24, CT-22
   - Onde olhar: as linhas `✓` de `src/index.test.ts` e as duas últimas linhas, com o número de linhas do índice.
   - Trecho: as linhas `exporta BarChart`, `exporta ChartFrame`, `exporta checkChartPalette`, `exporta CHART_TOKENS`, `exporta só a superfície pública` e `não exporta os internos dos gráficos`, e `OK: índice com até 200 linhas`.
-  - Falha: um `×` no teste dos internos quer dizer que uma função de `chart-core` vazou; um `×` no teste da superfície quer dizer nome a mais ou a menos; um erro do `tsc` aponta um tipo público ausente.
+  - Falha: um `×` no teste dos internos quer dizer que uma função de `chart-core` vazou; um `×` no teste da superfície quer dizer nome a mais ou a menos; uma linha com `error TS` aponta um tipo público ausente.
   - Como: roda o teste do índice, o ESLint, o Prettier, o TypeScript e conta as linhas de `src/index.ts`.
 - `suite-completa.txt` (automática, da verificação)
   - Título: Suíte completa e lint da 0.4.0
@@ -124,20 +119,20 @@ Resultado esperado: código 0. `exportacoes.txt` com um `✓` por teste de `src/
   - Falha: `dependencies iguais: não` mostra a dependência que entrou; `ERRO: dependência nova ou versão diferente de 0.4.0` também aparece com a versão errada.
   - Como: compara o `package.json` atual com o da tag `v0.3.0`, lido com `git show`.
 - `tamanho-dist.txt` (automática, da verificação)
-  - Título: Acréscimo do JS minificado contra a 0.3.0
-  - Mostra: os gráficos acrescentam no máximo 40 KB ao JavaScript minificado do pacote, comparado com a 0.3.0 montada da tag.
+  - Título: Acréscimo do JS minificado e comprimido contra a 0.3.0
+  - Mostra: os gráficos acrescentam no máximo 40 KB ao JavaScript minificado e comprimido com gzip do pacote, comparado com a 0.3.0 montada da tag.
   - Cobre: RF-23
   - Onde olhar: as linhas com os bytes da 0.3.0 e de agora, `acrescimo_bytes` e `limite_bytes`.
-  - Trecho: `index.js minificado na 0.3.0: 112856 bytes`, `limite_bytes=40960` e `OK: os gráficos acrescentam no máximo 40 KB ao JS minificado`.
-  - Falha: `ERRO: os gráficos passam de 40 KB no JS minificado`, ou um número da 0.3.0 diferente de 112856, que indica outra forma de montar.
-  - Como: monta a tag `v0.3.0` num worktree temporário e a árvore atual, os dois com `vite build --minify`, e compara o `index.js`; o worktree e a pasta temporária saem no fim.
+  - Trecho: `index.js minificado e com gzip na 0.3.0: 30402 bytes`, `limite_bytes=40960` e `OK: os gráficos acrescentam no máximo 40 KB ao JS minificado com gzip`.
+  - Falha: se aparecer `ERRO: os gráficos passam de 40 KB`, o limite estourou; um número da 0.3.0 diferente de 30402 indica outra forma de montar ou comprimir.
+  - Como: monta a tag `v0.3.0` num worktree temporário e a árvore atual, os dois com `vite build --minify`, comprime cada `index.js` com `gzip -9 -n` e compara os bytes; o worktree e a pasta temporária saem no fim.
 - `changelog.txt` (automática, da verificação)
   - Título: CHANGELOG da 0.4.0 com o exemplo de CSS
   - Mostra: o CHANGELOG tem a entrada da 0.4.0 com os quatro grupos, cada componente e tipo novo, a paleta opcional num tema próprio, a escura marcada como provisória e o exemplo de CSS que troca as oito cores nos dois temas.
   - Cobre: RF-23, CT-21
   - Onde olhar: as linhas de contagem logo depois do título da entrada.
   - Trecho: `itens conferidos: 19 de 19`, `variáveis --chart-N nos dois temas: 8 de 8`, `paleta provisória citada: sim` e `OK: CHANGELOG da 0.4.0 com os quatro grupos, os gráficos, a paleta opcional e o exemplo de CSS`.
-  - Falha: `ERRO: faltam no CHANGELOG ...` lista o grupo ou o nome ausente; `ERRO: versão ...` aponta o `package.json`.
+  - Falha: `ERRO: faltam no CHANGELOG ...` lista o grupo ou o nome ausente; `ERRO: versão 0.3.0 no package.json` aponta a versão sem troca.
 - `readme-pacote.txt` (automática, da verificação)
   - Título: README com a paleta e o exemplo de ChartFrame
   - Mostra: o README traz a paleta nos dois temas com os valores do pacote, a regra de uso, a linha Gráficos na tabela de componentes, o exemplo de `ChartFrame` com `BarChart` e a troca das `--chart-*` com a checagem, e todo nome que ele importa existe no pacote.
@@ -152,7 +147,7 @@ Resultado esperado: código 0. `exportacoes.txt` com um `✓` por teste de `src/
   - Cobre: RF-25, CT-23
   - Onde olhar: as linhas de contagem no fim; antes delas, uma linha por diferença achada, com o nome do componente.
   - Trecho: `componentes=10`, `variantes_total=17`, `faltando=0`, `sem_variavel=0`, `mapa_faltando=0` e `retrato_faltando=0`.
-  - Falha: uma linha como `faltando Heatmap` ou `variante_faltando BarChart orientation=horizontal, layout=stacked` aponta o componente e a tarefa que o desenhou; `codigo_divergente` quer dizer que uma variação do código mudou depois do Figma.
+  - Falha: uma linha como `faltando Heatmap` ou `variante_faltando BarChart orientation=horizontal, layout=stacked` aponta o componente e a tarefa que o desenhou; `codigo_divergente=1` ou mais quer dizer que uma variação do código mudou depois do Figma.
   - Como: compara a leitura de volta do Figma com o índice, os tipos do código, a tabela de `docs/figma.md` e `docs/figma-retrato.json`.
   - Requer: `vostok/work/tasks/SPEC-007/figma/conferencia.json`
 - `org-paleta.txt` (automática, da verificação)

@@ -1,17 +1,17 @@
 ---
 id: SPEC-007
 title: "Paleta categórica de gráficos nos temas claro e escuro"
-status: planned
+status: implemented
 author: "Victor Batalha"
 created_at: 2026-12-05T17:22:08Z
-updated_at: 2026-12-05T18:34:00Z
+updated_at: 2026-12-06T18:35:51Z
 tags: []
 type: feature
 source: "draft/SPEC-007-paleta-categorica-de-graficos-nos-temas-claro-e-escuro.md"
 refined_at: 2026-12-05T17:29:47Z
-adjustments: 4
-adjusted_at: 2026-12-05T17:54:20Z
-content_hash: 1b0090a495f4f1b7e78fa6b5dc392cbf93bb260a70ab74c623938cc3f5480311
+adjustments: 6
+adjusted_at: 2026-12-06T18:04:40Z
+content_hash: 92ec12b7301977daa15e934d6397ec8f76115b4e62f7427c8f40bd63814f7a8e
 autonomy:
   desde: refined
   ate: implemented
@@ -20,9 +20,10 @@ autonomy:
   regra: f45b6ba68ef83d3ac5a3f82689673d67a657f344b3a5c1929dac3f70dc7f907b
   revogado: null
 approved_disk: [src/theme/tokens.ts=existe, src/theme/tokens.css=existe, src/theme/tokens.test.ts=existe, src/theme/theme.ts=existe, src/theme/theme.test.ts=existe, src/theme/contrast.ts=existe, src/theme/chart-palette.ts=ausente, src/theme/chart-palette.test.ts=ausente, src/theme/index.ts=existe, src/chart-core=ausente, src/bar-chart=ausente, src/line-chart=ausente, src/donut-chart=ausente, src/scatter-chart=ausente, src/heatmap=ausente, src/stat-card=ausente, src/sparkline=ausente, src/chart-legend=ausente, src/chart-tooltip=ausente, src/chart-frame=ausente, src/index.ts=existe, src/index.test.ts=existe, vostok/rules/project/theme.md=existe, docs/figma.md=existe, docs/figma-retrato.json=existe, README.md=existe, CHANGELOG.md=existe, package.json=existe]
-approved_at: 2026-12-05T17:54:29Z
-approved_hash: 1b0090a495f4f1b7e78fa6b5dc392cbf93bb260a70ab74c623938cc3f5480311
-status_history: 2026-12-05T17:54:29Z approved; 2026-12-05T18:34:00Z planned
+approved_at: 2026-12-06T18:04:48Z
+approved_hash: 92ec12b7301977daa15e934d6397ec8f76115b4e62f7427c8f40bd63814f7a8e
+status_history: 2026-12-05T17:54:29Z approved; 2026-12-05T18:34:00Z planned; 2026-12-06T18:04:03Z refined; 2026-12-06T18:04:48Z planned; 2026-12-06T18:35:51Z implemented
+changed_ids: []
 ---
 
 # Paleta categórica de gráficos nos temas claro e escuro - Especificação Refinada
@@ -107,7 +108,7 @@ Hoje nenhum produto do Ishtar Sink consegue desenhar um gráfico sem declarar co
 | RNF-04 | Nenhum componente de gráfico declara cor literal. | Busca por `#[0-9a-fA-F]{3,8}`, `rgb(` e `hsl(` em `src/*chart*`, `src/heatmap`, `src/stat-card` e `src/sparkline` fora dos testes: zero ocorrências. |
 | RNF-05 | Todo componente de gráfico passa no axe sem violações ([project/testing-02]). | Teste com `vitest-axe` em cada componente. |
 | RNF-06 | Animações só com tokens `--motion-*`, até 320 ms, e nenhuma com `prefers-reduced-motion` ativo ([project/theme-07]). | Teste que lê o `*.module.css` de cada gráfico e confere que `transition` e `animation` usam só `--motion-*` e que há o bloco `@media (prefers-reduced-motion: reduce)` com `animation: none` ou `transition: none`, como em `src/progress-bar/progress-bar.test.tsx`. |
-| RNF-07 | Os gráficos acrescentam no máximo 40 KB ao JavaScript minificado do pacote. | Comparar o tamanho do `dist` do `pnpm build` antes e depois. |
+| RNF-07 | Os gráficos acrescentam no máximo 40 KB ao JavaScript minificado e comprimido com gzip do pacote. | Montar com `vite build --minify` a tag `v0.3.0` e a versão atual, comprimir cada `index.js` com `gzip -9` e conferir que a diferença em bytes é de no máximo 40960. |
 | RNF-08 | Texto dos gráficos (eixos, rótulos, legenda, dica) usa os tokens de texto, nunca a cor da série. | Teste que confere que nenhum `<text>` nem rótulo dos gráficos tem `fill` ou `color` com `--chart-*`, e que todos usam `var(--text)`, `var(--text-muted)` ou outro token de texto. |
 
 ## Regras de negócio
@@ -385,6 +386,7 @@ Os demais seguem o mesmo formato: `StatCardProps` (`label`, `value`, `delta?`, `
 | 4 | Distinção das cores | "Distinguíveis entre si". | Separação mínima medida e checagem exportada; legenda e tabela obrigatórias. |
 | 5 | Figma | Não tratado. | Variáveis `chart/1` a `chart/8` no modo claro e os dez componentes de gráfico no arquivo, no mapa e no retrato. |
 | 6 | Critérios | Três critérios gerais. | Nove critérios ligados aos requisitos. |
+| 7 | Tamanho dos gráficos | Não tratado. | Até 40 KB a mais no JavaScript minificado e comprimido com gzip. |
 
 ## Registro de decisões
 
@@ -417,6 +419,7 @@ Os demais seguem o mesmo formato: `StatCardProps` (`label`, `value`, `delta?`, `
 | 24 | Limite de 40 KB minificados para os gráficos. | Sem limite. | Mantém o pacote leve para os produtos. | inferência |
 | 25 | Componentes de gráfico no Figma dentro desta spec, com mapa e retrato. | Deixar os componentes do Figma para outra spec. | A regra [project/prototype-01] pede o Figma na mesma tarefa que cria o componente. | ajuste 3, resposta 1A |
 | 27 | Variáveis `chart/*` só no modo claro do Figma, com a paleta escura registrada em `docs/figma.md`. | Dois modos; variáveis escuras separadas. | O plano Free aceita um único modo, como mostrou a SPEC-005. | ajuste 3, resposta 2A |
+| 28 | O limite de 40 KB dos gráficos é medido no JavaScript minificado e comprimido com gzip. | Subir o limite sem compressão para 48 KB; enxugar o código dos gráficos. | O tamanho comprimido é o que o navegador baixa, e os dez gráficos passaram 3,3 KB do limite sem compressão. | ajuste 5, resposta 1C |
 
 ## Pendências
 
@@ -432,3 +435,5 @@ Os demais seguem o mesmo formato: `StatCardProps` (`label`, `value`, `delta?`, `
 | 2 | 2026-12-05 | agente | Paleta de gráficos de um tema próprio sobrescrita por variáveis --chart-* em CSS; [project/theme-04] ampliada |
 | 3 | 2026-12-05 | agente | Componentes de gráfico no Figma, no mapa e no retrato (RF-25, CT-23, CA-10); RF-22, CT-20 e CA-08 só com o modo claro e a paleta escura registrada em docs/figma.md; docs/figma-retrato.json nos componentes afetados |
 | 4 | 2026-12-05 | revisor | CT-05 com ΔE de referência fixos; acessores de valor e contratos de LineChart, ScatterChart e Heatmap; rosca no ChartFrame com hiddenKeys; CT-06 verificável em jsdom; Sparkline e StatCard sem parada de Tab; CB-01 com EmptyState no ChartFrame; RNF-06 e RNF-08 com verificação concreta |
+| 5 | 2026-12-06 | agente | RNF-07 passa a medir o acréscimo no JavaScript minificado e comprimido com gzip |
+| 6 | 2026-12-06 | revisor | RNF-07 diz como montar, comprimir e comparar com a v0.3.0, em bytes |

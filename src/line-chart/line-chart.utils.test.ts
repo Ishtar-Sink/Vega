@@ -17,9 +17,11 @@ interface Row {
   b?: number;
 }
 
-const hours = [8, 9, 11, 12].map((h): Row => ({ t: new Date(2026, 11, 5, h), a: h }));
+// Criadas na chamada, depois do beforeAll fixar o fuso: no topo do arquivo, sairiam no fuso da máquina.
+const hourRows = () => [8, 9, 11, 12].map((h): Row => ({ t: new Date(2026, 11, 5, h), a: h }));
 
 function timeCase() {
+  const hours = hourRows();
   const { columns, indexOf, isTime } = lineColumns(hours, (d) => d.t, 'hour');
   const palette = resolveSeries([{ key: 'a', name: 'A' }]);
   const matrix = lineMatrix(hours, columns, indexOf, palette.visible, (d) => d.a, []);

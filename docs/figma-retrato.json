@@ -1,7 +1,7 @@
 {
   "arquivo": "Arzmo5h6QLuT1Yn2aokL5X",
   "pagina": "0:1",
-  "gerado_em": "2026-12-05",
+  "gerado_em": "2026-12-06",
   "componentes": [
     {
       "nome": "Accordion",
@@ -112,6 +112,12 @@
       "assinatura": "91a482c4"
     },
     {
+      "nome": "ChartFrame",
+      "no": "53:336",
+      "variantes": 1,
+      "assinatura": "cfc1f485"
+    },
+    {
       "nome": "ChartLegend",
       "no": "45:350",
       "variantes": 1,
@@ -124,16 +130,16 @@
       "assinatura": "4ff4ad50"
     },
     {
-      "nome": "CheckIcon",
-      "no": "13:372",
-      "variantes": 3,
-      "assinatura": "75132e36"
-    },
-    {
       "nome": "Checkbox",
       "no": "18:44",
       "variantes": 4,
       "assinatura": "53358d09"
+    },
+    {
+      "nome": "CheckIcon",
+      "no": "13:372",
+      "variantes": 3,
+      "assinatura": "75132e36"
     },
     {
       "nome": "ChevronDownIcon",

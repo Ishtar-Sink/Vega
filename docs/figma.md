@@ -114,6 +114,7 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 | DonutChart | 5 | 50:342 | em dia |
 | ScatterChart | 5 | 51:336 | em dia |
 | Heatmap | 5 | 52:336 | em dia |
+| ChartFrame | 5 | 53:336 | em dia |
 
 ## Do Figma para o código
 

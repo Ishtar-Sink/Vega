@@ -1,0 +1,15 @@
+{
+  "name": "ChartFrame",
+  "id": "53:336",
+  "type": "COMPONENT",
+  "description": "@ishtar-sink/vega · ChartFrame\nsrc/chart-frame/",
+  "secao": "Gráficos",
+  "variants": [],
+  "unbound": 0,
+  "instancias": [
+    "BarChart",
+    "Button",
+    "ChartLegend"
+  ],
+  "assinatura": "cfc1f485"
+}

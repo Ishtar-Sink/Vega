@@ -23,3 +23,7 @@
 | 19 | 2026-12-05T19:42:21Z | adjust-task | Ajustar o print donut-chart-360.png da TASK-09 com --force-prefers-reduced-motion: sem isso o Chrome headless captura a dica e o apagado das fatias no meio da transição | C1,C2,C3,C4,C5,C6 | teste do print com e sem movimento reduzido; [project/code-style-02] |
 | 20 | 2026-12-05T21:06:45Z | finish-task | Finalizar a onda 4 (TASK-07 a TASK-11) depois do aceite dos prints | C1,C2,C3,C4,C5,C6 | resposta do usuário: Aceito as cinco |
 | 21 | 2026-12-06T17:39:41Z | approve-commit | Commitar a onda 4 (TASK-07 a TASK-11) só com os arquivos da SPEC-007 | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next SPEC-007: approve-commit onda 4; [agent/boundaries-01] |
+| 22 | 2026-12-06T17:39:47Z | approve-task | Aprovar a onda 5 (TASK-12), válida e sem edição manual | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next SPEC-007: approve-task onda 5 |
+| 23 | 2026-12-06T17:39:47Z | execute-task | Executar a onda 5 (TASK-12, ChartFrame) com opus, perfil julgamento, num subagente | C1,C2,C3,C4,C5,C6 | vostok spec autonomy next SPEC-007; perfil julgamento da TASK-12 |
+| 24 | 2026-12-06T17:50:16Z | finish-task | Finalizar a TASK-12 depois da conferência aceita pelo usuário e da troca de Checkbox e CheckIcon no retrato, autorizada por ele | C1,C2,C3,C4,C5,C6 | respostas do usuário: Trocar os dois; Aceitar como está |
+| 25 | 2026-12-06T17:52:17Z | approve-commit | Commitar a onda 5 (TASK-12, ChartFrame) só com os arquivos da SPEC-007 | C1,C2,C3,C4,C5,C6 | aval da SPEC-007, commit por onda |

@@ -1,0 +1,39 @@
+{
+  "docs/figma.md": {
+    "@@ -114,6 +114,7 @@": "Acrescenta ao mapa do Figma a linha do ChartFrame, do lote 5, com o nó 53:336 e a situação em dia."
+  },
+  "docs/figma-retrato.json": {
+    "@@ -1,7 +1,7 @@": "Atualiza a data do retrato do Figma para o dia da mudança.",
+    "@@ -111,6 +111,12 @@": "Inclui o ChartFrame no retrato do Figma, antes da ChartLegend, com o nó, uma variante e a assinatura lida de volta."
+  },
+  "src/chart-frame/chart-frame-table.tsx": {
+    "@@ -0,0 +1,44 @@": "Cria a tabela do quadro, com uma coluna por coluna declarada, números alinhados à direita e uma região que rola pelo teclado."
+  },
+  "src/chart-frame/chart-frame.constants.ts": {
+    "@@ -0,0 +1,4 @@": "Guarda o valor fixo que avisa aos gráficos que eles estão dentro de um quadro."
+  },
+  "src/chart-frame/chart-frame.module.css": {
+    "@@ -0,0 +1,112 @@": "Dá ao quadro a superfície com borda, o cabeçalho, a barra que quebra linha, a tabela e o texto só para leitor de tela, tudo com tokens."
+  },
+  "src/chart-frame/chart-frame.test.tsx": {
+    "@@ -0,0 +1,356 @@": "Testa o quadro com barras e rosca: cores mantidas, legenda por mouse e teclado, troca para tabela, vazio, uma série, modos controlado e livre, textos trocáveis e axe."
+  },
+  "src/chart-frame/chart-frame.tsx": {
+    "@@ -0,0 +1,95 @@": "Cria o ChartFrame, com título, legenda, botão que alterna entre gráfico e tabela, aviso de vazio e o contexto que silencia o aviso dos gráficos."
+  },
+  "src/chart-frame/chart-frame.types.ts": {
+    "@@ -0,0 +1,51 @@": "Define as props do quadro, das colunas da tabela e da tabela, com a documentação de cada uma."
+  },
+  "src/chart-frame/chart-frame.utils.test.ts": {
+    "@@ -0,0 +1,43 @@": "Testa as funções que ligam e desligam séries, detectam todas desligadas e formatam as células."
+  },
+  "src/chart-frame/chart-frame.utils.ts": {
+    "@@ -0,0 +1,35 @@": "Cria as funções puras que alternam as séries, detectam todas desligadas, formatam as células e reconhecem colunas numéricas."
+  },
+  "src/chart-frame/use-chart-frame.ts": {
+    "@@ -0,0 +1,24 @@": "Cria o hook que guarda as séries desligadas no próprio quadro ou segue as do produto, avisando cada mudança."
+  },
+  "vostok/work/tasks/SPEC-007/figma/chart-frame.json": {
+    "@@ -0,0 +1,15 @@": "Grava a leitura de volta do ChartFrame no Figma: tipo, seção, instâncias, nenhum valor solto e a assinatura."
+  }
+}

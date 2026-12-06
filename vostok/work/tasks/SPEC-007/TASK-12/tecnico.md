@@ -49,6 +49,25 @@ Depois do código, a tarefa monta o componente no arquivo "Vega" do Figma, na se
 - O print clica no botão por `setTimeout` dentro do tempo virtual do Chrome; se o clique não acontecer, o quadro do meio aparece com o gráfico e a Falha da evidência aponta isso.
 - No Figma, a instância de `ChartLegend` depende do componente da TASK-05; se ele faltar, o passo 11 para a tarefa.
 
+**Desvios da execução**
+
+- A `figure` ganhou `aria-labelledby` apontando para o título. O jsdom não tira o nome acessível do `figcaption`, e os testes procuram a figura pelo nome.
+- Os testes usam `userEvent.setup({ pointerEventsCheck: PointerEventsCheckLevel.Never })`. No Vitest as classes do CSS não têm escopo, então o `pointer-events: none` da `ChartTooltip` vaza para a raiz do quadro e bloquearia os cliques.
+- A região rolável da tabela tem `eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex`. O `tabIndex={0}` é intencional: sem ele, quem usa só o teclado não rola a tabela a 360 px.
+- Em `docs/figma-retrato.json`, `Checkbox` e `CheckIcon` foram trocados de lugar. Estavam fora da ordem por nome desde tarefas anteriores, e a checagem `retrato_fora_de_ordem` pedia a ordem certa. O usuário autorizou a troca.
+
+**Conhecido e aceito**
+
+- No print `chart-frame-360.png`, o quadro vazio sai cortado embaixo. O usuário conferiu e aceitou a imagem assim.
+- No desenho do Figma (nó 53:336), a série "Revisão" aparece desligada na legenda e as barras dela continuam no gráfico. O usuário aceitou.
+
+**Como foi verificado**
+
+- `pnpm vitest run src/chart-frame`: 22 testes passam em 2 arquivos, com código de saída 0.
+- TypeScript, ESLint e Prettier em `src/chart-frame`, a busca por cor literal e unidade solta no CSS e o limite de 200 linhas por arquivo de produção terminam com código 0.
+- A leitura do Figma termina com `componente=ChartFrame`, `instancias_faltando=0`, `sem_variavel=0`, `mapa_faltando=0` e `retrato_faltando=0`.
+- A regressão contra o baseline passou: 5 comandos iguais e 2 mudanças esperadas.
+
 **Referências**
 
 RF-16, RF-18, RF-21, RF-25; RN-01, RN-03; CT-07, CT-15, CT-17; CB-01, CB-03; FA-04; RNF-04, RNF-05, RNF-06, RNF-08. Na onda 5, a TASK-12 está sozinha: nenhum arquivo em comum na mesma onda. `docs/figma.md` e `docs/figma-retrato.json` também são alterados pelas TASK-05 a TASK-11, em ondas anteriores, e conferidos pela TASK-13.

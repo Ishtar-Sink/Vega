@@ -109,6 +109,11 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 | ChartLegend | 5 | 45:350 | em dia |
 | Sparkline | 5 | 46:348 | em dia |
 | StatCard | 5 | 46:354 | em dia |
+| BarChart | 5 | 47:518 | em dia |
+| LineChart | 5 | 49:436 | em dia |
+| DonutChart | 5 | 50:342 | em dia |
+| ScatterChart | 5 | 51:336 | em dia |
+| Heatmap | 5 | 52:336 | em dia |
 
 ## Do Figma para o código
 

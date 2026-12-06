@@ -1,0 +1,26 @@
+.root {
+  position: relative;
+  width: 100%;
+}
+
+.plot {
+  width: 100%;
+}
+
+.slice {
+  stroke: var(--surface);
+  transition: opacity var(--motion-fast) var(--motion-ease-standard);
+}
+
+.total {
+  fill: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slice {
+    transition: none;
+  }
+}

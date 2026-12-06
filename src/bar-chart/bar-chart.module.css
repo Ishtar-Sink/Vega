@@ -1,0 +1,9 @@
+/* Ancora a dica, posicionada em px dentro do gráfico. */
+.root {
+  position: relative;
+  width: 100%;
+}
+
+.plot {
+  width: 100%;
+}

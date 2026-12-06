@@ -1,0 +1,1 @@
+{"name":"LineChart","id":"49:436","type":"COMPONENT_SET","description":"@ishtar-sink/vega · LineChart\nsrc/line-chart/","variantAxes":{"variant":["line","area","stacked-area"]},"variants":["variant=line","variant=area","variant=stacked-area"],"unbound":0,"assinatura":"4e6768a5"}

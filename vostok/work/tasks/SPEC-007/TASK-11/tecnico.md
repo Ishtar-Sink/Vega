@@ -10,7 +10,9 @@ Os dados viram uma matriz `rows × columns`: valores da mesma célula se somam e
 
 As células têm 20 px de altura e dividem a largura útil entre as colunas; os rótulos das linhas ficam à esquerda e os das colunas embaixo, espaçados para não se encostarem em 360 px. Cada célula é um `rect` com `role="img"`, nome `markLabel(linha, coluna, valor)` e tabindex itinerante do `useChartKeyboard` em grade, e abre a `ChartTooltip` no foco ou no mouse. A largura vem do `useChartWidth`; com largura 0 nada é desenhado (CB-04).
 
-Depois do código, a tarefa monta o componente no Figma com uma grade 7 × 24 fixa: células ligadas a `chart/1` com a opacidade da camada pela intensidade, sobre uma base ligada a `color/surface-muted`; lê de volta o nó com o `unbound` e a assinatura FNV-1a, e grava a linha do mapa e a entrada do retrato.
+A prop `labels` é aceita pelo contrato, mas o mapa de calor ainda não a usa, porque os rótulos de linha e de coluna já vêm dos dados. Ela é desestruturada como `_labels`, com um `eslint-disable-next-line` justificado por comentário.
+
+Depois do código, a tarefa monta o componente (nó 52:336) no Figma com uma grade 7 × 24 fixa: células ligadas a `chart/1` com a opacidade da camada pela intensidade, sobre uma base ligada a `color/surface-muted`; lê de volta o nó com o `unbound` e a assinatura FNV-1a, e grava a linha do mapa e a entrada do retrato. A grade tem 168 células, e a escala vem da opacidade da camada.
 
 **O que muda**
 
@@ -35,13 +37,15 @@ Depois do código, a tarefa monta o componente no Figma com uma grade 7 × 24 fi
 | Rótulos das colunas a cada N colunas, pelo espaço disponível | Todos os rótulos | Em 360 px, 24 rótulos de hora se sobrepõem. |
 | Sem aviso de `ChartFrame` | Chamar `useChartFrameWarning` | O mapa de calor não tem séries, e a regra de duas ou mais séries não se aplica. |
 | No Figma, opacidade da camada sobre a base | Uma variável por nível de intensidade | O Figma não tem `color-mix`; `chart/1` com opacidade sobre `color/surface-muted` dá a mesma mistura, com as cores ligadas a variáveis. |
+| `labels` aceita e ignorada, com `eslint-disable` justificado. | Remover a prop do contrato; usá-la nos rótulos. | O contrato comum dos gráficos prevê `labels`; usá-la ficou fora do escopo da tarefa. |
 | Componente simples no Figma | Conjunto de variantes | O mapa de calor não tem prop de variação (RF-25). |
 
 **Riscos**
 
 - `color-mix()` exige navegador recente; a spec já assume o suporte nas premissas.
 - 168 marcas SVG por mapa pesam pouco, mas grades muito maiores ficam lentas de percorrer pelo teclado; a tabela do `ChartFrame` dá a leitura completa.
-- A regra `jsx-a11y` pode reclamar de `tabIndex` em marca com `role="img"`; as marcas são elementos SVG, como nos demais gráficos da onda, e a Verificação roda o ESLint.
+- No teste de movimento, as declarações `transition: none` do bloco de movimento reduzido ficam fora da checagem de `var(--motion-`; só as demais transições precisam do token.
+- O `jsx-a11y` não recusou `tabIndex` em `role="img"` nas células SVG; o único `eslint-disable` do gráfico é o de `labels`.
 
 **Referências**
 

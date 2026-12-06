@@ -1,0 +1,21 @@
+/* Ancora a dica, posicionada em px dentro do gráfico. */
+.root {
+  position: relative;
+  width: 100%;
+}
+
+.plot {
+  width: 100%;
+}
+
+.cell {
+  fill: color-mix(in oklab, var(--chart-1) var(--intensity), var(--surface-muted));
+  stroke: var(--surface);
+  transition: fill var(--motion-fast) var(--motion-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}

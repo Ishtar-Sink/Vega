@@ -1,0 +1,134 @@
+{
+  "base": "f790df182e73ced8612c2eb9bb94e0e5927044c7",
+  "frozen": true,
+  "reason": null,
+  "added": 507,
+  "removed": 0,
+  "files": [
+    {
+      "path": "docs/figma-retrato.json",
+      "action": "alterado",
+      "added": 30,
+      "removed": 0,
+      "hunks": [
+        "@@ -39,6 +39,12 @@\n       \"variantes\": 7,\n       \"assinatura\": \"573d7a24\"\n     },\n+    {\n+      \"nome\": \"BarChart\",\n+      \"no\": \"47:518\",\n+      \"variantes\": 6,\n+      \"assinatura\": \"c2177564\"\n+    },\n     {\n       \"nome\": \"BookOpenIcon\",\n       \"no\": \"13:40\",",
+        "@@ -237,6 +243,12 @@\n       \"variantes\": 16,\n       \"assinatura\": \"d642e0d3\"\n     },\n+    {\n+      \"nome\": \"DonutChart\",\n+      \"no\": \"50:342\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"46742ef8\"\n+    },\n     {\n       \"nome\": \"DownloadIcon\",\n       \"no\": \"13:274\",",
+        "@@ -291,6 +303,12 @@\n       \"variantes\": 1,\n       \"assinatura\": \"d5708867\"\n     },\n+    {\n+      \"nome\": \"Heatmap\",\n+      \"no\": \"52:336\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"fe61bc8f\"\n+    },\n     {\n       \"nome\": \"HomeIcon\",\n       \"no\": \"13:21\",",
+        "@@ -327,6 +345,12 @@\n       \"variantes\": 3,\n       \"assinatura\": \"269e48ad\"\n     },\n+    {\n+      \"nome\": \"LineChart\",\n+      \"no\": \"49:436\",\n+      \"variantes\": 3,\n+      \"assinatura\": \"4e6768a5\"\n+    },\n     {\n       \"nome\": \"ListIcon\",\n       \"no\": \"13:763\",",
+        "@@ -423,6 +447,12 @@\n       \"variantes\": 3,\n       \"assinatura\": \"b4bef371\"\n     },\n+    {\n+      \"nome\": \"ScatterChart\",\n+      \"no\": \"51:336\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"9d1e1d20\"\n+    },\n     {\n       \"nome\": \"SearchIcon\",\n       \"no\": \"13:730\","
+      ],
+      "notes": [
+        "Entrada do BarChart no retrato.",
+        "Entrada do DonutChart no retrato.",
+        "Entrada do Heatmap no retrato, com a assinatura lida do Figma.",
+        "Entrada do LineChart no retrato.",
+        "Entrada do ScatterChart no retrato."
+      ],
+      "before": true
+    },
+    {
+      "path": "docs/figma.md",
+      "action": "alterado",
+      "added": 5,
+      "removed": 0,
+      "hunks": [
+        "@@ -109,6 +109,11 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d\n | ChartLegend | 5 | 45:350 | em dia |\n | Sparkline | 5 | 46:348 | em dia |\n | StatCard | 5 | 46:354 | em dia |\n+| BarChart | 5 | 47:518 | em dia |\n+| LineChart | 5 | 49:436 | em dia |\n+| DonutChart | 5 | 50:342 | em dia |\n+| ScatterChart | 5 | 51:336 | em dia |\n+| Heatmap | 5 | 52:336 | em dia |\n \n ## Do Figma para o código\n "
+      ],
+      "notes": [
+        "Acrescenta a linha do Heatmap no mapa de componentes, em dia."
+      ],
+      "before": true
+    },
+    {
+      "path": "src/heatmap/heatmap.constants.ts",
+      "action": "criado",
+      "added": 7,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,7 @@\n+// As medidas são coordenadas do SVG, não estilo, por isso ficam aqui e não em tokens.\n+/** Altura de cada célula. */\n+export const CELL_HEIGHT = 20;\n+/** Largura do traço, na cor da superfície, que separa as células. */\n+export const CELL_GAP = 1;\n+/** Espaço mínimo, em px, entre os rótulos de coluna. */\n+export const MIN_LABEL_SPACING = 28;"
+      ],
+      "notes": [
+        "Define a altura da célula, o traço que separa as células e o espaço mínimo entre rótulos de coluna."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/heatmap/heatmap.module.css",
+      "action": "criado",
+      "added": 21,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,21 @@\n+/* Ancora a dica, posicionada em px dentro do gráfico. */\n+.root {\n+  position: relative;\n+  width: 100%;\n+}\n+\n+.plot {\n+  width: 100%;\n+}\n+\n+.cell {\n+  fill: color-mix(in oklab, var(--chart-1) var(--intensity), var(--surface-muted));\n+  stroke: var(--surface);\n+  transition: fill var(--motion-fast) var(--motion-ease-standard);\n+}\n+\n+@media (prefers-reduced-motion: reduce) {\n+  .cell {\n+    transition: none;\n+  }\n+}"
+      ],
+      "notes": [
+        "Pinta a célula com a mistura da primeira cor da paleta sobre a superfície suave, pela intensidade, com movimento de token e parado quando se prefere menos movimento."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/heatmap/heatmap.test.tsx",
+      "action": "criado",
+      "added": 188,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,188 @@\n+import { createRef } from 'react';\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+import { fireEvent, render, screen, within } from '@testing-library/react';\n+import userEvent from '@testing-library/user-event';\n+import { axe } from 'vitest-axe';\n+import { CHART_MARGIN } from '../chart-core/chart-core.constants';\n+import { mockResizeObserver, restoreResizeObserver } from '../test/chart';\n+import { Heatmap } from './heatmap';\n+\n+const rows = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];\n+const columns = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, '0'));\n+const data = rows.flatMap((r, i) => columns.map((c, j) => ({ r, c, v: i * 24 + j })));\n+const LABEL = 'Execuções por hora';\n+\n+type Item = (typeof data)[number];\n+const props = {\n+  rows,\n+  columns,\n+  row: (d: Item) => d.r,\n+  column: (d: Item) => d.c,\n+  value: (d: Item) => d.v,\n+  'aria-label': LABEL,\n+};\n+\n+const cells = () => within(screen.getByRole('group', { name: LABEL })).getAllByRole('img');\n+const named = (name: string) => screen.getByRole('img', { name });\n+const css = readFileSync(join(import.meta.dirname, 'heatmap.module.css'), 'utf8');\n+\n+let resize: ReturnType<typeof mockResizeObserver>;\n+beforeEach(() => {\n+  resize = mockResizeObserver(480);\n+});\n+afterEach(restoreResizeObserver);\n+\n+describe('Heatmap', () => {\n+  it('has no axe violations', async () => {\n+    const { container } = render(<Heatmap data={data} {...props} />);\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('draws one cell per row and column with growing intensity', () => {\n+    render(<Heatmap data={data} {...props} />);\n+    const list = cells();\n+    expect(list).toHaveLength(168);\n+    expect(named('Dom, 00: 0')).toHaveAttribute('data-intensity', '0');\n+    expect(named('Sáb, 23: 167')).toHaveAttribute('data-intensity', '100');\n+    const ordered = [...list].sort((a, b) => {\n+      const key = (el: Element) =>\n+        Number(el.getAttribute('data-row')) * 24 + Number(el.getAttribute('data-column'));\n+      return key(a) - key(b);\n+    });\n+    const values = ordered.map((el) => Number(el.getAttribute('data-intensity')));\n+    values.forEach((v, i) => {\n+      if (i > 0) expect(v).toBeGreaterThanOrEqual(values[i - 1] ?? 0);\n+    });\n+    for (const el of list) {\n+      const intensity = el.getAttribute('data-intensity') ?? '';\n+      expect((el as unknown as SVGElement).style.getPropertyValue('--intensity')).toBe(\n+        intensity + '%',\n+      );\n+    }\n+  });\n+\n+  it('paints the cells with a scale of chart-1 over surface-muted', () => {\n+    const block = /\\.cell\\s*\\{([^}]*)\\}/.exec(css)?.[1] ?? '';\n+    expect(block).toContain(\n+      'fill: color-mix(in oklab, var(--chart-1) var(--intensity), var(--surface-muted))',\n+    );\n+  });\n+\n+  it('shows zero when every value is zero', async () => {\n+    const user = userEvent.setup();\n+    render(<Heatmap data={data.map((d) => ({ ...d, v: 0 }))} {...props} />);\n+    const list = cells();\n+    expect(list).toHaveLength(168);\n+    for (const el of list) expect(el).toHaveAttribute('data-intensity', '0');\n+    await user.tab();\n+    expect(named('Dom, 00: 0')).toHaveFocus();\n+    expect(screen.getByRole('tooltip')).toHaveTextContent('0');\n+  });\n+\n+  it('moves on the grid with the arrow keys', async () => {\n+    const user = userEvent.setup();\n+    render(\n+      <>\n+        <Heatmap data={data} {...props} />\n+        <button type=\"button\">Depois</button>\n+      </>,\n+    );\n+    await user.tab();\n+    expect(named('Dom, 00: 0')).toHaveFocus();\n+    expect(cells().filter((el) => el.getAttribute('tabindex') === '0')).toHaveLength(1);\n+    await user.keyboard('{ArrowRight}');\n+    expect(named('Dom, 01: 1')).toHaveFocus();\n+    await user.keyboard('{ArrowDown}');\n+    expect(named('Seg, 01: 25')).toHaveFocus();\n+    await user.keyboard('{End}');\n+    expect(named('Seg, 23: 47')).toHaveFocus();\n+    await user.keyboard('{Home}');\n+    expect(named('Seg, 00: 24')).toHaveFocus();\n+    await user.keyboard('{ArrowUp}');\n+    expect(named('Dom, 00: 0')).toHaveFocus();\n+    await user.keyboard('{ArrowUp}');\n+    expect(named('Dom, 00: 0')).toHaveFocus();\n+    await user.tab();\n+    expect(screen.getByRole('button', { name: 'Depois' })).toHaveFocus();\n+  });\n+\n+  it('opens the tooltip on focus and on hover', async () => {\n+    const user = userEvent.setup();\n+    render(<Heatmap data={data} {...props} />);\n+    await user.tab();\n+    const tip = screen.getByRole('tooltip');\n+    expect(tip).toHaveTextContent('Dom, 00');\n+    expect(tip).toHaveTextContent('0');\n+    expect(screen.getByRole('group', { name: LABEL })).toHaveAttribute('aria-describedby', tip.id);\n+    await user.keyboard('{ArrowRight}');\n+    fireEvent.blur(named('Dom, 01: 1'));\n+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();\n+    fireEvent.mouseEnter(named('Ter, 05: 53'));\n+    expect(screen.getByRole('tooltip')).toHaveTextContent('Ter, 05');\n+    expect(screen.getByRole('tooltip')).toHaveTextContent('53');\n+    fireEvent.mouseLeave(named('Ter, 05: 53'));\n+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();\n+  });\n+\n+  it('accepts formatValue', () => {\n+    render(<Heatmap data={data} {...props} formatValue={(v) => String(v) + ' exec.'} />);\n+    expect(named('Dom, 01: 1 exec.')).toBeInTheDocument();\n+  });\n+\n+  it('follows the container width', () => {\n+    const { container } = render(<Heatmap data={data} {...props} />);\n+    const svg = () => container.querySelector('svg');\n+    expect(svg()).toHaveAttribute('width', '480');\n+    expect(svg()).toHaveAttribute(\n+      'height',\n+      String(7 * 20 + CHART_MARGIN.top + CHART_MARGIN.bottom),\n+    );\n+    resize.resize(320);\n+    expect(svg()).toHaveAttribute('width', '320');\n+    resize.resize(0);\n+    expect(svg()).toBeNull();\n+  });\n+\n+  it('never paints text with a series color', () => {\n+    const { container } = render(<Heatmap data={data} {...props} />);\n+    const texts = [...container.querySelectorAll('text')];\n+    expect(texts.length).toBeGreaterThan(0);\n+    for (const text of texts) {\n+      expect(text.getAttribute('style') ?? '').not.toContain('--chart-');\n+      expect(text.getAttribute('fill') ?? '').not.toContain('--chart-');\n+    }\n+  });\n+\n+  it('animates only with motion tokens and stops with reduced motion', () => {\n+    const declarations = (css.match(/(?:transition|animation):[^;]*;/g) ?? []).filter(\n+      (d) => !/:\\s*none;/.test(d),\n+    );\n+    expect(declarations.length).toBeGreaterThan(0);\n+    for (const declaration of declarations) {\n+      expect(declaration).toContain('var(--motion-');\n+      expect(declaration).not.toMatch(/\\d\\s*m?s\\b/);\n+    }\n+    expect(css).toMatch(\n+      /@media \\(prefers-reduced-motion: reduce\\)\\s*\\{[^}]*\\{[^}]*transition:\\s*none/,\n+    );\n+  });\n+\n+  it('passes className, style, data attributes and ref to the root', () => {\n+    const ref = createRef<HTMLDivElement>();\n+    render(\n+      <Heatmap\n+        data={data}\n+        {...props}\n+        ref={ref}\n+        className=\"extra\"\n+        style={{ marginTop: 4 }}\n+        data-testid=\"raiz\"\n+      />,\n+    );\n+    const root = screen.getByTestId('raiz');\n+    expect(root).toHaveClass('extra');\n+    expect(root).toHaveStyle({ marginTop: '4px' });\n+    expect(ref.current).toBe(root);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa o mapa de calor: acessibilidade, 168 células com intensidade crescente, cor por token, tudo zero, teclado em grade, dica, formatação, largura, cor do texto, movimento e repasse de props."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/heatmap/heatmap.tsx",
+      "action": "criado",
+      "added": 137,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,137 @@\n+import { type CSSProperties, useId, useState } from 'react';\n+import { ChartAxis } from '../chart-core/chart-axis';\n+import { CHART_MARGIN } from '../chart-core/chart-core.constants';\n+import core from '../chart-core/chart-core.module.css';\n+import { defaultFormatValue, markLabel } from '../chart-core/format.utils';\n+import { useChartKeyboard } from '../chart-core/use-chart-keyboard';\n+import { useChartWidth } from '../chart-core/use-chart-width';\n+import { ChartTooltip } from '../chart-tooltip/chart-tooltip';\n+import { CELL_GAP, CELL_HEIGHT } from './heatmap.constants';\n+import styles from './heatmap.module.css';\n+import type { HeatmapProps } from './heatmap.types';\n+import { gridMax, heatmapGrid, intensity, labelStep } from './heatmap.utils';\n+\n+interface Cell {\n+  row: number;\n+  column: number;\n+}\n+\n+/** Mapa de calor de linhas por colunas, com a escala de `--chart-1` e dica no foco e no mouse. */\n+export function Heatmap<D>({\n+  data,\n+  rows,\n+  columns,\n+  row,\n+  column,\n+  value,\n+  formatValue,\n+  'aria-label': ariaLabel,\n+  // O contrato aceita `labels`, mas o mapa de calor ainda não tem texto próprio.\n+  // eslint-disable-next-line @typescript-eslint/no-unused-vars\n+  labels: _labels,\n+  className,\n+  ref,\n+  ...rest\n+}: HeatmapProps<D>) {\n+  const format = formatValue ?? defaultFormatValue();\n+  const { ref: widthRef, width } = useChartWidth<HTMLDivElement>();\n+  const grid = heatmapGrid(data, rows, columns, row, column, value);\n+  const max = gridMax(grid);\n+  const innerWidth = width - CHART_MARGIN.left - CHART_MARGIN.right;\n+  const cellWidth = innerWidth / columns.length;\n+  const height = rows.length * CELL_HEIGHT + CHART_MARGIN.top + CHART_MARGIN.bottom;\n+  const step = labelStep(columns.length, innerWidth);\n+  const keyboard = useChartKeyboard({ rows: rows.length, columns: columns.length });\n+  const [open, setOpen] = useState<Cell | null>(null);\n+  const tooltipId = useId();\n+  const close = () => {\n+    setOpen(null);\n+  };\n+  const openValue = open ? (grid[open.row]?.[open.column] ?? 0) : 0;\n+\n+  return (\n+    <div {...rest} ref={ref} className={[styles.root, className].filter(Boolean).join(' ')}>\n+      <div ref={widthRef} className={styles.plot}>\n+        {width > 0 ? (\n+          <svg\n+            width={width}\n+            height={height}\n+            role=\"group\"\n+            aria-label={ariaLabel}\n+            aria-describedby={open ? tooltipId : undefined}\n+          >\n+            <g transform={`translate(${String(CHART_MARGIN.left)} ${String(CHART_MARGIN.top)})`}>\n+              <ChartAxis\n+                orientation=\"left\"\n+                ticks={rows.map((r, i) => ({ value: r, position: (i + 0.5) * CELL_HEIGHT }))}\n+                length={0}\n+              />\n+              <ChartAxis\n+                orientation=\"bottom\"\n+                ticks={columns\n+                  .map((c, j) => ({ value: c, position: (j + 0.5) * cellWidth, j }))\n+                  .filter(({ j }) => j % step === 0)}\n+                length={rows.length * CELL_HEIGHT}\n+              />\n+            </g>\n+            {rows.map((r, i) =>\n+              columns.map((c, j) => {\n+                const v = grid[i]?.[j] ?? 0;\n+                const level = intensity(v, max);\n+                return (\n+                  <rect\n+                    key={r + '|' + c}\n+                    role=\"img\"\n+                    aria-label={markLabel(r, c, format(v))}\n+                    tabIndex={keyboard.tabIndexOf(i, j)}\n+                    data-row={i}\n+                    data-column={j}\n+                    data-intensity={level}\n+                    x={CHART_MARGIN.left + j * cellWidth}\n+                    y={CHART_MARGIN.top + i * CELL_HEIGHT}\n+                    width={cellWidth}\n+                    height={CELL_HEIGHT}\n+                    strokeWidth={CELL_GAP}\n+                    className={[core.mark, styles.cell].join(' ')}\n+                    style={{ '--intensity': String(level) + '%' } as CSSProperties}\n+                    onKeyDown={keyboard.onKeyDown}\n+                    onFocus={() => {\n+                      keyboard.setActive({ row: i, column: j });\n+                      setOpen({ row: i, column: j });\n+                    }}\n+                    onMouseEnter={() => {\n+                      setOpen({ row: i, column: j });\n+                    }}\n+                    onBlur={close}\n+                    onMouseLeave={close}\n+                  />\n+                );\n+              }),\n+            )}\n+          </svg>\n+        ) : null}\n+      </div>\n+      {open ? (\n+        <ChartTooltip\n+          id={tooltipId}\n+          title={(rows[open.row] ?? '') + ', ' + (columns[open.column] ?? '')}\n+          items={[\n+            {\n+              key: 'value',\n+              name: ariaLabel,\n+              color:\n+                'color-mix(in oklab, var(--chart-1) ' +\n+                String(intensity(openValue, max)) +\n+                '%, var(--surface-muted))',\n+              value: format(openValue),\n+            },\n+          ]}\n+          x={CHART_MARGIN.left + (open.column + 0.5) * cellWidth}\n+          y={CHART_MARGIN.top + open.row * CELL_HEIGHT}\n+        />\n+      ) : null}\n+    </div>\n+  );\n+}\n+\n+export type { HeatmapProps } from './heatmap.types';"
+      ],
+      "notes": [
+        "Desenha o mapa de calor em SVG com rótulos de linha e coluna, células focáveis em grade e dica no foco e no mouse."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/heatmap/heatmap.types.ts",
+      "action": "criado",
+      "added": 29,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,29 @@\n+import type { ComponentPropsWithRef } from 'react';\n+import type { ChartLabels } from '../chart-core/chart-core.types';\n+\n+/**\n+ * Mapa de calor: uma grade de linhas por colunas em que a cor de cada célula cresce com o valor.\n+ */\n+export interface HeatmapProps<D> extends Omit<\n+  ComponentPropsWithRef<'div'>,\n+  'children' | 'aria-label'\n+> {\n+  /** Nome acessível do gráfico, lido no grupo do SVG e usado como título da série na dica. */\n+  'aria-label': string;\n+  /** Os dados, um item por registro; valores da mesma célula são somados. */\n+  data: readonly D[];\n+  /** As linhas, de cima para baixo; uma linha sem dado vale 0. */\n+  rows: readonly string[];\n+  /** As colunas, da esquerda para a direita; uma célula sem dado vale 0. */\n+  columns: readonly string[];\n+  /** A linha a que o item pertence. */\n+  row: (d: D) => string;\n+  /** A coluna a que o item pertence. */\n+  column: (d: D) => string;\n+  /** O valor do item; a cor é a escala de `--chart-1`, do suave ao forte. */\n+  value: (d: D) => number;\n+  /** Formata o valor na dica e no nome das células. Padrão: `Intl` em pt-BR. */\n+  formatValue?: (v: number) => string;\n+  /** Textos do gráfico. */\n+  labels?: Partial<ChartLabels>;\n+}"
+      ],
+      "notes": [
+        "Descreve as props do mapa de calor, com nome acessível obrigatório e as props nativas do div."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/heatmap/heatmap.utils.test.ts",
+      "action": "criado",
+      "added": 52,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,52 @@\n+import { describe, expect, it } from 'vitest';\n+import { gridMax, heatmapGrid, intensity, labelStep } from './heatmap.utils';\n+\n+describe('heatmap utils', () => {\n+  it('builds the grid in row and column order', () => {\n+    const data = [\n+      { r: 'b', c: 'y', v: 3 },\n+      { r: 'a', c: 'x', v: 1 },\n+      { r: 'a', c: 'x', v: 2 },\n+      { r: 'z', c: 'x', v: 9 },\n+    ];\n+    const grid = heatmapGrid(\n+      data,\n+      ['a', 'b'],\n+      ['x', 'y'],\n+      (d) => d.r,\n+      (d) => d.c,\n+      (d) => d.v,\n+    );\n+    expect(grid).toEqual([\n+      [3, 0],\n+      [0, 3],\n+    ]);\n+  });\n+\n+  it('scales the intensity from 0 to 100', () => {\n+    expect(intensity(0, 50)).toBe(0);\n+    expect(intensity(25, 50)).toBe(50);\n+    expect(intensity(50, 50)).toBe(100);\n+    expect(intensity(1, 3)).toBe(33);\n+  });\n+\n+  it('gives zero intensity when everything is zero', () => {\n+    expect(\n+      gridMax([\n+        [0, 0],\n+        [0, 0],\n+      ]),\n+    ).toBe(0);\n+    expect(intensity(0, 0)).toBe(0);\n+  });\n+\n+  it('treats negative values as zero intensity', () => {\n+    expect(intensity(-5, 10)).toBe(0);\n+  });\n+\n+  it('spaces the column labels to fit', () => {\n+    expect(labelStep(24, 432, 28)).toBe(2);\n+    expect(labelStep(24, 276, 28)).toBe(3);\n+    expect(labelStep(7, 432, 28)).toBe(1);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa a grade de valores, a escala de intensidade, o caso zerado, o valor negativo e o passo dos rótulos."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/heatmap/heatmap.utils.ts",
+      "action": "criado",
+      "added": 38,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,38 @@\n+import { MIN_LABEL_SPACING } from './heatmap.constants';\n+\n+/** Matriz `rows × columns`: soma os valores da mesma célula, 0 sem dado, ignora linha ou coluna desconhecida. */\n+export function heatmapGrid<D>(\n+  data: readonly D[],\n+  rows: readonly string[],\n+  columns: readonly string[],\n+  row: (d: D) => string,\n+  column: (d: D) => string,\n+  value: (d: D) => number,\n+): number[][] {\n+  const grid = rows.map(() => columns.map(() => 0));\n+  for (const d of data) {\n+    const cells = grid[rows.indexOf(row(d))];\n+    const j = columns.indexOf(column(d));\n+    if (cells && j >= 0) cells[j] = (cells[j] ?? 0) + value(d);\n+  }\n+  return grid;\n+}\n+\n+/** Maior valor da grade, no mínimo 0. */\n+export function gridMax(grid: readonly (readonly number[])[]): number {\n+  return Math.max(0, ...grid.flat());\n+}\n+\n+/** Intensidade de 0 a 100; negativo e máximo zero valem 0. */\n+export function intensity(v: number, max: number): number {\n+  return max <= 0 ? 0 : Math.round((100 * Math.max(0, v)) / max);\n+}\n+\n+/** De quantas em quantas colunas mostrar o rótulo para não encostarem. */\n+export function labelStep(\n+  count: number,\n+  available: number,\n+  minSpacing: number = MIN_LABEL_SPACING,\n+): number {\n+  return Math.max(1, Math.ceil((count * minSpacing) / available));\n+}"
+      ],
+      "notes": [
+        "Calcula a grade somada, o máximo, a intensidade de 0 a 100 e o passo dos rótulos de coluna."
+      ],
+      "before": false
+    }
+  ]
+}

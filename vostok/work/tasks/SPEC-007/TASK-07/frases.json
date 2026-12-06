@@ -1,0 +1,35 @@
+{
+  "docs/figma.md": {
+    "@@ -109,6 +109,7 @@": "Acrescenta ao mapa do Figma a linha do BarChart, com o nó do conjunto e a situação em dia."
+  },
+  "docs/figma-retrato.json": {
+    "@@ -39,6 +39,12 @@": "Registra o BarChart no retrato do Figma, com o nó, as seis variantes e a assinatura, na posição alfabética."
+  },
+  "src/bar-chart/bar-chart.constants.ts": {
+    "@@ -0,0 +1,11 @@": "Define as folgas entre as faixas e entre as barras de um grupo e os padrões de direção e de modo."
+  },
+  "src/bar-chart/bar-chart.module.css": {
+    "@@ -0,0 +1,9 @@": "Cria o estilo da raiz, que ocupa a largura toda e serve de âncora para a dica."
+  },
+  "src/bar-chart/bar-chart.test.tsx": {
+    "@@ -0,0 +1,444 @@": "Testa o gráfico de barras: acessibilidade, cores pela paleta, Outros, os seis modos, eixo de tempo, negativos, dica, teclado, aviso, largura e estilos."
+  },
+  "src/bar-chart/bar-chart.tsx": {
+    "@@ -0,0 +1,100 @@": "Cria o componente BarChart, que desenha os eixos e uma barra focável e nomeada por série e categoria, e mostra a dica."
+  },
+  "src/bar-chart/bar-chart.types.ts": {
+    "@@ -0,0 +1,67 @@": "Declara as props públicas do BarChart, documentadas, e os tipos internos das categorias e das barras."
+  },
+  "src/bar-chart/bar-chart.utils.test.ts": {
+    "@@ -0,0 +1,154 @@": "Testa as funções puras de categorias, soma por categoria com Outros e posição das barras, inclusive negativos e horas vazias."
+  },
+  "src/bar-chart/bar-chart.utils.ts": {
+    "@@ -0,0 +1,140 @@": "Calcula as categorias, a soma dos valores por série e categoria e o retângulo de cada barra nos seis modos."
+  },
+  "src/bar-chart/use-bar-chart.ts": {
+    "@@ -0,0 +1,133 @@": "Junta a largura medida, as cores, as barras, o teclado, a dica e o aviso fora do quadro para o componente."
+  },
+  "vostok/work/tasks/SPEC-007/figma/bar-chart.json": {
+    "@@ -0,0 +1,27 @@": "Guarda a leitura de volta do conjunto BarChart no Figma, com as variantes, nenhum valor solto e a assinatura."
+  }
+}

@@ -10,7 +10,9 @@ O componente soma os valores por categoria, pega as seis primeiras categorias da
 
 Os ângulos são proporcionais aos valores, começando no topo e no sentido horário; uma fatia abaixo de 0,02 rad sobe para esse mínimo e a diferença sai das maiores, na proporção de cada uma (CB-06). Cada fatia é um `path` com `role="img"`, nome `markLabel(aria-label, categoria, valor)`, tabindex itinerante do `useChartKeyboard` com `rows: 1`, e abre a `ChartTooltip` no foco ou no mouse. A largura vem do `useChartWidth`; com largura 0 nada é desenhado (CB-04).
 
-Depois do código, a tarefa monta o componente no Figma com dados fixos (quatro fatias, total 100), com as fatias como elipses com `arcData` ligadas a `chart/1` a `chart/4`, lê de volta o nó com o `unbound` e a assinatura FNV-1a, e grava a linha do mapa e a entrada do retrato.
+A largura é medida num `div.plot` interno, que envolve só o SVG, e não na raiz. O `arcPath` do núcleo mede o ângulo a partir das 12 horas, e o componente soma `π/2` aos ângulos de início e de fim antes de chamá-lo, para que a primeira fatia comece no topo e siga no sentido horário.
+
+Depois do código, a tarefa monta o componente (nó 50:342) no Figma com dados fixos (quatro fatias, total 100), com as fatias como elipses com `arcData` ligadas a `chart/1` a `chart/4`, lê de volta o nó com o `unbound` e a assinatura FNV-1a, e grava a linha do mapa e a entrada do retrato.
 
 **O que muda**
 
@@ -35,14 +37,17 @@ Depois do código, a tarefa monta o componente no Figma com dados fixos (quatro 
 | Fatias com valor 0 ou negativo não são desenhadas nem focáveis | Desenhar fatia de ângulo zero | Uma marca invisível no teclado confundiria quem navega. |
 | Dica com uma linha: a categoria e o valor | Listar as categorias somadas em "Outros" | Segue o formato comum da dica; a tabela do `ChartFrame` mostra o detalhe. |
 | Separação de 2 px por traço na cor `var(--surface)` | Espaço angular entre as fatias | Igual nos dois temas e sem mexer no ângulo mínimo. |
+| Largura medida num `div.plot` interno. | Medir a raiz. | O `div.plot` mede só a área do gráfico. |
 | Total do centro como `text` do SVG em fonte de título | Elemento HTML sobreposto | Fica no mesmo desenho e escala com o SVG. |
 | Componente simples no Figma | Conjunto de variantes | A rosca não tem prop de variação (RF-25). |
 
 **Riscos**
 
-- A regra `jsx-a11y` pode reclamar de `tabIndex` em marca com `role="img"`; as marcas são elementos SVG, como nos demais gráficos da onda, e a Verificação roda o ESLint.
 - O ângulo mínimo pode deformar roscas com muitas fatias pequenas; com no máximo sete fatias, o desconto máximo é de 0,14 rad.
 - O conector do Figma pode recusar `arcData` com `innerRadius`; nesse caso, a tarefa para e avisa, sem trocar por outro desenho.
+
+- O print `donut-chart-360.png` foi gerado com `--force-prefers-reduced-motion`. Sem isso, o Chrome headless capturava a transição pela metade e a dica e o apagado saíam translúcidos. Foi o ajuste 2 da tarefa.
+- O `jsx-a11y` não recusou `tabIndex` em `role="img"` nas fatias, e nenhum `eslint-disable` foi preciso.
 
 **Referências**
 

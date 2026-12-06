@@ -1,0 +1,19 @@
+/* Ancora a dica, posicionada em px dentro do gráfico. */
+.root {
+  position: relative;
+  width: 100%;
+}
+
+.plot {
+  width: 100%;
+}
+
+.point {
+  transition: opacity var(--motion-fast) var(--motion-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point {
+    transition: none;
+  }
+}

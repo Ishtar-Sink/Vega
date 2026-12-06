@@ -1,0 +1,36 @@
+{
+  "src/heatmap/heatmap.constants.ts": {
+    "@@ -0,0 +1,7 @@": "Define a altura da célula, o traço que separa as células e o espaço mínimo entre rótulos de coluna."
+  },
+  "src/heatmap/heatmap.module.css": {
+    "@@ -0,0 +1,21 @@": "Pinta a célula com a mistura da primeira cor da paleta sobre a superfície suave, pela intensidade, com movimento de token e parado quando se prefere menos movimento."
+  },
+  "src/heatmap/heatmap.test.tsx": {
+    "@@ -0,0 +1,188 @@": "Testa o mapa de calor: acessibilidade, 168 células com intensidade crescente, cor por token, tudo zero, teclado em grade, dica, formatação, largura, cor do texto, movimento e repasse de props."
+  },
+  "src/heatmap/heatmap.tsx": {
+    "@@ -0,0 +1,137 @@": "Desenha o mapa de calor em SVG com rótulos de linha e coluna, células focáveis em grade e dica no foco e no mouse."
+  },
+  "src/heatmap/heatmap.types.ts": {
+    "@@ -0,0 +1,29 @@": "Descreve as props do mapa de calor, com nome acessível obrigatório e as props nativas do div."
+  },
+  "src/heatmap/heatmap.utils.test.ts": {
+    "@@ -0,0 +1,52 @@": "Testa a grade de valores, a escala de intensidade, o caso zerado, o valor negativo e o passo dos rótulos."
+  },
+  "src/heatmap/heatmap.utils.ts": {
+    "@@ -0,0 +1,38 @@": "Calcula a grade somada, o máximo, a intensidade de 0 a 100 e o passo dos rótulos de coluna."
+  },
+  "docs/figma.md": {
+    "@@ -109,6 +109,11 @@": "Acrescenta a linha do Heatmap no mapa de componentes, em dia."
+  },
+  "docs/figma-retrato.json": {
+    "@@ -39,6 +39,12 @@": "Entrada do BarChart no retrato.",
+    "@@ -237,6 +243,12 @@": "Entrada do DonutChart no retrato.",
+    "@@ -291,6 +303,12 @@": "Entrada do Heatmap no retrato, com a assinatura lida do Figma.",
+    "@@ -327,6 +345,12 @@": "Entrada do LineChart no retrato.",
+    "@@ -423,6 +447,12 @@": "Entrada do ScatterChart no retrato."
+  },
+  "vostok/work/tasks/SPEC-007/figma/heatmap.json": {
+    "@@ -0,0 +1 @@": "Guarda a leitura de volta do Heatmap no Figma, com zero itens soltos e a assinatura."
+  }
+}

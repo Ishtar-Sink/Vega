@@ -10,7 +10,7 @@ O componente lê as colunas de x: números distintos em ordem crescente ou, com 
 
 O SVG tem `role="group"` com o `aria-label` de quem usa. O movimento do mouse acha a coluna com dado mais próxima, desenha a linha-guia (movida por `transform`, com transição pelos tokens de movimento) e abre a `ChartTooltip` com todas as séries daquele x. Cada ponto é um `circle` `role="img"` com nome de série, x e valor e tabindex itinerante; o ponto aparece na coluna ativa e com o foco, que também abre a dica. Fora do `ChartFrame`, com duas séries ou mais, o hook do núcleo avisa no console.
 
-No Figma, o conjunto `LineChart` entra na seção `Gráficos`, à direita do último nó da seção, com os caminhos desenhados como vetores ligados às variáveis `chart/N`; a leitura de volta vira `line-chart.json`, a linha do mapa e a entrada do retrato.
+No Figma, o conjunto `LineChart` (nó 49:436, com três variantes) entra na seção `Gráficos`, à direita do último nó da seção, com os caminhos desenhados como vetores ligados às variáveis `chart/N`; a leitura de volta vira `line-chart.json`, a linha do mapa e a entrada do retrato. Os caminhos de vetor do Figma usam coordenadas separadas por espaço, e não por vírgula; quem gerar o desenho a partir do `d` do SVG precisa converter o formato.
 
 **O que muda**
 
@@ -40,9 +40,9 @@ No Figma, o conjunto `LineChart` entra na seção `Gráficos`, à direita do úl
 **Riscos**
 
 - A forma de entrada de `stackValues` e de `areaPath` vem da TASK-03; o passo 6 junta as áreas por trecho contínuo e o teste `breaks the line and the area at an empty column` acusa um formato diferente.
-- O `jsx-a11y` pode recusar `tabIndex` e `onKeyDown` em `role="img"`; o passo 8 reaproveita o `eslint-disable-next-line` com motivo do `BarChart`.
-- O cálculo do mouse depende de `getBoundingClientRect`, ausente no jsdom; o teste o simula, e o print confere no navegador.
-- `lineGeometry` pode passar de 200 linhas; o passo 6 prevê mover para `line-chart-layout.utils.ts`.
+- O `jsx-a11y` não recusou `tabIndex` em `role="img"` nos pontos SVG, e nenhum `eslint-disable` foi preciso.
+- O cálculo do mouse depende de `getBoundingClientRect`, ausente no jsdom; o teste o simula, e o print `line-chart-360.png` confere no navegador.
+- Nenhum arquivo passou de 200 linhas (o maior, `line-chart.utils.ts`, tem 166), então a geometria ficou no mesmo arquivo.
 
 **Referências**
 

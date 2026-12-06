@@ -40,6 +40,12 @@
       "assinatura": "573d7a24"
     },
     {
+      "nome": "BarChart",
+      "no": "47:518",
+      "variantes": 6,
+      "assinatura": "c2177564"
+    },
+    {
       "nome": "BookOpenIcon",
       "no": "13:40",
       "variantes": 3,
@@ -238,6 +244,12 @@
       "assinatura": "d642e0d3"
     },
     {
+      "nome": "DonutChart",
+      "no": "50:342",
+      "variantes": 1,
+      "assinatura": "46742ef8"
+    },
+    {
       "nome": "DownloadIcon",
       "no": "13:274",
       "variantes": 3,
@@ -292,6 +304,12 @@
       "assinatura": "d5708867"
     },
     {
+      "nome": "Heatmap",
+      "no": "52:336",
+      "variantes": 1,
+      "assinatura": "fe61bc8f"
+    },
+    {
       "nome": "HomeIcon",
       "no": "13:21",
       "variantes": 3,
@@ -326,6 +344,12 @@
       "no": "13:648",
       "variantes": 3,
       "assinatura": "269e48ad"
+    },
+    {
+      "nome": "LineChart",
+      "no": "49:436",
+      "variantes": 3,
+      "assinatura": "4e6768a5"
     },
     {
       "nome": "ListIcon",
@@ -422,6 +446,12 @@
       "no": "13:337",
       "variantes": 3,
       "assinatura": "b4bef371"
+    },
+    {
+      "nome": "ScatterChart",
+      "no": "51:336",
+      "variantes": 1,
+      "assinatura": "9d1e1d20"
     },
     {
       "nome": "SearchIcon",

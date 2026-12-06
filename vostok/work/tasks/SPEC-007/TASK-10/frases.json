@@ -1,0 +1,32 @@
+{
+  "src/scatter-chart/scatter-chart.constants.ts": {
+    "@@ -0,0 +1,2 @@": "Define o raio de cada ponto da dispersão."
+  },
+  "src/scatter-chart/scatter-chart.module.css": {
+    "@@ -0,0 +1,19 @@": "Posiciona a raiz do gráfico e faz o ponto mudar de opacidade com movimento de token, parado quando se prefere menos movimento."
+  },
+  "src/scatter-chart/scatter-chart.test.tsx": {
+    "@@ -0,0 +1,228 @@": "Testa o gráfico de dispersão: acessibilidade, posição e cor dos pontos, agrupamento em Outros, teclado, dica, séries escondidas, textos, largura, aviso fora do quadro, cor do texto, movimento e repasse de props."
+  },
+  "src/scatter-chart/scatter-chart.tsx": {
+    "@@ -0,0 +1,143 @@": "Cria o ScatterChart: um SVG com eixos numéricos, um ponto focável por item em ordem de x e uma dica que abre no foco ou no mouse."
+  },
+  "src/scatter-chart/scatter-chart.types.ts": {
+    "@@ -0,0 +1,35 @@": "Declara as props do ScatterChart, com nome acessível obrigatório, e o tipo do ponto visível."
+  },
+  "src/scatter-chart/scatter-chart.utils.test.ts": {
+    "@@ -0,0 +1,74 @@": "Testa as funções puras: ordem dos pontos, desempate, séries escondidas, Outros, série desconhecida e intervalo dos valores."
+  },
+  "src/scatter-chart/scatter-chart.utils.ts": {
+    "@@ -0,0 +1,30 @@": "Monta os pontos visíveis com a série resolvida, em ordem de x, e calcula o menor e o maior valor."
+  },
+  "docs/figma.md": {
+    "@@ -109,6 +109,10 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d": "Registra o ScatterChart no mapa de componentes do Figma (junto das linhas dos demais gráficos da onda)."
+  },
+  "docs/figma-retrato.json": {
+    "@@ -39,6 +39,12 @@": "Acrescenta o BarChart ao retrato do Figma.",
+    "@@ -237,6 +243,12 @@": "Acrescenta o DonutChart ao retrato do Figma.",
+    "@@ -327,6 +339,12 @@": "Acrescenta o LineChart ao retrato do Figma.",
+    "@@ -423,6 +441,12 @@": "Acrescenta o ScatterChart ao retrato do Figma, com o nó e a assinatura lidos de volta."
+  }
+}

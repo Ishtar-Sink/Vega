@@ -1,0 +1,47 @@
+/* Ancora a dica, posicionada em px dentro do gráfico. */
+.root {
+  position: relative;
+  width: 100%;
+}
+
+.plot {
+  width: 100%;
+}
+
+.line {
+  fill: none;
+  stroke-width: calc(var(--space) / 2);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Opacidade fixa: é número, não cor. */
+.area {
+  opacity: 0.24;
+}
+
+.point {
+  opacity: 0;
+  stroke: var(--surface);
+  stroke-width: calc(var(--space) / 2);
+  transition: opacity var(--motion-fast) var(--motion-ease-standard);
+}
+
+.pointActive,
+.point:focus-visible {
+  opacity: 1;
+}
+
+.guide {
+  stroke: var(--border-strong);
+  stroke-width: calc(var(--space) / 4);
+  pointer-events: none;
+  transition: transform var(--motion-fast) var(--motion-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point,
+  .guide {
+    transition: none;
+  }
+}

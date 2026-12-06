@@ -10,7 +10,7 @@ As séries passam por `resolveSeries`: as oito primeiras recebem as cores pela p
 
 Os dois eixos são lineares, com `niceDomain` sobre todos os pontos de `data` e `linearScale` nas margens comuns (`CHART_MARGIN`); há um só eixo vertical (RN-05). Cada ponto é um `circle` de raio 4 com `role="img"`, nome `markLabel(série, x, y)` e tabindex itinerante do `useChartKeyboard` com `rows: 1`, na ordem de x, e abre a `ChartTooltip` no foco ou no mouse. A largura vem do `useChartWidth`; com largura 0 nada é desenhado (CB-04).
 
-Depois do código, a tarefa monta o componente no Figma com 3 séries × 4 pontos fixos, grade e rótulos ligados a variáveis e estilos, lê de volta o nó com o `unbound` e a assinatura FNV-1a, e grava a linha do mapa e a entrada do retrato.
+Depois do código, a tarefa monta o componente (nó 51:336) no Figma com 3 séries × 4 pontos fixos, grade e rótulos ligados a variáveis e estilos, lê de volta o nó com o `unbound` e a assinatura FNV-1a, e grava a linha do mapa e a entrada do retrato.
 
 **O que muda**
 
@@ -38,9 +38,10 @@ Depois do código, a tarefa monta o componente no Figma com 3 séries × 4 ponto
 
 **Riscos**
 
+- O desenho do Figma usa margem direita 8, como o passo da tarefa pedia, e o código usa `CHART_MARGIN.right` = 24, valor que mudou na TASK-03. Por isso a área de desenho do Figma é um pouco mais larga que a do código. Quem for alinhar o Figma ao código deve usar 24.
 - Muitos pontos tornam o teclado lento de percorrer; Home e End do `useChartKeyboard` vão aos extremos, e a tabela do `ChartFrame` dá a leitura completa.
 - Pontos sobrepostos escondem uns aos outros; a ordem de desenho segue x e o foco do teclado alcança todos.
-- A regra `jsx-a11y` pode reclamar de `tabIndex` em marca com `role="img"`; as marcas são elementos SVG, como nos demais gráficos da onda, e a Verificação roda o ESLint.
+- O `jsx-a11y` não recusou `tabIndex` em `role="img"` nos pontos SVG, e nenhum `eslint-disable` foi preciso.
 
 **Referências**
 

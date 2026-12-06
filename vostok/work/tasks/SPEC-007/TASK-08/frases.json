@@ -1,0 +1,36 @@
+{
+  "docs/figma.md": {
+    "@@ -109,6 +109,8 @@": "Acrescenta ao mapa do Figma a linha do LineChart, com o nó do conjunto e a situação em dia (junto da do BarChart, que já estava no mapa e ainda não tinha sido salva)."
+  },
+  "docs/figma-retrato.json": {
+    "@@ -39,6 +39,12 @@": "Registra o BarChart no retrato do Figma (entrada da tarefa anterior ainda não salva no baseline).",
+    "@@ -327,6 +333,12 @@": "Registra o LineChart no retrato do Figma, com o nó, as três variantes e a assinatura, na posição alfabética."
+  },
+  "src/line-chart/line-chart.constants.ts": {
+    "@@ -0,0 +1,9 @@": "Define a variante padrão, o raio do ponto e o máximo de rótulos do eixo de tempo."
+  },
+  "src/line-chart/line-chart.module.css": {
+    "@@ -0,0 +1,47 @@": "Cria o estilo da raiz, da linha, da área translúcida, do ponto que só aparece no foco ou na coluna ativa e da linha-guia, só com tokens e sem animação com movimento reduzido."
+  },
+  "src/line-chart/line-chart.test.tsx": {
+    "@@ -0,0 +1,323 @@": "Testa o gráfico de linha: acessibilidade, as três variantes, a linha-guia e a dica no x mais próximo, o grupo Outros, a quebra na hora sem dado, o teclado, o aviso fora do ChartFrame, a largura, as props nativas, o movimento e as cores do texto."
+  },
+  "src/line-chart/line-chart.tsx": {
+    "@@ -0,0 +1,157 @@": "Cria o componente LineChart, que desenha eixos, áreas, linhas, a linha-guia, os pontos focáveis e a dica."
+  },
+  "src/line-chart/line-chart.types.ts": {
+    "@@ -0,0 +1,58 @@": "Declara as props públicas do LineChart e os tipos internos da coluna, do ponto e da geometria."
+  },
+  "src/line-chart/line-chart.utils.test.ts": {
+    "@@ -0,0 +1,128 @@": "Testa as funções puras: colunas de x, horas vazias, soma de Outros, passo regular, quebra da linha e da área, empilhamento e coluna mais próxima."
+  },
+  "src/line-chart/line-chart.utils.ts": {
+    "@@ -0,0 +1,166 @@": "Calcula as colunas de x, a matriz com Outros somado, a geometria das três variantes com quebra no vazio e a coluna mais próxima do mouse."
+  },
+  "src/line-chart/use-line-chart.ts": {
+    "@@ -0,0 +1,94 @@": "Reúne largura, cores, geometria, teclado, coluna ativa da linha-guia e da dica e o aviso fora do ChartFrame."
+  },
+  "vostok/work/tasks/SPEC-007/figma/line-chart.json": {
+    "@@ -0,0 +1 @@": "Guarda a leitura de volta do LineChart no Figma, com as variantes, a descrição, zero cores soltas e a assinatura."
+  }
+}

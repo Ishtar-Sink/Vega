@@ -1,0 +1,31 @@
+{
+  "docs/figma.md": {
+    "@@ -109,6 +109,9 @@": "Acrescenta ao mapa do Figma a linha do DonutChart, com o nó do componente e a situação em dia (junto das do BarChart e do LineChart, ainda não salvas no baseline)."
+  },
+  "docs/figma-retrato.json": {
+    "@@ -39,6 +39,12 @@": "Registra o BarChart no retrato do Figma (entrada de outra tarefa ainda não salva no baseline).",
+    "@@ -237,6 +243,12 @@": "Registra o DonutChart no retrato, com o nó, uma variante e a assinatura, na posição alfabética.",
+    "@@ -327,6 +339,12 @@": "Registra o LineChart no retrato do Figma (entrada de outra tarefa ainda não salva no baseline)."
+  },
+  "src/donut-chart/donut-chart.constants.ts": {
+    "@@ -0,0 +1,10 @@": "Define o limite de seis fatias, o ângulo mínimo, a proporção do furo, a separação de 2 px e a volta quase completa."
+  },
+  "src/donut-chart/donut-chart.types.ts": {
+    "@@ -0,0 +1,39 @@": "Declara as props públicas do DonutChart, com aria-label obrigatório, e o tipo da fatia."
+  },
+  "src/donut-chart/donut-chart.utils.ts": {
+    "@@ -0,0 +1,91 @@": "Soma por categoria, monta as seis fatias com Outros, calcula os ângulos com o mínimo, o total visível e o ponto de ancoragem da dica."
+  },
+  "src/donut-chart/donut-chart.utils.test.ts": {
+    "@@ -0,0 +1,99 @@": "Testa as funções puras: soma, seis fatias com Outros, cor pela posição, fatias escondidas, total, ângulo mínimo, valores zerados e fatia única."
+  },
+  "src/donut-chart/donut-chart.test.tsx": {
+    "@@ -0,0 +1,227 @@": "Testa o componente: axe, seis fatias e Outros, total no centro, fatia escondida, teclado, dica, fatia minúscula, labels, largura, aviso, cores do texto, movimento e props nativas."
+  },
+  "src/donut-chart/donut-chart.tsx": {
+    "@@ -0,0 +1,146 @@": "Cria o DonutChart em SVG, com fatias focáveis, dica, total no centro e largura medida do contêiner."
+  },
+  "src/donut-chart/donut-chart.module.css": {
+    "@@ -0,0 +1,26 @@": "Cria o estilo da raiz, do traço de separação, do total com a cor de texto e do movimento que para com movimento reduzido, só com tokens."
+  }
+}

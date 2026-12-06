@@ -1,0 +1,134 @@
+{
+  "base": "f790df182e73ced8612c2eb9bb94e0e5927044c7",
+  "frozen": true,
+  "reason": null,
+  "added": 566,
+  "removed": 0,
+  "files": [
+    {
+      "path": "docs/figma-retrato.json",
+      "action": "alterado",
+      "added": 30,
+      "removed": 0,
+      "hunks": [
+        "@@ -39,6 +39,12 @@\n       \"variantes\": 7,\n       \"assinatura\": \"573d7a24\"\n     },\n+    {\n+      \"nome\": \"BarChart\",\n+      \"no\": \"47:518\",\n+      \"variantes\": 6,\n+      \"assinatura\": \"c2177564\"\n+    },\n     {\n       \"nome\": \"BookOpenIcon\",\n       \"no\": \"13:40\",",
+        "@@ -237,6 +243,12 @@\n       \"variantes\": 16,\n       \"assinatura\": \"d642e0d3\"\n     },\n+    {\n+      \"nome\": \"DonutChart\",\n+      \"no\": \"50:342\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"46742ef8\"\n+    },\n     {\n       \"nome\": \"DownloadIcon\",\n       \"no\": \"13:274\",",
+        "@@ -291,6 +303,12 @@\n       \"variantes\": 1,\n       \"assinatura\": \"d5708867\"\n     },\n+    {\n+      \"nome\": \"Heatmap\",\n+      \"no\": \"52:336\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"fe61bc8f\"\n+    },\n     {\n       \"nome\": \"HomeIcon\",\n       \"no\": \"13:21\",",
+        "@@ -327,6 +345,12 @@\n       \"variantes\": 3,\n       \"assinatura\": \"269e48ad\"\n     },\n+    {\n+      \"nome\": \"LineChart\",\n+      \"no\": \"49:436\",\n+      \"variantes\": 3,\n+      \"assinatura\": \"4e6768a5\"\n+    },\n     {\n       \"nome\": \"ListIcon\",\n       \"no\": \"13:763\",",
+        "@@ -423,6 +447,12 @@\n       \"variantes\": 3,\n       \"assinatura\": \"b4bef371\"\n     },\n+    {\n+      \"nome\": \"ScatterChart\",\n+      \"no\": \"51:336\",\n+      \"variantes\": 1,\n+      \"assinatura\": \"9d1e1d20\"\n+    },\n     {\n       \"nome\": \"SearchIcon\",\n       \"no\": \"13:730\","
+      ],
+      "notes": [
+        "Acrescenta o BarChart ao retrato do Figma.",
+        "Acrescenta o DonutChart ao retrato do Figma.",
+        null,
+        null,
+        null
+      ],
+      "before": true
+    },
+    {
+      "path": "docs/figma.md",
+      "action": "alterado",
+      "added": 5,
+      "removed": 0,
+      "hunks": [
+        "@@ -109,6 +109,11 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d\n | ChartLegend | 5 | 45:350 | em dia |\n | Sparkline | 5 | 46:348 | em dia |\n | StatCard | 5 | 46:354 | em dia |\n+| BarChart | 5 | 47:518 | em dia |\n+| LineChart | 5 | 49:436 | em dia |\n+| DonutChart | 5 | 50:342 | em dia |\n+| ScatterChart | 5 | 51:336 | em dia |\n+| Heatmap | 5 | 52:336 | em dia |\n \n ## Do Figma para o código\n "
+      ],
+      "notes": [
+        null
+      ],
+      "before": true
+    },
+    {
+      "path": "src/scatter-chart/scatter-chart.constants.ts",
+      "action": "criado",
+      "added": 2,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,2 @@\n+/** Raio do ponto, em unidades do SVG. */\n+export const POINT_RADIUS = 4;"
+      ],
+      "notes": [
+        "Define o raio de cada ponto da dispersão."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/scatter-chart/scatter-chart.module.css",
+      "action": "criado",
+      "added": 19,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,19 @@\n+/* Ancora a dica, posicionada em px dentro do gráfico. */\n+.root {\n+  position: relative;\n+  width: 100%;\n+}\n+\n+.plot {\n+  width: 100%;\n+}\n+\n+.point {\n+  transition: opacity var(--motion-fast) var(--motion-ease-standard);\n+}\n+\n+@media (prefers-reduced-motion: reduce) {\n+  .point {\n+    transition: none;\n+  }\n+}"
+      ],
+      "notes": [
+        "Posiciona a raiz do gráfico e faz o ponto mudar de opacidade com movimento de token, parado quando se prefere menos movimento."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/scatter-chart/scatter-chart.test.tsx",
+      "action": "criado",
+      "added": 228,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,228 @@\n+import { createRef } from 'react';\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+import { fireEvent, render, screen, within } from '@testing-library/react';\n+import userEvent from '@testing-library/user-event';\n+import { axe } from 'vitest-axe';\n+import { CHART_HEIGHT, CHART_MARGIN } from '../chart-core/chart-core.constants';\n+import { ChartFrameContext } from '../chart-core/chart-frame-context';\n+import { linearScale, niceDomain } from '../chart-core/scale.utils';\n+import { mockResizeObserver, restoreResizeObserver } from '../test/chart';\n+import { ScatterChart } from './scatter-chart';\n+\n+interface Row {\n+  s: string;\n+  x: number;\n+  y: number;\n+}\n+const series = [\n+  { key: 'a', name: 'Série A' },\n+  { key: 'b', name: 'Série B' },\n+];\n+const data: Row[] = [\n+  { s: 'a', x: 10, y: 10 },\n+  { s: 'b', x: 5, y: 2 },\n+  { s: 'a', x: 0, y: 0 },\n+  { s: 'b', x: 2, y: 8 },\n+];\n+const x = (d: Row) => d.x;\n+const y = (d: Row) => d.y;\n+const seriesOf = (d: Row) => d.s;\n+const LABEL = 'Tempo por tamanho';\n+\n+const circles = (container: Element) => [...container.querySelectorAll('circle')];\n+const points = () => within(screen.getByRole('group', { name: LABEL })).getAllByRole('img');\n+const named = (name: string) => screen.getByRole('img', { name });\n+\n+function many(count: number) {\n+  const list = Array.from({ length: count }, (_, i) => ({\n+    key: 's' + String(i + 1),\n+    name: 'Agente ' + String(i + 1),\n+  }));\n+  const rows = list.map((s, i) => ({ s: s.key, x: i + 1, y: i + 1 }));\n+  return { list, rows };\n+}\n+\n+let resize: ReturnType<typeof mockResizeObserver>;\n+beforeEach(() => {\n+  resize = mockResizeObserver(480);\n+});\n+afterEach(restoreResizeObserver);\n+\n+const base = { 'aria-label': LABEL, data, series, x, y, seriesOf };\n+\n+describe('ScatterChart', () => {\n+  it('has no axe violations', async () => {\n+    const { container } = render(<ScatterChart {...base} />);\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('places the points by the scales with the series colors', () => {\n+    const { container } = render(<ScatterChart {...base} />);\n+    const cx = linearScale(niceDomain(0, 10), [CHART_MARGIN.left, 480 - CHART_MARGIN.right]);\n+    const cy = linearScale(niceDomain(0, 10), [\n+      CHART_HEIGHT - CHART_MARGIN.bottom,\n+      CHART_MARGIN.top,\n+    ]);\n+    expect(circles(container)).toHaveLength(4);\n+    for (const row of data) {\n+      const name = `${row.s === 'a' ? 'Série A' : 'Série B'}, ${String(row.x)}: ${String(row.y)}`;\n+      const el = named(name);\n+      expect(Number(el.getAttribute('cx'))).toBeCloseTo(cx.map(row.x), 1);\n+      expect(Number(el.getAttribute('cy'))).toBeCloseTo(cy.map(row.y), 1);\n+      expect(el).toHaveStyle({ fill: row.s === 'a' ? 'var(--chart-1)' : 'var(--chart-2)' });\n+      expect(el).toHaveAttribute('data-series', row.s);\n+    }\n+  });\n+\n+  it('puts the points beyond eight series into Others', () => {\n+    const { list, rows } = many(10);\n+    const { container } = render(\n+      <ScatterChart {...base} data={rows} series={list} seriesOf={(d) => d.s} />,\n+    );\n+    const all = circles(container);\n+    expect(all).toHaveLength(10);\n+    all.slice(0, 8).forEach((el, i) => {\n+      expect(el).toHaveStyle({ fill: 'var(--chart-' + String(i + 1) + ')' });\n+    });\n+    for (const el of all.slice(8)) {\n+      expect(el).toHaveAttribute('data-series', '__others__');\n+      expect(el).toHaveStyle({ fill: 'var(--border-strong)' });\n+      expect(el.getAttribute('aria-label')).toMatch(/^Outros, /);\n+    }\n+  });\n+\n+  it('walks the points in x order with the arrow keys', async () => {\n+    const user = userEvent.setup();\n+    render(\n+      <>\n+        <ScatterChart {...base} />\n+        <button type=\"button\">Depois</button>\n+      </>,\n+    );\n+    const [p0, p2, p5, p10] = points();\n+    expect(points().filter((el) => el.getAttribute('tabindex') === '0')).toEqual([p0]);\n+    await user.tab();\n+    expect(p0).toHaveFocus();\n+    await user.keyboard('{ArrowRight}');\n+    expect(p2).toHaveFocus();\n+    await user.keyboard('{ArrowRight}');\n+    expect(p5).toHaveFocus();\n+    await user.keyboard('{End}');\n+    expect(p10).toHaveFocus();\n+    await user.keyboard('{Home}');\n+    expect(p0).toHaveFocus();\n+    await user.tab();\n+    expect(screen.getByRole('button', { name: 'Depois' })).toHaveFocus();\n+  });\n+\n+  it('opens the tooltip on focus and on hover', () => {\n+    const { container } = render(<ScatterChart {...base} />);\n+    const [p0, , p5] = points();\n+    if (!p0 || !p5) throw new Error('sem pontos');\n+    fireEvent.focus(p0);\n+    const tip = screen.getByRole('tooltip');\n+    expect(tip).toHaveTextContent('Série A');\n+    expect(tip).toHaveTextContent('0');\n+    expect(container.querySelector('svg')).toHaveAttribute('aria-describedby', tip.id);\n+    fireEvent.blur(p0);\n+    expect(screen.queryByRole('tooltip')).toBeNull();\n+    fireEvent.mouseEnter(p5);\n+    expect(screen.getByRole('tooltip')).toHaveTextContent('Série B');\n+    expect(screen.getByRole('tooltip')).toHaveTextContent('2');\n+    fireEvent.mouseLeave(p5);\n+    expect(screen.queryByRole('tooltip')).toBeNull();\n+  });\n+\n+  it('hides the points of hidden series', () => {\n+    const { container } = render(<ScatterChart {...base} hiddenKeys={['a']} />);\n+    const all = circles(container);\n+    expect(all).toHaveLength(2);\n+    for (const el of all) expect(el).toHaveStyle({ fill: 'var(--chart-2)' });\n+  });\n+\n+  it('accepts labels and formatValue', () => {\n+    const { list, rows } = many(10);\n+    render(\n+      <ScatterChart\n+        {...base}\n+        data={rows}\n+        series={list}\n+        seriesOf={(d) => d.s}\n+        labels={{ others: 'Demais' }}\n+        formatValue={(v) => String(v) + ' s'}\n+      />,\n+    );\n+    const name = points()[8]?.getAttribute('aria-label') ?? '';\n+    expect(name.startsWith('Demais, ')).toBe(true);\n+    expect(name.endsWith(' s')).toBe(true);\n+  });\n+\n+  it('follows the container width', () => {\n+    const { container } = render(<ScatterChart {...base} />);\n+    expect(container.querySelector('svg')).toHaveAttribute('width', '480');\n+    resize.resize(320);\n+    expect(container.querySelector('svg')).toHaveAttribute('width', '320');\n+    const last = named('Série A, 10: 10');\n+    expect(Number(last.getAttribute('cx'))).toBeCloseTo(320 - CHART_MARGIN.right, 1);\n+    resize.resize(0);\n+    expect(container.querySelector('svg')).toBeNull();\n+  });\n+\n+  it('warns outside a ChartFrame', () => {\n+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);\n+    const { container, unmount } = render(<ScatterChart {...base} />);\n+    expect(warn).toHaveBeenCalledWith(\n+      expect.stringContaining('ScatterChart: com duas ou mais séries'),\n+    );\n+    expect(screen.queryByRole('list')).toBeNull();\n+    expect(container.querySelector('svg')).not.toBeNull();\n+    unmount();\n+    warn.mockClear();\n+    render(\n+      <ChartFrameContext.Provider value={{ inFrame: true }}>\n+        <ScatterChart {...base} />\n+      </ChartFrameContext.Provider>,\n+    );\n+    expect(warn).not.toHaveBeenCalled();\n+    warn.mockRestore();\n+  });\n+\n+  it('never paints text with a series color', () => {\n+    const { container } = render(<ScatterChart {...base} />);\n+    for (const text of container.querySelectorAll('text')) {\n+      expect(text.getAttribute('style') ?? '').not.toContain('--chart-');\n+      expect(text.getAttribute('fill') ?? '').not.toContain('--chart-');\n+    }\n+  });\n+\n+  it('animates only with motion tokens and stops with reduced motion', () => {\n+    const own = readFileSync(join(import.meta.dirname, 'scatter-chart.module.css'), 'utf8');\n+    const declarations = own.match(/(transition|animation):[^;]+;/g) ?? [];\n+    expect(declarations.length).toBeGreaterThan(0);\n+    for (const d of declarations.filter((x) => !x.includes('none'))) {\n+      expect(d).toContain('var(--motion-');\n+      expect(d).not.toMatch(/\\d\\s*m?s\\b/);\n+    }\n+    expect(own).toMatch(\n+      /@media \\(prefers-reduced-motion: reduce\\)\\s*\\{[^}]*\\{[^}]*transition:\\s*none/,\n+    );\n+  });\n+\n+  it('passes className, style, data attributes and ref to the root', () => {\n+    const ref = createRef<HTMLDivElement>();\n+    render(\n+      <ScatterChart\n+        {...base}\n+        ref={ref}\n+        className=\"extra\"\n+        style={{ marginTop: 4 }}\n+        data-testid=\"raiz\"\n+      />,\n+    );\n+    const root = screen.getByTestId('raiz');\n+    expect(root).toHaveClass('extra');\n+    expect(root).toHaveStyle({ marginTop: '4px' });\n+    expect(ref.current).toBe(root);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa o gráfico de dispersão: acessibilidade, posição e cor dos pontos, agrupamento em Outros, teclado, dica, séries escondidas, textos, largura, aviso fora do quadro, cor do texto, movimento e repasse de props."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/scatter-chart/scatter-chart.tsx",
+      "action": "criado",
+      "added": 143,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,143 @@\n+import { useId, useState } from 'react';\n+import { ChartAxis } from '../chart-core/chart-axis';\n+import {\n+  CHART_HEIGHT,\n+  CHART_MARGIN,\n+  DEFAULT_CHART_LABELS,\n+} from '../chart-core/chart-core.constants';\n+import core from '../chart-core/chart-core.module.css';\n+import { useChartFrameWarning } from '../chart-core/chart-frame-context';\n+import { defaultFormatValue, markLabel } from '../chart-core/format.utils';\n+import { linearScale, niceDomain } from '../chart-core/scale.utils';\n+import { resolveSeries } from '../chart-core/series.utils';\n+import { useChartKeyboard } from '../chart-core/use-chart-keyboard';\n+import { useChartWidth } from '../chart-core/use-chart-width';\n+import { ChartTooltip } from '../chart-tooltip/chart-tooltip';\n+import { POINT_RADIUS } from './scatter-chart.constants';\n+import styles from './scatter-chart.module.css';\n+import type { ScatterChartProps } from './scatter-chart.types';\n+import { extent, scatterPoints } from './scatter-chart.utils';\n+\n+/** Dispersão de uma ou mais séries em dois eixos numéricos, com dica no foco e no mouse. */\n+export function ScatterChart<D, K extends string>({\n+  data,\n+  series,\n+  x,\n+  y,\n+  seriesOf,\n+  hiddenKeys = [],\n+  formatValue,\n+  labels,\n+  'aria-label': ariaLabel,\n+  className,\n+  ref,\n+  ...rest\n+}: ScatterChartProps<D, K>) {\n+  const texts = { ...DEFAULT_CHART_LABELS, ...labels };\n+  const format = formatValue ?? defaultFormatValue();\n+  useChartFrameWarning('ScatterChart', series.length);\n+  const { ref: widthRef, width } = useChartWidth<HTMLDivElement>();\n+  const points = scatterPoints(\n+    data,\n+    x,\n+    y,\n+    seriesOf,\n+    resolveSeries(series, [], texts.others),\n+    hiddenKeys,\n+  );\n+  // Os domínios usam todos os pontos, para os eixos não pularem ao esconder uma série.\n+  const cx = linearScale(niceDomain(...extent(data.map(x))), [\n+    CHART_MARGIN.left,\n+    width - CHART_MARGIN.right,\n+  ]);\n+  const cy = linearScale(niceDomain(...extent(data.map(y))), [\n+    CHART_HEIGHT - CHART_MARGIN.bottom,\n+    CHART_MARGIN.top,\n+  ]);\n+  const keyboard = useChartKeyboard({ rows: 1, columns: points.length });\n+  const [open, setOpen] = useState<number | null>(null);\n+  const tooltipId = useId();\n+  const tip = open === null ? undefined : points[open];\n+  const close = () => {\n+    setOpen(null);\n+  };\n+\n+  return (\n+    <div {...rest} ref={ref} className={[styles.root, className].filter(Boolean).join(' ')}>\n+      <div ref={widthRef} className={styles.plot}>\n+        {width > 0 ? (\n+          <svg\n+            width={width}\n+            height={CHART_HEIGHT}\n+            role=\"group\"\n+            aria-label={ariaLabel}\n+            aria-describedby={tip ? tooltipId : undefined}\n+          >\n+            <g transform={`translate(${String(CHART_MARGIN.left)} ${String(CHART_MARGIN.top)})`}>\n+              <ChartAxis\n+                orientation=\"bottom\"\n+                ticks={cx\n+                  .ticks()\n+                  .map((t) => ({ value: format(t), position: cx.map(t) - CHART_MARGIN.left }))}\n+                length={CHART_HEIGHT - CHART_MARGIN.top - CHART_MARGIN.bottom}\n+              />\n+              <ChartAxis\n+                orientation=\"left\"\n+                ticks={cy\n+                  .ticks()\n+                  .map((t) => ({ value: format(t), position: cy.map(t) - CHART_MARGIN.top }))}\n+                length={width - CHART_MARGIN.left - CHART_MARGIN.right}\n+              />\n+            </g>\n+            {points.map((p, i) => (\n+              <circle\n+                key={p.index}\n+                role=\"img\"\n+                aria-label={markLabel(p.series.name, format(p.x), format(p.y))}\n+                tabIndex={keyboard.tabIndexOf(0, i)}\n+                data-row={0}\n+                data-column={i}\n+                data-series={p.series.key}\n+                cx={cx.map(p.x)}\n+                cy={cy.map(p.y)}\n+                r={POINT_RADIUS}\n+                className={[core.mark, styles.point, open !== null && open !== i ? core.dimmed : '']\n+                  .filter(Boolean)\n+                  .join(' ')}\n+                style={{ fill: p.series.color }}\n+                onKeyDown={keyboard.onKeyDown}\n+                onFocus={() => {\n+                  keyboard.setActive({ row: 0, column: i });\n+                  setOpen(i);\n+                }}\n+                onMouseEnter={() => {\n+                  setOpen(i);\n+                }}\n+                onBlur={close}\n+                onMouseLeave={close}\n+              />\n+            ))}\n+          </svg>\n+        ) : null}\n+      </div>\n+      {tip ? (\n+        <ChartTooltip\n+          id={tooltipId}\n+          title={format(tip.x)}\n+          items={[\n+            {\n+              key: tip.series.key,\n+              name: tip.series.name,\n+              color: tip.series.color,\n+              value: format(tip.y),\n+            },\n+          ]}\n+          x={cx.map(tip.x)}\n+          y={cy.map(tip.y) - POINT_RADIUS}\n+        />\n+      ) : null}\n+    </div>\n+  );\n+}\n+\n+export type { ScatterChartProps } from './scatter-chart.types';"
+      ],
+      "notes": [
+        "Cria o ScatterChart: um SVG com eixos numéricos, um ponto focável por item em ordem de x e uma dica que abre no foco ou no mouse."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/scatter-chart/scatter-chart.types.ts",
+      "action": "criado",
+      "added": 35,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,35 @@\n+import type { ComponentPropsWithRef } from 'react';\n+import type { ChartLabels, ChartSeries, ResolvedSeries } from '../chart-core/chart-core.types';\n+\n+export interface ScatterChartProps<D, K extends string> extends Omit<\n+  ComponentPropsWithRef<'div'>,\n+  'children' | 'aria-label'\n+> {\n+  /** Nome acessível do gráfico, lido no grupo do SVG. */\n+  'aria-label': string;\n+  /** Os dados, um item por ponto. */\n+  data: readonly D[];\n+  /** As séries, na ordem das cores; da 9ª em diante os pontos vão para \"Outros\". */\n+  series: readonly ChartSeries<K>[];\n+  /** O valor do eixo horizontal de um item. */\n+  x: (d: D) => number;\n+  /** O valor do eixo vertical de um item. */\n+  y: (d: D) => number;\n+  /** A chave da série a que o item pertence. */\n+  seriesOf: (d: D) => K;\n+  /** Séries escondidas; as demais mantêm a cor. */\n+  hiddenKeys?: readonly K[];\n+  /** Formata x e y nos eixos, na dica e no nome dos pontos. Padrão: `Intl` em pt-BR. */\n+  formatValue?: (v: number) => string;\n+  /** Textos do gráfico, como o nome de \"Outros\". */\n+  labels?: Partial<ChartLabels>;\n+}\n+\n+/** Ponto visível, ligado à sua série resolvida. */\n+export interface ScatterPoint<K extends string> {\n+  /** Posição do item em `data`. */\n+  index: number;\n+  x: number;\n+  y: number;\n+  series: ResolvedSeries<K>;\n+}"
+      ],
+      "notes": [
+        "Declara as props do ScatterChart, com nome acessível obrigatório, e o tipo do ponto visível."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/scatter-chart/scatter-chart.utils.test.ts",
+      "action": "criado",
+      "added": 74,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,74 @@\n+import { OTHERS_KEY } from '../chart-core/chart-core.constants';\n+import { resolveSeries } from '../chart-core/series.utils';\n+import { extent, scatterPoints } from './scatter-chart.utils';\n+\n+const series = [\n+  { key: 'a', name: 'Série A' },\n+  { key: 'b', name: 'Série B' },\n+];\n+interface Row {\n+  s: string;\n+  x: number;\n+  y: number;\n+}\n+const data: Row[] = [\n+  { s: 'a', x: 10, y: 10 },\n+  { s: 'b', x: 5, y: 2 },\n+  { s: 'a', x: 0, y: 0 },\n+  { s: 'b', x: 2, y: 8 },\n+];\n+const x = (d: Row) => d.x;\n+const y = (d: Row) => d.y;\n+const seriesOf = (d: Row) => d.s;\n+\n+describe('scatterPoints', () => {\n+  it('orders the points by x', () => {\n+    const points = scatterPoints(data, x, y, seriesOf, resolveSeries(series), []);\n+    expect(points.map((p) => p.x)).toEqual([0, 2, 5, 10]);\n+    expect(points.map((p) => p.index)).toEqual([2, 3, 1, 0]);\n+    expect(points[0]?.series.key).toBe('a');\n+    expect(points[0]?.series.color).toBe('var(--chart-1)');\n+    expect(points[1]?.series.color).toBe('var(--chart-2)');\n+  });\n+\n+  it('breaks ties by y and then by index', () => {\n+    const tied: Row[] = [\n+      { s: 'a', x: 1, y: 5 },\n+      { s: 'a', x: 1, y: 2 },\n+      { s: 'b', x: 1, y: 2 },\n+    ];\n+    const points = scatterPoints(tied, x, y, seriesOf, resolveSeries(series), []);\n+    expect(points.map((p) => p.index)).toEqual([1, 2, 0]);\n+  });\n+\n+  it('drops the points of hidden series and keeps the colors', () => {\n+    const points = scatterPoints(data, x, y, seriesOf, resolveSeries(series), ['a']);\n+    expect(points).toHaveLength(2);\n+    expect(points.every((p) => p.series.color === 'var(--chart-2)')).toBe(true);\n+  });\n+\n+  it('moves the points of the 9th series on into Others', () => {\n+    const many = Array.from({ length: 10 }, (_, i) => ({ key: 's' + String(i + 1), name: 'S' }));\n+    const rows: Row[] = many.map((s, i) => ({ s: s.key, x: i, y: i }));\n+    const palette = resolveSeries(many);\n+    const points = scatterPoints(rows, x, y, seriesOf, palette, []);\n+    const last = points.slice(8);\n+    expect(last.map((p) => p.series.key)).toEqual([OTHERS_KEY, OTHERS_KEY]);\n+    expect(last[0]?.series.color).toBe('var(--border-strong)');\n+    const hidden = scatterPoints(rows, x, y, seriesOf, palette, ['s9']);\n+    expect(hidden.filter((p) => p.series.key === OTHERS_KEY)).toHaveLength(1);\n+    expect(hidden.at(-1)?.index).toBe(9);\n+  });\n+\n+  it('skips points of unknown series', () => {\n+    const rows: Row[] = [...data, { s: 'z', x: 1, y: 1 }];\n+    expect(scatterPoints(rows, x, y, seriesOf, resolveSeries(series), [])).toHaveLength(4);\n+  });\n+});\n+\n+describe('extent', () => {\n+  it('returns the extent of the values', () => {\n+    expect(extent([3, -1, 7])).toEqual([-1, 7]);\n+    expect(extent([])).toEqual([0, 0]);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testa as funções puras: ordem dos pontos, desempate, séries escondidas, Outros, série desconhecida e intervalo dos valores."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/scatter-chart/scatter-chart.utils.ts",
+      "action": "criado",
+      "added": 30,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,30 @@\n+import type { ResolvedPalette, ResolvedSeries } from '../chart-core/chart-core.types';\n+import type { ScatterPoint } from './scatter-chart.types';\n+\n+/** Pontos das séries visíveis, em ordem de x, depois y, depois a posição em `data`. */\n+export function scatterPoints<D, K extends string>(\n+  data: readonly D[],\n+  x: (d: D) => number,\n+  y: (d: D) => number,\n+  seriesOf: (d: D) => K,\n+  palette: ResolvedPalette<K>,\n+  hiddenKeys: readonly K[],\n+): ScatterPoint<K>[] {\n+  const byKey = new Map<K, ResolvedSeries<K>>();\n+  for (const item of palette.all) for (const key of item.keys) byKey.set(key, item);\n+  const hidden = new Set(hiddenKeys);\n+  return data\n+    .flatMap((d, index) => {\n+      const key = seriesOf(d);\n+      const series = byKey.get(key);\n+      if (!series || hidden.has(key)) return [];\n+      return [{ index, x: x(d), y: y(d), series }];\n+    })\n+    .sort((a, b) => a.x - b.x || a.y - b.y || a.index - b.index);\n+}\n+\n+/** Menor e maior valor; `[0, 0]` sem valores. */\n+export function extent(values: readonly number[]): [number, number] {\n+  if (values.length === 0) return [0, 0];\n+  return [Math.min(...values), Math.max(...values)];\n+}"
+      ],
+      "notes": [
+        "Monta os pontos visíveis com a série resolvida, em ordem de x, e calcula o menor e o maior valor."
+      ],
+      "before": false
+    }
+  ]
+}

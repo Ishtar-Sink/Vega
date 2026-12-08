@@ -1,0 +1,2 @@
+$ pnpm exec tsc --noEmit --pretty false 2>&1 | grep -E '^src/button/' | sort
+exit: 0

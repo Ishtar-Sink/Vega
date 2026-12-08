@@ -1,0 +1,17 @@
+{
+  "src/pager-nav/pager-nav.constants.ts": {
+    "@@ -0,0 +1,7 @@": "Define os textos padrão em português da navegação: nome, anterior e próximo."
+  },
+  "src/pager-nav/pager-nav.module.css": {
+    "@@ -0,0 +1,55 @@": "Estiliza a navegação com links de 44 px, destaque ao passar o mouse e anel de foco, usando só tokens."
+  },
+  "src/pager-nav/pager-nav.test.tsx": {
+    "@@ -0,0 +1,114 @@": "Testa que só os lados existentes aparecem, a ordem, os textos trocáveis, o teclado, os ícones ocultos, as props nativas e o CSS sem valores soltos."
+  },
+  "src/pager-nav/pager-nav.tsx": {
+    "@@ -0,0 +1,37 @@": "Cria o componente PagerNav, que mostra o link anterior e o próximo só quando existem e não desenha nada sem nenhum."
+  },
+  "src/pager-nav/pager-nav.types.ts": {
+    "@@ -0,0 +1,26 @@": "Declara os tipos do link, dos textos e das props do PagerNav, com as props nativas do nav."
+  }
+}

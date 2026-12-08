@@ -1,0 +1,71 @@
+{
+  "task": "TASK-06",
+  "tree_fingerprint": "v2:67e58f0eb5ffe5c57d59712e86faed05c1fd80f8efaa9a95b81121ac3ace99a4",
+  "date": "2026-12-08T20:19:30Z",
+  "commands": [
+    {
+      "kind": "baseline",
+      "name": "01",
+      "command": "pnpm vitest run src/theme --reporter=verbose 2>&1 | grep -E '^\\s+(✓|×)' | sed -E 's/ [0-9]+ms$//' | sort",
+      "key": "f0e483029e68c9958702cae96ccb6efcd39b08818dea50d1d9506275303ef7de",
+      "exit_code": 0,
+      "file": "baseline/01.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "02",
+      "command": "pnpm exec tsc --noEmit --pretty false 2>&1 | grep -E '^src/theme/' | sort",
+      "key": "145f239cae35c4888cff0ef4a104f53013b61ab2abac32d88dde579a484d9577",
+      "exit_code": 0,
+      "file": "baseline/02.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "03",
+      "command": "pnpm exec eslint src/theme --max-warnings 0",
+      "key": "a81738bdb560e2db0d388d3e0298b1383768a6119bb50e7c3fc36928ec2e60b7",
+      "exit_code": 0,
+      "file": "baseline/03.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "04",
+      "command": "pnpm exec prettier --check src/theme docs/figma.md",
+      "key": "79baa0cdbb64492c5e1eb2b7544c658dcf9e3b75b479e9771a5de9e662010a58",
+      "exit_code": 0,
+      "file": "baseline/04.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "05",
+      "command": "grep -E '^## ' docs/figma.md",
+      "key": "d2df6a424f2238172356fcc2388019c4b12c6bab8ddbece0f36c3650c67d1fe1",
+      "exit_code": 0,
+      "file": "baseline/05.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "06",
+      "command": "grep -nE -- '--font-(display|body|mono):' src/theme/tokens.css",
+      "key": "7728516b3f35e98322ab06d155f6528016747264525400fd62efcac700800fc2",
+      "exit_code": 0,
+      "file": "baseline/06.out"
+    },
+    {
+      "kind": "verificacao",
+      "name": "testes-fonte-mono.txt",
+      "command": "pnpm vitest run src/theme --reporter=verbose",
+      "key": "48c268b9131b856262ded5b1a88b590371cc02740c48972d43131bb1bf2a3448",
+      "exit_code": 0,
+      "file": "evidencias/testes-fonte-mono.txt"
+    },
+    {
+      "kind": "verificacao",
+      "name": "figma-fonte-mono.txt",
+      "command": "verificar_figma",
+      "key": "576aafdfcffb7960c95492c5b7e5a13905a13d0a1c0c719b3532f0c7776c44ea",
+      "exit_code": 127,
+      "file": "evidencias/figma-fonte-mono.txt"
+    }
+  ]
+}

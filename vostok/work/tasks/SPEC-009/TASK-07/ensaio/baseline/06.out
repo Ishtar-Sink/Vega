@@ -1,0 +1,3 @@
+$ node -e 'console.log(require("./docs/figma-retrato.json").componentes.filter((c) => ["FileIcon", "KanbanIcon"].includes(c.nome)).length)'
+exit: 0
+0

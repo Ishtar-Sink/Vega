@@ -124,3 +124,61 @@ describe('ProgressBar valueText and indeterminate', () => {
     );
   });
 });
+
+describe('ProgressBar tone and size', () => {
+  const styleText = readFileSync(join(import.meta.dirname, 'progress-bar.module.css'), 'utf8');
+
+  it('paints the fill with the success token', () => {
+    render(<ProgressBar label="Tarefas" value={3} max={5} tone="success" />);
+    expect(screen.getByRole('progressbar').className).toMatch(/success/);
+    const block = /\.success \.fill\s*\{([^}]*)\}/.exec(styleText);
+    expect(block?.[1]).toContain('background: var(--success)');
+  });
+
+  it('draws a thin bar with the value text on the same line when compact', () => {
+    render(<ProgressBar label="Tarefas" value={3} max={5} size="compact" valueText="3/5" />);
+    const bar = screen.getByRole('progressbar');
+    expect(bar.className).toMatch(/compact/);
+    expect(bar).toHaveAttribute('aria-valuetext', '3/5');
+    expect(bar.parentElement?.className).toMatch(/inline/);
+    expect(screen.getByText('3/5')).toBeInTheDocument();
+    expect(/\.compact\s*\{([^}]*)\}/.exec(styleText)?.[1]).toContain('height: var(--space)');
+    const inline = /\.inline\s*\{([^}]*)\}/.exec(styleText)?.[1];
+    expect(inline).toContain('flex-direction: row');
+    expect(inline).toContain('align-items: center');
+  });
+
+  it('shows an empty compact bar without dividing by zero', () => {
+    render(<ProgressBar label="Tarefas" value={0} max={0} size="compact" valueText="0/0" />);
+    const bar = screen.getByRole('progressbar');
+    expect((bar.firstElementChild as HTMLElement).style.width).toBe('0%');
+    expect(bar).toHaveAttribute('aria-valuemax', '0');
+    expect(screen.getByText('0/0')).toBeInTheDocument();
+  });
+
+  it('keeps the primary tone and the default size by default', () => {
+    render(<ProgressBar label="Tarefas" value={3} max={5} valueText="3/5" />);
+    const bar = screen.getByRole('progressbar');
+    expect(bar.className).not.toMatch(/success|compact/);
+    expect(bar.parentElement?.className).not.toMatch(/inline/);
+  });
+
+  it('has no axe violations as a compact success bar', async () => {
+    const { container } = render(
+      <ProgressBar
+        label="Tarefas"
+        value={5}
+        max={5}
+        size="compact"
+        tone="success"
+        valueText="5/5"
+      />,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('uses no literal color, size or duration in the styles', () => {
+    expect(styleText).not.toContain('rgb(');
+    expect(styleText).not.toMatch(/#[0-9a-f]{3,8}\b|\d+(\.\d+)?px|\d+ms/i);
+  });
+});

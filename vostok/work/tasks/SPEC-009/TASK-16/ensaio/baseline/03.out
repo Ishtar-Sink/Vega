@@ -1,0 +1,4 @@
+$ pnpm exec prettier --check src/index.ts src/index.test.ts package.json README.md CHANGELOG.md
+exit: 0
+Checking formatting...
+All matched files use Prettier code style!

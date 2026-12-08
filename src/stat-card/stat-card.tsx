@@ -14,6 +14,7 @@ export function StatCard({
   formatValue,
   formatDelta,
   labels,
+  highlight = false,
   className,
   ...rest
 }: StatCardProps) {
@@ -23,7 +24,10 @@ export function StatCard({
   const Icon = change ? DELTA_ICONS[change.direction] : null;
 
   return (
-    <div {...rest} className={[styles.root, className].filter(Boolean).join(' ')}>
+    <div
+      {...rest}
+      className={[styles.root, highlight && styles.highlight, className].filter(Boolean).join(' ')}
+    >
       <p className={styles.label}>{label}</p>
       <p className={styles.value}>{format(value)}</p>
       {change && Icon ? (

@@ -1,0 +1,21 @@
+$ pnpm vitest run src/app-shell/sidebar.test.tsx src/app-shell/app-shell.test.tsx --reporter=verbose 2>&1 | grep -E '^ +(✓|×)' | sed -E 's/ [0-9]+ms$//' | sort
+exit: 0
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > accepts other labels
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > focuses the skip link first and leads to the main
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > has no axe violations
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > hides the navigation and keeps the main
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > opens the drawer with the menu button and returns the focus on Escape
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > passes className, style and data attributes to the root
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > renders anchors without renderLink
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > reserves the space of the bottom navigation
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > shows the sidebar on wide screens
+ ✓ src/app-shell/app-shell.test.tsx > AppShell > uses the bottom navigation on narrow screens
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > accepts another navigation label
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > closes the drawer when a link is chosen
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > forwards the ref to the root
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > has no axe violations
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > is inert while the drawer is closed
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > passes className, style and data attributes to the root
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > renders links with renderLink and falls back to anchors
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > shows the brand, the Principal navigation and the footer
+ ✓ src/app-shell/sidebar.test.tsx > Sidebar > traps the focus in the open drawer and closes with Escape

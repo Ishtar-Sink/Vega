@@ -1,0 +1,13 @@
+{
+  "src/progress-bar/progress-bar.tsx": {
+    "@@ -12,6 +12,10 @@": "A barra ganha as opções de tom (primário ou sucesso) e de tamanho (padrão ou compacto), documentadas.",
+    "@@ -20,13 +24,21 @@": "O tom e o tamanho passam a valer primário e padrão quando não informados, e viram classes da barra.",
+    "@@ -50,7 +62,9 @@": "No tamanho compacto, o texto do valor fica na mesma linha da barra."
+  },
+  "src/progress-bar/progress-bar.module.css": {
+    "@@ -13,12 +13,30 @@": "Estilos novos: preenchimento verde de sucesso, barra fina compacta e linha com texto ao lado, só com tokens."
+  },
+  "src/progress-bar/progress-bar.test.tsx": {
+    "@@ -124,3 +124,61 @@": "Testes do tom de sucesso, do formato compacto, do máximo zero, do padrão inalterado, do axe e dos estilos só com tokens."
+  }
+}

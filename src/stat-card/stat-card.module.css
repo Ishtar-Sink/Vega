@@ -11,6 +11,11 @@
   font-family: var(--font-body);
 }
 
+.highlight {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
 .label {
   margin: 0;
   color: var(--text-muted);

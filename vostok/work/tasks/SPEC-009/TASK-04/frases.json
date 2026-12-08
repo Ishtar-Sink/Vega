@@ -1,0 +1,17 @@
+{
+  "src/tabs/tabs.tsx": {
+    "@@ -5,6 +5,8 @@": "Cada aba pode ter uma contagem opcional, que aparece ao lado do nome, inclusive o zero.",
+    "@@ -19,9 +21,20 @@": "O Tabs ganha a opção de desenho em pílula, com o sublinhado como padrão.",
+    "@@ -56,7 +69,11 @@": "A lista de abas recebe a classe da pílula quando essa variante está ligada.",
+    "@@ -71,7 +88,7 @@": "Cada aba recebe a classe da pílula quando essa variante está ligada.",
+    "@@ -86,6 +103,7 @@": "A contagem aparece depois do nome da aba, quando existe."
+  },
+  "src/tabs/tabs.module.css": {
+    "@@ -34,6 +34,60 @@": "Novos estilos da pílula e da contagem, só com tokens, e o movimento é desligado para quem pede menos animação."
+  },
+  "src/tabs/tabs.test.tsx": {
+    "@@ -1,3 +1,5 @@": "Importa as ferramentas para ler o arquivo de estilos no teste.",
+    "@@ -9,6 +11,14 @@": "Cria os dados de abas com contagem e lê o CSS para os testes.",
+    "@@ -71,4 +81,70 @@": "Testa a pílula, a contagem, o teclado, o desenho padrão, o axe, o uso de tokens e o movimento reduzido."
+  }
+}

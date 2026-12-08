@@ -1,0 +1,24 @@
+$ pnpm vitest run src/button --reporter=verbose 2>&1 | grep -E '^\s+(✓|×)' | sed -E 's/ [0-9]+ms$//' | sort
+exit: 0
+ ✓ src/button/button.test.tsx > Button > activates with Enter and Space from the keyboard
+ ✓ src/button/button.test.tsx > Button > applies the lg size
+ ✓ src/button/button.test.tsx > Button > applies the muted variant
+ ✓ src/button/button.test.tsx > Button > applies the success variant and the pressed state
+ ✓ src/button/button.test.tsx > Button > ct06 uses the --primary overridden by an ancestor container
+ ✓ src/button/button.test.tsx > Button > ct13 forwards className, style, data attributes and ref to the button
+ ✓ src/button/button.test.tsx > Button > ct13 keeps the custom style together with the tint
+ ✓ src/button/button.test.tsx > Button > defaults to type button
+ ✓ src/button/button.test.tsx > Button > fills the width with block
+ ✓ src/button/button.test.tsx > Button > has no axe violations
+ ✓ src/button/button.test.tsx > Button > is disabled with aria-disabled when loading
+ ✓ src/button/button.test.tsx > Button > keeps the block button inside its container with box-sizing border-box
+ ✓ src/button/button.test.tsx > Button > keeps the md size by default without lg or block classes
+ ✓ src/button/button.test.tsx > Button > renders the variant class
+ ✓ src/button/button.test.tsx > Button > uses a 48px minimum height in the lg size
+ ✓ src/button/button.test.tsx > Button > uses the tint color in the muted variant
+ ✓ src/button/button.test.tsx > Button styles > ignores clicks while loading
+ ✓ src/button/button.test.tsx > Button styles > keeps the accessible name while loading
+ ✓ src/button/button.test.tsx > Button styles > keeps the primary color while loading
+ ✓ src/button/button.test.tsx > Button styles > mixes success 22% with success-soft on hover
+ ✓ src/button/button.test.tsx > Button styles > mixes success 85% with text when pressed and hovered
+ ✓ src/button/button.test.tsx > Button styles > shows a visible spinner while loading

@@ -1,0 +1,60 @@
+{
+  "base": "3c369445b91d83f347153b32a47f674d3fe80e45",
+  "frozen": true,
+  "reason": null,
+  "added": 151,
+  "removed": 3,
+  "files": [
+    {
+      "path": "src/tabs/tabs.module.css",
+      "action": "alterado",
+      "added": 54,
+      "removed": 0,
+      "hunks": [
+        "@@ -34,6 +34,60 @@\n   outline-offset: calc(var(--space) / -2);\n }\n \n+/* Pílula: sem a linha de baixo, cada aba com borda e fundo próprios. */\n+.pillList {\n+  gap: var(--s2);\n+  border-bottom: 0;\n+}\n+\n+.pill {\n+  margin-bottom: 0;\n+  padding: var(--s1) var(--s3);\n+  border: calc(var(--space) / 4) solid var(--border);\n+  border-radius: var(--radius-pill);\n+  font-size: var(--font-size-sm);\n+  transition:\n+    color var(--motion-fast) var(--motion-ease-standard),\n+    background var(--motion-fast) var(--motion-ease-standard),\n+    border-color var(--motion-fast) var(--motion-ease-standard);\n+}\n+\n+.pill:hover {\n+  background: var(--surface-hover);\n+}\n+\n+.pill[aria-selected='true'] {\n+  border-color: var(--primary);\n+  background: var(--primary-soft);\n+  color: var(--primary);\n+}\n+\n+.pill:focus-visible {\n+  outline-offset: calc(var(--space) / 4);\n+}\n+\n+.count {\n+  display: inline-block;\n+  margin-left: var(--s2);\n+  padding: 0 var(--s2);\n+  border-radius: var(--radius-pill);\n+  background: var(--surface-muted);\n+  color: var(--text-muted);\n+  font-size: var(--font-size-xs);\n+  font-weight: var(--font-weight-semibold);\n+}\n+\n+.tab[aria-selected='true'] .count {\n+  background: var(--primary);\n+  color: var(--primary-on);\n+}\n+\n .panel {\n   color: var(--text);\n }\n+\n+@media (prefers-reduced-motion: reduce) {\n+  .tab {\n+    transition: none;\n+  }\n+}"
+      ],
+      "notes": [
+        "Novos estilos da pílula e da contagem, só com tokens, e o movimento é desligado para quem pede menos animação."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/tabs/tabs.test.tsx",
+      "action": "alterado",
+      "added": 76,
+      "removed": 0,
+      "hunks": [
+        "@@ -1,3 +1,5 @@\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n import { render, screen } from '@testing-library/react';\n import userEvent from '@testing-library/user-event';\n import { axe } from 'vitest-axe';",
+        "@@ -9,6 +11,14 @@ const tabs = [\n   { id: 'c', label: 'Histórico', panel: <p>Painel C</p> },\n ];\n \n+const css = readFileSync(join(import.meta.dirname, 'tabs.module.css'), 'utf8');\n+\n+const counted = [\n+  { id: 'a', label: 'Resumo', panel: <p>Painel A</p> },\n+  { id: 'b', label: 'Abertas', count: 3, panel: <p>Painel B</p> },\n+  { id: 'c', label: 'Fechadas', count: 0, panel: <p>Painel C</p> },\n+];\n+\n describe('Tabs', () => {\n   it('has no axe violations', async () => {\n     const { container } = render(<Tabs label=\"Seções\" tabs={tabs} />);",
+        "@@ -71,4 +81,70 @@ describe('Tabs', () => {\n     expect(root).toHaveClass('extra');\n     expect(root).toHaveStyle({ marginTop: '4px' });\n   });\n+  it('renders pill tabs with the count next to the label', () => {\n+    render(<Tabs label=\"Filtros\" tabs={counted} variant=\"pill\" />);\n+    expect(screen.getByRole('tab', { name: 'Abertas 3' })).toBeInTheDocument();\n+    expect(screen.getByRole('tab', { name: 'Fechadas 0' })).toBeInTheDocument();\n+    const plain = screen.getByRole('tab', { name: 'Resumo' });\n+    expect(plain.querySelector('[class*=\"count\"]')).toBeNull();\n+    screen.getAllByRole('tab').forEach((tab) => {\n+      expect(tab.className).toMatch(/pill/);\n+    });\n+    expect(screen.getByRole('tablist').className).toMatch(/pillList/);\n+  });\n+\n+  it('moves focus with arrow keys in the pill variant', async () => {\n+    const user = userEvent.setup();\n+    render(<Tabs label=\"Filtros\" tabs={counted} variant=\"pill\" />);\n+    await user.tab();\n+    expect(screen.getByRole('tab', { name: 'Resumo' })).toHaveFocus();\n+    await user.keyboard('{ArrowRight}');\n+    expect(screen.getByRole('tab', { name: 'Abertas 3' })).toHaveFocus();\n+    await user.keyboard('{End}');\n+    expect(screen.getByRole('tab', { name: 'Fechadas 0' })).toHaveFocus();\n+    await user.keyboard('{ArrowRight}');\n+    expect(screen.getByRole('tab', { name: 'Resumo' })).toHaveFocus();\n+    await user.keyboard('{ArrowRight}{Enter}');\n+    expect(screen.getByRole('tab', { name: 'Abertas 3' })).toHaveAttribute('aria-selected', 'true');\n+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Painel B');\n+  });\n+\n+  it('keeps the underline layout by default', () => {\n+    const { container } = render(<Tabs label=\"Seções\" tabs={tabs} />);\n+    screen.getAllByRole('tab').forEach((tab) => {\n+      expect(tab.className).not.toMatch(/pill/);\n+    });\n+    expect(screen.getByRole('tablist').className).not.toMatch(/pillList/);\n+    expect(container.querySelector('[class*=\"count\"]')).toBeNull();\n+  });\n+\n+  it('has no axe violations in the pill variant with counts', async () => {\n+    const { container } = render(<Tabs label=\"Filtros\" tabs={counted} variant=\"pill\" />);\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('styles with tokens only', () => {\n+    expect(css).not.toContain('rgb(');\n+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\\b|\\d+(\\.\\d+)?px|\\d+ms/i);\n+    expect(css).toMatch(/\\.pillList\\s*\\{/);\n+    expect(css).toMatch(/\\.pill\\s*\\{/);\n+    expect(css).toMatch(/\\.count\\s*\\{/);\n+  });\n+\n+  it('animates the pill tabs only with motion tokens and stops with reduced motion', () => {\n+    const transitions = css.match(/transition:[^;]+;/g) ?? [];\n+    expect(transitions.length).toBeGreaterThan(0);\n+    transitions.forEach((declaration) => {\n+      const cleaned = declaration\n+        .replace(/transition:/, '')\n+        .replace(/var\\(--motion-[a-z-]+\\)/g, '')\n+        .replace(/[\\s,;]|none/g, '')\n+        .replace(/color|background|border-color/g, '');\n+      expect(cleaned).toBe('');\n+    });\n+    expect(css).toMatch(/\\.pill\\s*\\{[^}]*transition:[^;]*var\\(--motion-fast\\)/);\n+    expect(css).toMatch(\n+      /@media \\(prefers-reduced-motion: reduce\\)\\s*\\{\\s*\\.tab\\s*\\{[^}]*transition:\\s*none/,\n+    );\n+  });\n });"
+      ],
+      "notes": [
+        "Importa as ferramentas para ler o arquivo de estilos no teste.",
+        "Cria os dados de abas com contagem e lê o CSS para os testes.",
+        "Testa a pílula, a contagem, o teclado, o desenho padrão, o axe, o uso de tokens e o movimento reduzido."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/tabs/tabs.tsx",
+      "action": "alterado",
+      "added": 21,
+      "removed": 3,
+      "hunks": [
+        "@@ -5,6 +5,8 @@ import styles from './tabs.module.css';\n export interface TabItem {\n   id: string;\n   label: string;\n+  /** Contagem opcional, mostrada ao lado do rótulo; 0 também aparece. */\n+  count?: number;\n   panel: ReactNode;\n }\n ",
+        "@@ -19,9 +21,20 @@ export interface TabsProps extends Omit<ComponentPropsWithRef<'div'>, 'onChange'\n   defaultValue?: string;\n   /** Chamado com o `id` da aba escolhida. */\n   onChange?: (id: string) => void;\n+  /** Desenho das abas: sublinhado ou em pílula. Padrão: `underline`. */\n+  variant?: 'underline' | 'pill';\n }\n \n-export function Tabs({ label, tabs, value, defaultValue, onChange, ...rest }: TabsProps) {\n+export function Tabs({\n+  label,\n+  tabs,\n+  value,\n+  defaultValue,\n+  onChange,\n+  variant = 'underline',\n+  ...rest\n+}: TabsProps) {\n+  const pill = variant === 'pill';\n   const base = useId();\n   const [internal, setInternal] = useState(defaultValue ?? tabs[0]?.id);\n   const refs = useRef<Record<string, HTMLButtonElement | null>>({});",
+        "@@ -56,7 +69,11 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, ...rest }: Ta\n \n   return (\n     <div {...rest}>\n-      <div role=\"tablist\" aria-label={label} className={styles.list}>\n+      <div\n+        role=\"tablist\"\n+        aria-label={label}\n+        className={pill ? [styles.list, styles.pillList].join(' ') : styles.list}\n+      >\n         {tabs.map((tab, index) => {\n           const active = tab.id === selected;\n           return (",
+        "@@ -71,7 +88,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, ...rest }: Ta\n               aria-selected={active}\n               aria-controls={`${base}-panel-${tab.id}`}\n               tabIndex={tab.id === tabStop ? 0 : -1}\n-              className={styles.tab}\n+              className={pill ? [styles.tab, styles.pill].join(' ') : styles.tab}\n               onClick={() => {\n                 select(tab.id);\n               }}",
+        "@@ -86,6 +103,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, ...rest }: Ta\n               }}\n             >\n               {tab.label}\n+              {tab.count === undefined ? null : <span className={styles.count}>{tab.count}</span>}\n             </button>\n           );\n         })}"
+      ],
+      "notes": [
+        "Cada aba pode ter uma contagem opcional, que aparece ao lado do nome, inclusive o zero.",
+        "O Tabs ganha a opção de desenho em pílula, com o sublinhado como padrão.",
+        "A lista de abas recebe a classe da pílula quando essa variante está ligada.",
+        "Cada aba recebe a classe da pílula quando essa variante está ligada.",
+        "A contagem aparece depois do nome da aba, quando existe."
+      ],
+      "before": false
+    }
+  ]
+}

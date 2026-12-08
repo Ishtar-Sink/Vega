@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
@@ -113,5 +115,50 @@ describe('Sidebar', () => {
     const ref = createRef<HTMLElement>();
     render(<Sidebar ref={ref} brand="Synestia" items={items} />);
     expect(ref.current?.tagName.toLowerCase()).toBe('aside');
+  });
+
+  const withSlot = (
+    <Sidebar brand="Synestia" items={items} footer={<span>Rodapé</span>}>
+      <section aria-label="Em andamento">
+        <a href="#spec-1">SPEC-001</a>
+      </section>
+    </Sidebar>
+  );
+
+  it('draws children after the items and before the footer', () => {
+    render(withSlot);
+    const nav = screen.getByRole('navigation', { name: 'Principal' });
+    const slot = screen.getByRole('region', { name: 'Em andamento' });
+    const footer = screen.getByText('Rodapé');
+    expect(nav.contains(slot)).toBe(false);
+    expect(nav.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
+    expect(slot.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
+    expect(slot.parentElement?.tagName.toLowerCase()).not.toBe('aside');
+    expect(slot.parentElement?.parentElement?.tagName.toLowerCase()).toBe('aside');
+  });
+
+  it('keeps the layout without children', () => {
+    const { unmount } = render(
+      <Sidebar brand="Synestia" items={items} footer={<span>Rodapé</span>} />,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Principal' });
+    expect(nav.parentElement?.children).toHaveLength(3);
+    expect(nav.className).not.toMatch(/navWithSlot/);
+    unmount();
+    render(withSlot);
+    expect(screen.getByRole('navigation', { name: 'Principal' }).className).toMatch(/navWithSlot/);
+  });
+
+  it('has no axe violations with children', async () => {
+    const { container } = render(withSlot);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('styles the slot only with tokens', () => {
+    const css = readFileSync(join(import.meta.dirname, 'sidebar.module.css'), 'utf8');
+    expect(css).toMatch(/\.navWithSlot\s*\{[^}]*flex:\s*0 1 auto/);
+    expect(css).toMatch(/\.slot\s*\{[^}]*overflow-y:\s*auto/);
+    expect(css).not.toContain('rgb(');
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\d+(\.\d+)?px|\d+ms/i);
   });
 });

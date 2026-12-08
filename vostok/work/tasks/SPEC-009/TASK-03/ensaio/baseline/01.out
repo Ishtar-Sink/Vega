@@ -1,0 +1,16 @@
+$ pnpm vitest run src/stat-card --reporter=verbose 2>&1 | grep -E '^\s+(✓|×)' | sed -E 's/ [0-9]+ms$//' | sort
+exit: 0
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > accepts other labels
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > colors text only with text tokens
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > formats the delta with formatDelta or formatValue
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > has no axe violations
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > has no motion
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > has no tab stop
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > hides the variation without delta
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > never relies on status colors
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > passes className, style, data attributes and ref to the root
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > shows a decrease with an icon and the direction text
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > shows an increase with an icon and the direction text
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > shows no change with an icon and the direction text
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > shows the label and the formatted value
+ ✓ src/stat-card/stat-card.test.tsx > StatCard > shows the sparkline of the trend

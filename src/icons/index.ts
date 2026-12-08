@@ -37,5 +37,7 @@ export {
   PencilIcon,
   SearchIcon,
   TrashIcon,
+  FileIcon,
+  KanbanIcon,
 } from './interface-icons';
 export type { IconProps } from './icon.types';

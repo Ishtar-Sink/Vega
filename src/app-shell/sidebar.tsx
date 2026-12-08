@@ -12,6 +12,7 @@ export function Sidebar({
   items,
   renderLink,
   footer,
+  children,
   drawer = false,
   open = false,
   onClose,
@@ -59,7 +60,11 @@ export function Sidebar({
       <div className={styles.brand}>{brand}</div>
       {/* Escolher um link fecha a gaveta; pelo teclado, o Escape já fecha. */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
-      <nav aria-label={text.navigation} className={styles.nav} onClick={handleNavClick}>
+      <nav
+        aria-label={text.navigation}
+        className={children === undefined ? styles.nav : [styles.nav, styles.navWithSlot].join(' ')}
+        onClick={handleNavClick}
+      >
         <ul className={styles.list}>
           {items.map((item) => (
             <li key={item.id}>
@@ -74,6 +79,7 @@ export function Sidebar({
           ))}
         </ul>
       </nav>
+      {children === undefined ? null : <div className={styles.slot}>{children}</div>}
       {footer === undefined ? null : <div className={styles.footer}>{footer}</div>}
     </aside>
   );

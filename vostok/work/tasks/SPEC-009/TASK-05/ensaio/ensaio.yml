@@ -1,0 +1,71 @@
+{
+  "task": "TASK-05",
+  "tree_fingerprint": "v2:67e58f0eb5ffe5c57d59712e86faed05c1fd80f8efaa9a95b81121ac3ace99a4",
+  "date": "2026-12-08T20:19:14Z",
+  "commands": [
+    {
+      "kind": "baseline",
+      "name": "01",
+      "command": "pnpm vitest run src/app-shell/sidebar.test.tsx src/app-shell/app-shell.test.tsx --reporter=verbose 2>&1 | grep -E '^ +(✓|×)' | sed -E 's/ [0-9]+ms$//' | sort",
+      "key": "5ac7e6af58c0680386a3011d209d727136c6e2d916603f513b573776e30fec8f",
+      "exit_code": 0,
+      "file": "baseline/01.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "02",
+      "command": "pnpm exec tsc --noEmit --pretty false 2>&1 | grep -E '^src/app-shell/' | sort || true",
+      "key": "a050580b996e27123bbda4ea67b393be3b374ae9940364dea8ecd8d67144c9d4",
+      "exit_code": 0,
+      "file": "baseline/02.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "03",
+      "command": "pnpm exec eslint src/app-shell --max-warnings 0",
+      "key": "b882570a0202ec25716ec996f3f347f6bfc2061ad3a5e2ef53b8cce9a4c380c0",
+      "exit_code": 0,
+      "file": "baseline/03.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "04",
+      "command": "pnpm exec prettier --check src/app-shell docs/figma-retrato.json",
+      "key": "c1b268d210b202510c18c51d45d3b000e4042e339715411887f3e72dbabce0ac",
+      "exit_code": 0,
+      "file": "baseline/04.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "05",
+      "command": "grep '^| ' docs/figma.md",
+      "key": "0bb00930dd159777d58f5eba12a01c932ce301527a3206d409aca4476f5a7b7d",
+      "exit_code": 0,
+      "file": "baseline/05.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "06",
+      "command": "node -e 'for (const c of require(\"./docs/figma-retrato.json\").componentes) console.log(c.nome, c.no, c.variantes, c.assinatura)'",
+      "key": "35b8891095bbaef8878c84199e98146d5f05256028e0ef095c45516bb42f41fe",
+      "exit_code": 0,
+      "file": "baseline/06.out"
+    },
+    {
+      "kind": "verificacao",
+      "name": "testes-sidebar.txt",
+      "command": "pnpm vitest run src/app-shell/sidebar.test.tsx src/app-shell/app-shell.test.tsx --reporter=verbose",
+      "key": "3a6e72780aab37af7985ec482e7032b80f7452c65345951972161b1f0a360670",
+      "exit_code": 0,
+      "file": "evidencias/testes-sidebar.txt"
+    },
+    {
+      "kind": "verificacao",
+      "name": "figma-sidebar.txt",
+      "command": "verificar_figma",
+      "key": "576aafdfcffb7960c95492c5b7e5a13905a13d0a1c0c719b3532f0c7776c44ea",
+      "exit_code": 127,
+      "file": "evidencias/figma-sidebar.txt"
+    }
+  ]
+}

@@ -145,4 +145,28 @@ describe('StatCard', () => {
     expect(colors.length).toBeGreaterThan(0);
     for (const color of colors) expect(['var(--text)', 'var(--text-muted)']).toContain(color);
   });
+
+  it('highlights the card with the primary tone', () => {
+    render(<StatCard label="Sessões" value={1234} highlight data-testid="cartao" />);
+    expect(screen.getByTestId('cartao').className).toMatch(/highlight/);
+    expect(block('.highlight')).toContain('background: var(--primary-soft)');
+    expect(block('.highlight')).toContain('border-color: var(--primary)');
+  });
+
+  it('keeps the default design without highlight', () => {
+    render(<StatCard label="Sessões" value={1234} data-testid="cartao" />);
+    expect(screen.getByTestId('cartao').className).not.toMatch(/highlight/);
+  });
+
+  it('has no axe violations when highlighted', async () => {
+    const { container } = render(
+      <StatCard label="Sessões" value={1234} delta={12} trend={[3, 5, 8]} highlight />,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('uses no literal color, size or duration in the styles', () => {
+    expect(css).not.toContain('rgb(');
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\d+(\.\d+)?px|\d+ms/i);
+  });
 });

@@ -1,0 +1,47 @@
+{
+  "task": "TASK-13",
+  "tree_fingerprint": "v2:67e58f0eb5ffe5c57d59712e86faed05c1fd80f8efaa9a95b81121ac3ace99a4",
+  "date": "2026-12-08T20:19:52Z",
+  "commands": [
+    {
+      "kind": "baseline",
+      "name": "01",
+      "command": "grep '^## ' docs/figma.md",
+      "key": "d08c1c195c091abf58999d4885ef7c18e1910ab9cc35b53cf7c80ff6dedb1624",
+      "exit_code": 0,
+      "file": "baseline/01.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "02",
+      "command": "grep '^| ' docs/figma.md",
+      "key": "0bb00930dd159777d58f5eba12a01c932ce301527a3206d409aca4476f5a7b7d",
+      "exit_code": 0,
+      "file": "baseline/02.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "03",
+      "command": "node -e 'for (const c of require(\"./docs/figma-retrato.json\").componentes) console.log(c.nome, c.no, c.variantes, c.assinatura)'",
+      "key": "35b8891095bbaef8878c84199e98146d5f05256028e0ef095c45516bb42f41fe",
+      "exit_code": 0,
+      "file": "baseline/03.out"
+    },
+    {
+      "kind": "baseline",
+      "name": "04",
+      "command": "pnpm exec prettier --check docs/figma-retrato.json",
+      "key": "d189cd411d76b1dcfbb1fbe9b6244c2e6a8887936340a703669cd038fd0ca403",
+      "exit_code": 0,
+      "file": "baseline/04.out"
+    },
+    {
+      "kind": "verificacao",
+      "name": "figma-pager-nav.txt",
+      "command": "verificar_figma",
+      "key": "576aafdfcffb7960c95492c5b7e5a13905a13d0a1c0c719b3532f0c7776c44ea",
+      "exit_code": 127,
+      "file": "evidencias/figma-pager-nav.txt"
+    }
+  ]
+}

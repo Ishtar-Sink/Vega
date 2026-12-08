@@ -1,0 +1,61 @@
+{
+  "base": "3c369445b91d83f347153b32a47f674d3fe80e45",
+  "frozen": true,
+  "reason": null,
+  "added": 138,
+  "removed": 0,
+  "files": [
+    {
+      "path": "src/description-list/description-list.module.css",
+      "action": "criado",
+      "added": 26,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,26 @@\n+.root {\n+  display: grid;\n+  margin: 0;\n+  color: var(--text);\n+  font-family: var(--font-body);\n+  font-size: var(--font-size-sm);\n+}\n+\n+.row {\n+  display: grid;\n+  grid-template-columns: calc(var(--space) * 28) minmax(0, 1fr);\n+  gap: var(--s4);\n+  padding-block: var(--s3);\n+  border-bottom: calc(var(--space) / 4) solid var(--border);\n+}\n+\n+.label {\n+  margin: 0;\n+  color: var(--text-muted);\n+}\n+\n+.value {\n+  margin: 0;\n+  color: var(--text);\n+  overflow-wrap: anywhere;\n+}"
+      ],
+      "notes": [
+        "Cria os estilos da lista: linhas com rótulo e valor lado a lado e uma borda entre elas, só com tokens do tema."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/description-list/description-list.test.tsx",
+      "action": "criado",
+      "added": 82,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,82 @@\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n+import { render, screen, within } from '@testing-library/react';\n+import { createRef } from 'react';\n+import { axe } from 'vitest-axe';\n+import { DescriptionList } from './description-list';\n+\n+const css = readFileSync(join(import.meta.dirname, 'description-list.module.css'), 'utf8');\n+const ITEMS = [\n+  { label: 'Status', value: 'Aprovada' },\n+  { label: 'Autor', value: 'Ana' },\n+  { label: 'Atualizada', value: '08/12/2026' },\n+];\n+\n+describe('DescriptionList', () => {\n+  it('has no axe violations', async () => {\n+    const { container } = render(<DescriptionList items={ITEMS} />);\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('renders one term and one description per item', () => {\n+    const { container } = render(<DescriptionList items={ITEMS} />);\n+    expect(container.firstElementChild?.tagName).toBe('DL');\n+    expect(screen.getAllByRole('term').map((el) => el.textContent)).toEqual([\n+      'Status',\n+      'Autor',\n+      'Atualizada',\n+    ]);\n+    expect(screen.getAllByRole('definition').map((el) => el.textContent)).toEqual([\n+      'Aprovada',\n+      'Ana',\n+      '08/12/2026',\n+    ]);\n+  });\n+\n+  it('groups each term with its value', () => {\n+    const { container } = render(<DescriptionList items={ITEMS} />);\n+    const list = container.firstElementChild as HTMLElement;\n+    const terms = screen.getAllByRole('term');\n+    const definitions = screen.getAllByRole('definition');\n+    terms.forEach((term, index) => {\n+      expect(term.parentElement).toBe(definitions[index]?.parentElement);\n+      expect(term.parentElement?.tagName).toBe('DIV');\n+      expect(term.parentElement?.parentElement).toBe(list);\n+    });\n+    expect(list.children).toHaveLength(3);\n+  });\n+\n+  it('accepts rich content as the value', () => {\n+    render(\n+      <DescriptionList\n+        items={[{ label: 'Spec', value: <a href=\"/specs/SPEC-001\">SPEC-001</a> }]}\n+      />,\n+    );\n+    const link = screen.getByRole('link', { name: 'SPEC-001' });\n+    expect(within(screen.getByRole('definition')).getByRole('link')).toBe(link);\n+  });\n+\n+  it('passes className, style, data attributes and ref to the list', () => {\n+    const ref = createRef<HTMLDListElement>();\n+    render(\n+      <DescriptionList\n+        ref={ref}\n+        items={ITEMS}\n+        className=\"extra\"\n+        style={{ marginTop: '4px' }}\n+        data-testid=\"lista\"\n+      />,\n+    );\n+    const root = screen.getByTestId('lista');\n+    expect(root.tagName).toBe('DL');\n+    expect(root).toHaveClass('extra');\n+    expect(root.className).toMatch(/root/);\n+    expect(root.style.marginTop).toBe('4px');\n+    expect(ref.current).toBe(root);\n+  });\n+\n+  it('keeps the stylesheet free of literal colors, pixels and durations', () => {\n+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\\b|\\d+(\\.\\d+)?px|\\d+ms/i);\n+    expect(css).not.toMatch(/rgb\\(/);\n+  });\n+});"
+      ],
+      "notes": [
+        "Cria os testes da lista: acessibilidade, um termo e uma descrição por item, agrupamento, valor com link, repasse de props e estilos sem valores literais."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/description-list/description-list.tsx",
+      "action": "criado",
+      "added": 17,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,17 @@\n+import styles from './description-list.module.css';\n+import type { DescriptionListProps } from './description-list.types';\n+\n+export type { DescriptionListItem, DescriptionListProps } from './description-list.types';\n+\n+export function DescriptionList({ items, className, ...rest }: DescriptionListProps) {\n+  return (\n+    <dl {...rest} className={[styles.root, className].filter(Boolean).join(' ')}>\n+      {items.map((item, index) => (\n+        <div key={String(index) + '-' + item.label} className={styles.row}>\n+          <dt className={styles.label}>{item.label}</dt>\n+          <dd className={styles.value}>{item.value}</dd>\n+        </div>\n+      ))}\n+    </dl>\n+  );\n+}"
+      ],
+      "notes": [
+        "Cria o componente DescriptionList, que desenha cada item como um par de rótulo e valor agrupado numa linha."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/description-list/description-list.types.ts",
+      "action": "criado",
+      "added": 13,
+      "removed": 0,
+      "hunks": [
+        "@@ -0,0 +1,13 @@\n+import type { ComponentPropsWithRef, ReactNode } from 'react';\n+\n+export interface DescriptionListItem {\n+  /** Rótulo do par, desenhado no `dt`. */\n+  label: string;\n+  /** Valor do par, texto ou elemento, desenhado no `dd`. */\n+  value: ReactNode;\n+}\n+\n+export interface DescriptionListProps extends Omit<ComponentPropsWithRef<'dl'>, 'children'> {\n+  /** Pares de rótulo e valor, na ordem de exibição. */\n+  items: readonly DescriptionListItem[];\n+}"
+      ],
+      "notes": [
+        "Cria os tipos do item e das props da lista, com a documentação de cada campo."
+      ],
+      "before": false
+    }
+  ]
+}

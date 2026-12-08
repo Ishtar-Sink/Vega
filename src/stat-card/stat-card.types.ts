@@ -16,4 +16,6 @@ export interface StatCardProps extends Omit<ComponentPropsWithRef<'div'>, 'child
   formatDelta?: (v: number) => string;
   /** Textos de alta, queda e estável, para traduzir ou trocar. */
   labels?: Partial<ChartLabels>;
+  /** Destaca o cartão com fundo e borda no tom primário. Padrão: false. */
+  highlight?: boolean;
 }

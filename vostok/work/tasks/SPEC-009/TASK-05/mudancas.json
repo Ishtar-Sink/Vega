@@ -1,0 +1,67 @@
+{
+  "base": "3c369445b91d83f347153b32a47f674d3fe80e45",
+  "frozen": true,
+  "reason": null,
+  "added": 67,
+  "removed": 1,
+  "files": [
+    {
+      "path": "src/app-shell/sidebar.module.css",
+      "action": "alterado",
+      "added": 11,
+      "removed": 0,
+      "hunks": [
+        "@@ -25,6 +25,17 @@\n   overflow-y: auto;\n }\n \n+/* Com o slot, a lista ocupa só o que precisa e o slot fica logo abaixo dela. */\n+.navWithSlot {\n+  flex: 0 1 auto;\n+}\n+\n+.slot {\n+  flex: 1 1 auto;\n+  min-height: 0;\n+  overflow-y: auto;\n+}\n+\n .list {\n   display: flex;\n   flex-direction: column;"
+      ],
+      "notes": [
+        "A lista encolhe ao que precisa quando há slot, e a área do slot ocupa o espaço restante com rolagem, mantendo o rodapé no fim."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/app-shell/sidebar.test.tsx",
+      "action": "alterado",
+      "added": 47,
+      "removed": 0,
+      "hunks": [
+        "@@ -1,3 +1,5 @@\n+import { readFileSync } from 'node:fs';\n+import { join } from 'node:path';\n import { render, screen } from '@testing-library/react';\n import userEvent from '@testing-library/user-event';\n import { createRef } from 'react';",
+        "@@ -114,4 +116,49 @@ describe('Sidebar', () => {\n     render(<Sidebar ref={ref} brand=\"Synestia\" items={items} />);\n     expect(ref.current?.tagName.toLowerCase()).toBe('aside');\n   });\n+\n+  const withSlot = (\n+    <Sidebar brand=\"Synestia\" items={items} footer={<span>Rodapé</span>}>\n+      <section aria-label=\"Em andamento\">\n+        <a href=\"#spec-1\">SPEC-001</a>\n+      </section>\n+    </Sidebar>\n+  );\n+\n+  it('draws children after the items and before the footer', () => {\n+    render(withSlot);\n+    const nav = screen.getByRole('navigation', { name: 'Principal' });\n+    const slot = screen.getByRole('region', { name: 'Em andamento' });\n+    const footer = screen.getByText('Rodapé');\n+    expect(nav.contains(slot)).toBe(false);\n+    expect(nav.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);\n+    expect(slot.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);\n+    expect(slot.parentElement?.tagName.toLowerCase()).not.toBe('aside');\n+    expect(slot.parentElement?.parentElement?.tagName.toLowerCase()).toBe('aside');\n+  });\n+\n+  it('keeps the layout without children', () => {\n+    const { unmount } = render(\n+      <Sidebar brand=\"Synestia\" items={items} footer={<span>Rodapé</span>} />,\n+    );\n+    const nav = screen.getByRole('navigation', { name: 'Principal' });\n+    expect(nav.parentElement?.children).toHaveLength(3);\n+    expect(nav.className).not.toMatch(/navWithSlot/);\n+    unmount();\n+    render(withSlot);\n+    expect(screen.getByRole('navigation', { name: 'Principal' }).className).toMatch(/navWithSlot/);\n+  });\n+\n+  it('has no axe violations with children', async () => {\n+    const { container } = render(withSlot);\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('styles the slot only with tokens', () => {\n+    const css = readFileSync(join(import.meta.dirname, 'sidebar.module.css'), 'utf8');\n+    expect(css).toMatch(/\\.navWithSlot\\s*\\{[^}]*flex:\\s*0 1 auto/);\n+    expect(css).toMatch(/\\.slot\\s*\\{[^}]*overflow-y:\\s*auto/);\n+    expect(css).not.toContain('rgb(');\n+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\\b|\\d+(\\.\\d+)?px|\\d+ms/i);\n+  });\n });"
+      ],
+      "notes": [
+        "Importa as funções para ler o arquivo de estilos no teste.",
+        "Quatro testes novos: posição do slot, layout sem slot, acessibilidade com slot e estilo só com tokens."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/app-shell/sidebar.tsx",
+      "action": "alterado",
+      "added": 7,
+      "removed": 1,
+      "hunks": [
+        "@@ -12,6 +12,7 @@ export function Sidebar({\n   items,\n   renderLink,\n   footer,\n+  children,\n   drawer = false,\n   open = false,\n   onClose,",
+        "@@ -59,7 +60,11 @@ export function Sidebar({\n       <div className={styles.brand}>{brand}</div>\n       {/* Escolher um link fecha a gaveta; pelo teclado, o Escape já fecha. */}\n       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}\n-      <nav aria-label={text.navigation} className={styles.nav} onClick={handleNavClick}>\n+      <nav\n+        aria-label={text.navigation}\n+        className={children === undefined ? styles.nav : [styles.nav, styles.navWithSlot].join(' ')}\n+        onClick={handleNavClick}\n+      >\n         <ul className={styles.list}>\n           {items.map((item) => (\n             <li key={item.id}>",
+        "@@ -74,6 +79,7 @@ export function Sidebar({\n           ))}\n         </ul>\n       </nav>\n+      {children === undefined ? null : <div className={styles.slot}>{children}</div>}\n       {footer === undefined ? null : <div className={styles.footer}>{footer}</div>}\n     </aside>\n   );"
+      ],
+      "notes": [
+        "A Sidebar passa a receber o conteúdo livre (children) como entrada.",
+        "A lista de navegação ganha uma classe extra quando há conteúdo livre.",
+        "O conteúdo livre é desenhado numa área própria, entre a navegação e o rodapé, só quando existe."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/app-shell/sidebar.types.ts",
+      "action": "alterado",
+      "added": 2,
+      "removed": 0,
+      "hunks": [
+        "@@ -10,6 +10,8 @@ export interface SidebarProps extends ComponentPropsWithRef<'aside'> {\n   renderLink?: RenderNavLink;\n   /** Conteúdo do rodapé (ex.: conta, tema, ajustes). */\n   footer?: ReactNode;\n+  /** Conteúdo livre entre os itens da navegação e o rodapé (ex.: um grupo de atalhos). */\n+  children?: ReactNode;\n   /** Modo gaveta: barra fixa sobre o conteúdo, com foco preso enquanto aberta. Padrão: `false`. */\n   drawer?: boolean;\n   /** Gaveta aberta; fechada, ela fica `inert`. Só vale com `drawer`. */"
+      ],
+      "notes": [
+        "Documenta a nova entrada children da Sidebar: conteúdo livre entre os itens e o rodapé."
+      ],
+      "before": false
+    }
+  ]
+}

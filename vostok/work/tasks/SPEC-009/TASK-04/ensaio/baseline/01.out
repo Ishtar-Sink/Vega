@@ -1,0 +1,8 @@
+$ pnpm vitest run src/tabs --reporter=verbose 2>&1 | grep -E '^ +(✓|×)' | sed -E 's/ [0-9]+ms$//' | sort
+exit: 0
+ ✓ src/tabs/tabs.test.tsx > Tabs > activates the tab on Enter
+ ✓ src/tabs/tabs.test.tsx > Tabs > calls onChange and respects the controlled value
+ ✓ src/tabs/tabs.test.tsx > Tabs > has no axe violations
+ ✓ src/tabs/tabs.test.tsx > Tabs > moves back with ArrowLeft and Home
+ ✓ src/tabs/tabs.test.tsx > Tabs > moves focus with arrow keys
+ ✓ src/tabs/tabs.test.tsx > Tabs > passes className, style and data attributes to the root

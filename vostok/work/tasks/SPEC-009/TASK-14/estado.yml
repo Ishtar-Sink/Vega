@@ -1,0 +1,28 @@
+id: TASK-14
+spec: SPEC-009
+title: "Barra superior e cabeçalho no Figma"
+description: "O Topbar do Figma ganha o slot do fim e o título configurável, e o PageHeader ganha o voltar opcional e até 3 ações, reutilizando o espaço reservado da TASK-05."
+profile: padrao
+persona: ui-ux-designer
+depends_on: [TASK-05]
+closes_after: []
+wave: 2
+covers: [RF-16, RF-17, CT-16, CT-17]
+type: tarefa
+labels: [SPEC-009, padrao]
+status: pending
+content_hash: f215e02a3e0c6106abbd902139dcfd4bb3040f6bf9d2292efcb066f28ef46567
+adjustments: 0
+adjusted_at: null
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: fcea0cfe7416cc4887dd4c322b76313b67322580187248a0f8a6666cce45003f
+verification_hash: bba1ec2bd976fcd0464342428c2e2f63e7f2a4d9f562b083d35fd674a776411e
+criteria_hash: a2bd0c1588358a83b330f11cf3107a4996879a1b832e9f80f10abdb7fd67f148
+state_hash: fca033aacc5e718d85a06cc2e5752ffdb154524c4cc08fed81dfe439c8fbecbc

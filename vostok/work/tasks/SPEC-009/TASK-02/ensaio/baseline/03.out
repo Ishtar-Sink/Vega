@@ -1,0 +1,2 @@
+$ pnpm exec eslint src/progress-bar --max-warnings 0
+exit: 0

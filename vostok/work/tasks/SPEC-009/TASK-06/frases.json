@@ -1,0 +1,5 @@
+{
+  "src/theme/tokens.ts": {"@@ -169,6 +169,7 @@": "O tema ganha a fonte mono, com a pilha monoespaçada do sistema."},
+  "src/theme/tokens.css": {"@@ -126,6 +126,7 @@": "O CSS ganha a variável --font-mono, com a mesma pilha do TypeScript."},
+  "src/theme/tokens.test.ts": {"@@ -177,6 +177,11 @@": "Um teste confere que a fonte mono e a variável --font-mono têm a pilha esperada."}
+}

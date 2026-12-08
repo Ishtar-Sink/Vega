@@ -169,6 +169,7 @@ export const gradients = {
 export const fonts = {
   display: "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
   body: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
+  mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 } as const;
 
 export const breakpoints = { md: 720, sm: 480, min: 360 } as const;

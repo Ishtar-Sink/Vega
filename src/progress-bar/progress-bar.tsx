@@ -12,6 +12,10 @@ export interface ProgressBarProps extends ComponentPropsWithRef<'div'> {
   valueText?: string;
   /** Progresso sem valor conhecido: não anuncia valor e anima a barra. */
   indeterminate?: boolean;
+  /** Tom da barra preenchida. Padrão: primary. */
+  tone?: 'primary' | 'success';
+  /** compact: barra fina com o texto do valor na mesma linha. Padrão: default. */
+  size?: 'default' | 'compact';
 }
 
 export function ProgressBar({
@@ -20,13 +24,21 @@ export function ProgressBar({
   max = 100,
   valueText,
   indeterminate = false,
+  tone = 'primary',
+  size = 'default',
   className,
   style,
   ...rest
 }: ProgressBarProps) {
   const clamped = Math.min(Math.max(value, 0), max);
   const percent = max > 0 ? (clamped / max) * 100 : 0;
-  const classes = [styles.root, indeterminate && styles.indeterminate, className]
+  const classes = [
+    styles.root,
+    indeterminate && styles.indeterminate,
+    tone === 'success' && styles.success,
+    size === 'compact' && styles.compact,
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
   const bar = (
@@ -50,7 +62,9 @@ export function ProgressBar({
   );
   if (valueText === undefined) return bar;
   return (
-    <div className={styles.labeled}>
+    <div
+      className={[styles.labeled, size === 'compact' && styles.inline].filter(Boolean).join(' ')}
+    >
       {bar}
       <span className={styles.valueText} aria-hidden="true">
         {valueText}

@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { createRef } from 'react';
 import { axe } from 'vitest-axe';
+import * as iconIndex from './index';
 import * as icons from './interface-icons';
 
 const ICON_NAMES = [
@@ -40,10 +41,12 @@ const ICON_NAMES = [
   'PencilIcon',
   'SearchIcon',
   'TrashIcon',
+  'FileIcon',
+  'KanbanIcon',
 ] as const;
 
 describe('ícones de interface', () => {
-  it('exporta os 36 ícones da primeira leva', () => {
+  it('exporta os 38 ícones de interface', () => {
     expect(Object.keys(icons).sort()).toEqual([...ICON_NAMES].sort());
   });
 
@@ -100,5 +103,10 @@ describe('ícones de interface', () => {
       </button>,
     );
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('reexporta FileIcon e KanbanIcon pelo índice dos ícones', () => {
+    expect(iconIndex.FileIcon).toBe(icons.FileIcon);
+    expect(iconIndex.KanbanIcon).toBe(icons.KanbanIcon);
   });
 });

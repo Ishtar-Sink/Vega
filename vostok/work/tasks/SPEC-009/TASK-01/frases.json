@@ -1,0 +1,17 @@
+{
+  "src/button/button.test.tsx": {
+    "@@ -5,6 +5,7 @@": "Importa o ícone de busca usado nos testes do botão com ícone.",
+    "@@ -144,11 +145,84 @@": "Testa a variante de perigo, o ícone antes do rótulo, o indicador no lugar do ícone ao carregar, o botão padrão sem mudança e os estilos só com tokens."
+  },
+  "src/button/button.tsx": {
+    "@@ -1,7 +1,7 @@": "Acrescenta a variante de perigo aos tipos do botão e importa o tipo do conteúdo do ícone.",
+    "@@ -14,6 +14,8 @@": "Documenta a nova propriedade de ícone do botão.",
+    "@@ -22,6 +24,7 @@": "Tira o ícone das propriedades repassadas ao elemento do botão.",
+    "@@ -53,6 +56,10 @@": "Desenha o ícone antes do rótulo, escondido do leitor de tela, e o troca pelo indicador ao carregar."
+  },
+  "src/button/button.module.css": {
+    "@@ -126,6 +126,16 @@": "Cria o estilo do botão de perigo, com borda e texto no tom de perigo e fundo suave ao passar o mouse.",
+    "@@ -137,6 +147,11 @@": "Cria o estilo do ícone, alinhado e sem encolher.",
+    "@@ -153,3 +168,9 @@": "Mantém o tom de perigo enquanto o botão carrega."
+  }
+}

@@ -1,7 +1,7 @@
-import type { ComponentPropsWithRef, CSSProperties } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, ReactNode } from 'react';
 import styles from './button.module.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'muted' | 'success';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'muted' | 'success' | 'danger';
 
 export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   /** Variação visual. Padrão: `secondary`. */
@@ -14,6 +14,8 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   size?: 'md' | 'lg';
   /** Ocupa a largura toda do contêiner. */
   block?: boolean;
+  /** Ícone desenhado antes do rótulo, escondido do leitor de tela; carregando, o indicador ocupa o lugar dele. */
+  icon?: ReactNode;
 }
 
 export function Button({
@@ -22,6 +24,7 @@ export function Button({
   tint,
   size = 'md',
   block = false,
+  icon,
   type = 'button',
   disabled,
   className,
@@ -53,6 +56,10 @@ export function Button({
     >
       {loading ? (
         <span className={styles.spinner} aria-hidden="true" data-button-spinner="" />
+      ) : icon !== undefined && icon !== null ? (
+        <span className={styles.icon} aria-hidden="true" data-button-icon="">
+          {icon}
+        </span>
       ) : null}
       {children}
     </button>

@@ -13,10 +13,28 @@
   transition: width var(--motion-slow) var(--motion-ease-standard);
 }
 
+.success .fill {
+  background: var(--success);
+}
+
+.compact {
+  height: var(--space);
+}
+
 .labeled {
   display: flex;
   flex-direction: column;
   gap: var(--space);
+}
+
+.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.inline > .root {
+  flex: 1;
 }
 
 .valueText {

@@ -1,0 +1,4 @@
+$ pnpm test 2>&1 | grep -E '^\s*(Test Files|Tests)\s'
+exit: 0
+ Test Files  94 passed (94)
+      Tests  1152 passed (1152)

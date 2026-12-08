@@ -177,6 +177,11 @@ describe('tokens', () => {
     expect(block(':root')).toEqual(sharedScales());
   });
 
+  it('fonts.mono and --font-mono use the system mono stack', () => {
+    expect(fonts.mono).toBe('ui-monospace, SFMono-Regular, Menlo, Consolas, monospace');
+    expect(block(':root')['--font-mono']).toBe(normalize(fonts.mono));
+  });
+
   it('motion durations never exceed 320 ms', () => {
     expect(Math.max(motion.fast, motion.base, motion.slow)).toBeLessThanOrEqual(320);
     const durations = Object.entries(block(':root')).filter(([k]) =>

@@ -1,0 +1,94 @@
+$ pnpm vitest run src/theme --reporter=verbose 2>&1 | grep -E '^\s+(✓|×)' | sed -E 's/ [0-9]+ms$//' | sort
+exit: 0
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > checks the Ishtar Sink palette when a theme has none
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > does not compare the last color with the first
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > finds nothing wrong in the default palettes
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > lists the chart tokens in slot order
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > points a color out of the lightness range
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > points a gray color below the minimum chroma
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > points two nearly equal neighbors
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > points violations in the dark palette too
+ ✓ src/theme/chart-palette.test.ts > checkChartPalette > throws on a value that is not a hex color
+ ✓ src/theme/chart-palette.test.ts > deltaE > dark chart5–chart6 in deutan vision matches the reference ΔE 10.1
+ ✓ src/theme/chart-palette.test.ts > deltaE > dark chart5–chart6 in normal vision matches the reference ΔE 38.2
+ ✓ src/theme/chart-palette.test.ts > deltaE > dark chart5–chart6 in protan vision matches the reference ΔE 22.5
+ ✓ src/theme/chart-palette.test.ts > deltaE > light chart4–chart5 in deutan vision matches the reference ΔE 17
+ ✓ src/theme/chart-palette.test.ts > deltaE > light chart4–chart5 in normal vision matches the reference ΔE 20.5
+ ✓ src/theme/chart-palette.test.ts > deltaE > light chart4–chart5 in protan vision matches the reference ΔE 19.8
+ ✓ src/theme/chart-palette.test.ts > toOklch > reads lightness and chroma in OKLCH
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: accent on accentSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: accent on bg >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: accent on surface >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: danger on dangerSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: info on infoSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: primary on bg >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: primary on primarySoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: primary on surface >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: primaryOn on primary >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: primaryOn on primaryHover >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: success on successSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: text on bg >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: text on surface >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: text on surfaceMuted >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: textFaint on bg >= 3
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: textFaint on surface >= 3
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: textMuted on bg >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: textMuted on surface >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: textMuted on surfaceMuted >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > dark: warning on warningSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: accent on accentSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: accent on bg >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: accent on surface >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: danger on dangerSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: info on infoSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: primary on bg >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: primary on primarySoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: primary on surface >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: primaryOn on primary >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: primaryOn on primaryHover >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: success on successSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: text on bg >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: text on surface >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: text on surfaceMuted >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: textFaint on bg >= 3
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: textFaint on surface >= 3
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: textMuted on bg >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: textMuted on surface >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: textMuted on surfaceMuted >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > light: warning on warningSoft >= 4.5
+ ✓ src/theme/contrast.test.ts > contrast requirements > points the violation in the dark theme too
+ ✓ src/theme/contrast.test.ts > contrast requirements > points the violation of a low-contrast brand in a custom theme
+ ✓ src/theme/contrast.test.ts > contrast requirements > requires 4.5:1 for text and 3:1 only for textFaint
+ ✓ src/theme/contrast.test.ts > contrast requirements > textFaint stays below 4.5:1 in the default theme, so it is decorative only
+ ✓ src/theme/contrast.test.ts > contrast requirements > the Ishtar Sink theme has no contrast violation
+ ✓ src/theme/contrast.test.ts > contrastRatio > contrastRatio accepts #RGB and ignores case
+ ✓ src/theme/contrast.test.ts > contrastRatio > contrastRatio returns 21 for black on white and 1 for equal colors
+ ✓ src/theme/contrast.test.ts > contrastRatio > contrastRatio throws on a value that is not a hex color
+ ✓ src/theme/fonts.test.ts > fonts > fonts.css never loads a font from the network
+ ✓ src/theme/fonts.test.ts > fonts > fonts.css points every @font-face to a file shipped in fonts/
+ ✓ src/theme/fonts.test.ts > fonts > ships Inter and Outfit variable fonts with their OFL licenses
+ ✓ src/theme/theme.test.ts > theme > accepts a theme without the chart palette
+ ✓ src/theme/theme.test.ts > theme > defineTheme returns the theme it receives
+ ✓ src/theme/theme.test.ts > theme > ishtarSinkTheme carries the full chart palette
+ ✓ src/theme/theme.test.ts > theme > ishtarSinkTheme uses the Ishtar Sink tokens, with light as the default
+ ✓ src/theme/theme.test.ts > theme > rejects, at type level, a dark theme missing a token
+ ✓ src/theme/theme.test.ts > theme > rejects, at type level, a light theme missing a token
+ ✓ src/theme/theme.test.ts > theme > rejects, at type level, a partial chart palette
+ ✓ src/theme/theme.test.ts > theme > rejects, at type level, a theme without primary
+ ✓ src/theme/theme.test.ts > theme > rejects, at type level, a theme without the dark theme
+ ✓ src/theme/tokens.test.ts > tokens > CHART_TOKENS lists chart1 to chart8 in order
+ ✓ src/theme/tokens.test.ts > tokens > brand layer > brand layer is overridable by CSS variables at runtime in dark
+ ✓ src/theme/tokens.test.ts > tokens > brand layer > brand layer is overridable by CSS variables at runtime in light
+ ✓ src/theme/tokens.test.ts > tokens > chart layer > chart palette is overridable by CSS variables at runtime in dark
+ ✓ src/theme/tokens.test.ts > tokens > chart layer > chart palette is overridable by CSS variables at runtime in light
+ ✓ src/theme/tokens.test.ts > tokens > dark chart palette has the eight provisional colors in order
+ ✓ src/theme/tokens.test.ts > tokens > light and dark have the same keys
+ ✓ src/theme/tokens.test.ts > tokens > light chart palette has the eight colors in order
+ ✓ src/theme/tokens.test.ts > tokens > marks the dark chart palette as provisional in tokens.ts
+ ✓ src/theme/tokens.test.ts > tokens > motion durations never exceed 320 ms
+ ✓ src/theme/tokens.test.ts > tokens > prefers-reduced-motion zeroes every motion duration
+ ✓ src/theme/tokens.test.ts > tokens > tokens.css declares --chart-1 to --chart-8 under each theme
+ ✓ src/theme/tokens.test.ts > tokens > tokens.css mirrors the shared scales of tokens.ts
+ ✓ src/theme/tokens.test.ts > tokens > tokens.css mirrors tokens.ts in the dark theme
+ ✓ src/theme/tokens.test.ts > tokens > tokens.css mirrors tokens.ts in the light theme on :root and [data-theme='light']
+ ✓ src/theme/tokens.test.ts > tokens > tokens.css starts with a comment pointing to tokens.ts as the source

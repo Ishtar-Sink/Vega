@@ -1,0 +1,48 @@
+{
+  "base": "3c369445b91d83f347153b32a47f674d3fe80e45",
+  "frozen": true,
+  "reason": null,
+  "added": 7,
+  "removed": 0,
+  "files": [
+    {
+      "path": "src/theme/tokens.css",
+      "action": "alterado",
+      "added": 1,
+      "removed": 0,
+      "hunks": [
+        "@@ -126,6 +126,7 @@\n   --calm-gradient: linear-gradient(135deg, #f3ebff, #e0f7fb);\n   --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;\n   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;\n+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n   --motion-fast: 120ms;\n   --motion-base: 200ms;\n   --motion-slow: 320ms;"
+      ],
+      "notes": [
+        "O CSS ganha a variável --font-mono, com a mesma pilha do TypeScript."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/theme/tokens.test.ts",
+      "action": "alterado",
+      "added": 5,
+      "removed": 0,
+      "hunks": [
+        "@@ -177,6 +177,11 @@ describe('tokens', () => {\n     expect(block(':root')).toEqual(sharedScales());\n   });\n \n+  it('fonts.mono and --font-mono use the system mono stack', () => {\n+    expect(fonts.mono).toBe('ui-monospace, SFMono-Regular, Menlo, Consolas, monospace');\n+    expect(block(':root')['--font-mono']).toBe(normalize(fonts.mono));\n+  });\n+\n   it('motion durations never exceed 320 ms', () => {\n     expect(Math.max(motion.fast, motion.base, motion.slow)).toBeLessThanOrEqual(320);\n     const durations = Object.entries(block(':root')).filter(([k]) =>"
+      ],
+      "notes": [
+        "Um teste confere que a fonte mono e a variável --font-mono têm a pilha esperada."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/theme/tokens.ts",
+      "action": "alterado",
+      "added": 1,
+      "removed": 0,
+      "hunks": [
+        "@@ -169,6 +169,7 @@ export const gradients = {\n export const fonts = {\n   display: \"'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif\",\n   body: \"'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif\",\n+  mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',\n } as const;\n \n export const breakpoints = { md: 720, sm: 480, min: 360 } as const;"
+      ],
+      "notes": [
+        "O tema ganha a fonte mono, com a pilha monoespaçada do sistema."
+      ],
+      "before": false
+    }
+  ]
+}

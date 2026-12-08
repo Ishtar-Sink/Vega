@@ -25,6 +25,17 @@
   overflow-y: auto;
 }
 
+/* Com o slot, a lista ocupa só o que precisa e o slot fica logo abaixo dela. */
+.navWithSlot {
+  flex: 0 1 auto;
+}
+
+.slot {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .list {
   display: flex;
   flex-direction: column;

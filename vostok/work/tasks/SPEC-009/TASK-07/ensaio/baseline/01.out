@@ -1,0 +1,53 @@
+$ pnpm vitest run src/icons --reporter=verbose 2>&1 | grep -E '^\s+(✓|×)' | sed -E 's/ [0-9]+ms$//' | sort
+exit: 0
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > AlertTriangleIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > ArrowLeftIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > BookOpenIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > CalendarIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > CheckIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > ChevronDownIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > ChevronLeftIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > ChevronRightIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > CircleAlertIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > CircleCheckIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > ClockIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > CloseIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > CloudCheckIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > DownloadIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > EyeIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > FlagIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > HomeIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > InfoIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > LayersIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > LightbulbIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > LogOutIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > MenuIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > MinusIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > MoonIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > PencilIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > PlusIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > RefreshIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > SearchIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > SettingsIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > SunIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > TimerIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > TrashIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > UploadIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > UserIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > UsersIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > WifiOffIcon é decorativo, com traço currentColor e ref
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > aceita os tamanhos 16 e 24
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > exporta os 36 ícones da primeira leva
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > mantém aria-hidden mesmo com outro valor
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > não tem violações de axe
+ ✓ src/icons/interface-icons.test.tsx > ícones de interface > repassa className e style
+ ✓ src/icons/view-icons.test.tsx > view icons > accepts another size
+ ✓ src/icons/view-icons.test.tsx > view icons > has no axe violations
+ ✓ src/icons/view-icons.test.tsx > view icons > keeps aria-hidden even when another value is passed
+ ✓ src/icons/view-icons.test.tsx > view icons > passes className, style and data attributes to the svg
+ ✓ src/icons/view-icons.test.tsx > view icons > renders DayIcon as a decorative 18 px svg
+ ✓ src/icons/view-icons.test.tsx > view icons > renders GridIcon as a decorative 18 px svg
+ ✓ src/icons/view-icons.test.tsx > view icons > renders ListIcon as a decorative 18 px svg
+ ✓ src/icons/view-icons.test.tsx > view icons > renders ShelfIcon as a decorative 18 px svg
+ ✓ src/icons/view-icons.test.tsx > view icons > renders TableIcon as a decorative 18 px svg
+ ✓ src/icons/view-icons.test.tsx > view icons > renders TimelineIcon as a decorative 18 px svg

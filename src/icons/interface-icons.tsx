@@ -12,9 +12,11 @@ import {
   CloudCheck,
   Download,
   Eye,
+  File,
   Flag,
   House,
   Info,
+  Kanban,
   Layers,
   Lightbulb,
   LogOut,
@@ -85,3 +87,7 @@ export const CalendarIcon = createIcon(Calendar, 'CalendarIcon');
 export const PencilIcon = createIcon(Pencil, 'PencilIcon');
 export const SearchIcon = createIcon(Search, 'SearchIcon');
 export const TrashIcon = createIcon(Trash2, 'TrashIcon');
+
+// documentos e quadros
+export const FileIcon = createIcon(File, 'FileIcon');
+export const KanbanIcon = createIcon(Kanban, 'KanbanIcon');

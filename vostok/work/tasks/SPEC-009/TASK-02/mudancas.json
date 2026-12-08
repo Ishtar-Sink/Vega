@@ -1,0 +1,52 @@
+{
+  "base": "3c369445b91d83f347153b32a47f674d3fe80e45",
+  "frozen": true,
+  "reason": null,
+  "added": 92,
+  "removed": 2,
+  "files": [
+    {
+      "path": "src/progress-bar/progress-bar.module.css",
+      "action": "alterado",
+      "added": 18,
+      "removed": 0,
+      "hunks": [
+        "@@ -13,12 +13,30 @@\n   transition: width var(--motion-slow) var(--motion-ease-standard);\n }\n \n+.success .fill {\n+  background: var(--success);\n+}\n+\n+.compact {\n+  height: var(--space);\n+}\n+\n .labeled {\n   display: flex;\n   flex-direction: column;\n   gap: var(--space);\n }\n \n+.inline {\n+  flex-direction: row;\n+  align-items: center;\n+  gap: var(--s2);\n+}\n+\n+.inline > .root {\n+  flex: 1;\n+}\n+\n .valueText {\n   font-size: var(--font-size-sm);\n   color: var(--text-muted);"
+      ],
+      "notes": [
+        "Estilos novos: preenchimento verde de sucesso, barra fina compacta e linha com texto ao lado, só com tokens."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/progress-bar/progress-bar.test.tsx",
+      "action": "alterado",
+      "added": 58,
+      "removed": 0,
+      "hunks": [
+        "@@ -124,3 +124,61 @@ describe('ProgressBar valueText and indeterminate', () => {\n     );\n   });\n });\n+\n+describe('ProgressBar tone and size', () => {\n+  const styleText = readFileSync(join(import.meta.dirname, 'progress-bar.module.css'), 'utf8');\n+\n+  it('paints the fill with the success token', () => {\n+    render(<ProgressBar label=\"Tarefas\" value={3} max={5} tone=\"success\" />);\n+    expect(screen.getByRole('progressbar').className).toMatch(/success/);\n+    const block = /\\.success \\.fill\\s*\\{([^}]*)\\}/.exec(styleText);\n+    expect(block?.[1]).toContain('background: var(--success)');\n+  });\n+\n+  it('draws a thin bar with the value text on the same line when compact', () => {\n+    render(<ProgressBar label=\"Tarefas\" value={3} max={5} size=\"compact\" valueText=\"3/5\" />);\n+    const bar = screen.getByRole('progressbar');\n+    expect(bar.className).toMatch(/compact/);\n+    expect(bar).toHaveAttribute('aria-valuetext', '3/5');\n+    expect(bar.parentElement?.className).toMatch(/inline/);\n+    expect(screen.getByText('3/5')).toBeInTheDocument();\n+    expect(/\\.compact\\s*\\{([^}]*)\\}/.exec(styleText)?.[1]).toContain('height: var(--space)');\n+    const inline = /\\.inline\\s*\\{([^}]*)\\}/.exec(styleText)?.[1];\n+    expect(inline).toContain('flex-direction: row');\n+    expect(inline).toContain('align-items: center');\n+  });\n+\n+  it('shows an empty compact bar without dividing by zero', () => {\n+    render(<ProgressBar label=\"Tarefas\" value={0} max={0} size=\"compact\" valueText=\"0/0\" />);\n+    const bar = screen.getByRole('progressbar');\n+    expect((bar.firstElementChild as HTMLElement).style.width).toBe('0%');\n+    expect(bar).toHaveAttribute('aria-valuemax', '0');\n+    expect(screen.getByText('0/0')).toBeInTheDocument();\n+  });\n+\n+  it('keeps the primary tone and the default size by default', () => {\n+    render(<ProgressBar label=\"Tarefas\" value={3} max={5} valueText=\"3/5\" />);\n+    const bar = screen.getByRole('progressbar');\n+    expect(bar.className).not.toMatch(/success|compact/);\n+    expect(bar.parentElement?.className).not.toMatch(/inline/);\n+  });\n+\n+  it('has no axe violations as a compact success bar', async () => {\n+    const { container } = render(\n+      <ProgressBar\n+        label=\"Tarefas\"\n+        value={5}\n+        max={5}\n+        size=\"compact\"\n+        tone=\"success\"\n+        valueText=\"5/5\"\n+      />,\n+    );\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('uses no literal color, size or duration in the styles', () => {\n+    expect(styleText).not.toContain('rgb(');\n+    expect(styleText).not.toMatch(/#[0-9a-f]{3,8}\\b|\\d+(\\.\\d+)?px|\\d+ms/i);\n+  });\n+});"
+      ],
+      "notes": [
+        "Testes do tom de sucesso, do formato compacto, do máximo zero, do padrão inalterado, do axe e dos estilos só com tokens."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/progress-bar/progress-bar.tsx",
+      "action": "alterado",
+      "added": 16,
+      "removed": 2,
+      "hunks": [
+        "@@ -12,6 +12,10 @@ export interface ProgressBarProps extends ComponentPropsWithRef<'div'> {\n   valueText?: string;\n   /** Progresso sem valor conhecido: não anuncia valor e anima a barra. */\n   indeterminate?: boolean;\n+  /** Tom da barra preenchida. Padrão: primary. */\n+  tone?: 'primary' | 'success';\n+  /** compact: barra fina com o texto do valor na mesma linha. Padrão: default. */\n+  size?: 'default' | 'compact';\n }\n \n export function ProgressBar({",
+        "@@ -20,13 +24,21 @@ export function ProgressBar({\n   max = 100,\n   valueText,\n   indeterminate = false,\n+  tone = 'primary',\n+  size = 'default',\n   className,\n   style,\n   ...rest\n }: ProgressBarProps) {\n   const clamped = Math.min(Math.max(value, 0), max);\n   const percent = max > 0 ? (clamped / max) * 100 : 0;\n-  const classes = [styles.root, indeterminate && styles.indeterminate, className]\n+  const classes = [\n+    styles.root,\n+    indeterminate && styles.indeterminate,\n+    tone === 'success' && styles.success,\n+    size === 'compact' && styles.compact,\n+    className,\n+  ]\n     .filter(Boolean)\n     .join(' ');\n   const bar = (",
+        "@@ -50,7 +62,9 @@ export function ProgressBar({\n   );\n   if (valueText === undefined) return bar;\n   return (\n-    <div className={styles.labeled}>\n+    <div\n+      className={[styles.labeled, size === 'compact' && styles.inline].filter(Boolean).join(' ')}\n+    >\n       {bar}\n       <span className={styles.valueText} aria-hidden=\"true\">\n         {valueText}"
+      ],
+      "notes": [
+        "A barra ganha as opções de tom (primário ou sucesso) e de tamanho (padrão ou compacto), documentadas.",
+        "O tom e o tamanho passam a valer primário e padrão quando não informados, e viram classes da barra.",
+        "No tamanho compacto, o texto do valor fica na mesma linha da barra."
+      ],
+      "before": false
+    }
+  ]
+}

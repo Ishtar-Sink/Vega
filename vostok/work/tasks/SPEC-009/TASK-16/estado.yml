@@ -1,0 +1,28 @@
+id: TASK-16
+spec: SPEC-009
+title: "Exportações e versão 0.5.0"
+description: "O índice exporta os componentes, os ícones e os tipos novos, e o README, o CHANGELOG e o `package.json` registram a versão 0.5.0."
+profile: padrao
+persona: desenvolvedor
+depends_on: [TASK-01, TASK-02, TASK-03, TASK-04, TASK-05, TASK-06, TASK-07, TASK-08, TASK-09, TASK-10, TASK-11, TASK-12, TASK-13]
+closes_after: []
+wave: 2
+covers: [RF-23, RF-24, CT-23, CT-24]
+type: tarefa
+labels: [SPEC-009, padrao]
+status: pending
+content_hash: 1a9fee419d9acebe8ca04343ce2ff92fa31e28b35647d93333a0bf03bd565013
+adjustments: 0
+adjusted_at: null
+approved_at: null
+approved_hash: null
+attempts: 0
+tests_result: null
+regression_result: null
+evidence_result: null
+waiting_on: []
+waiting_reason: null
+execution_hash: b9c3fbbae68f71c4c9978cf8a0f564dae65222e3b5ef0cd9b4ad7ce745a5a52d
+verification_hash: e70d59478bf4be4d754b1a99c30c84c90739d90446012db5fff129208127b257
+criteria_hash: 0fb7d7b00c72311fcc97108e81b893ff3cdfcc65846e89a89cd5544d670e237c
+state_hash: 89e2ed623144b5a177168af5313824e602c888ba60cf07e54507aa33a444691d

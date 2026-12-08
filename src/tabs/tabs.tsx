@@ -5,6 +5,8 @@ import styles from './tabs.module.css';
 export interface TabItem {
   id: string;
   label: string;
+  /** Contagem opcional, mostrada ao lado do rótulo; 0 também aparece. */
+  count?: number;
   panel: ReactNode;
 }
 
@@ -19,9 +21,20 @@ export interface TabsProps extends Omit<ComponentPropsWithRef<'div'>, 'onChange'
   defaultValue?: string;
   /** Chamado com o `id` da aba escolhida. */
   onChange?: (id: string) => void;
+  /** Desenho das abas: sublinhado ou em pílula. Padrão: `underline`. */
+  variant?: 'underline' | 'pill';
 }
 
-export function Tabs({ label, tabs, value, defaultValue, onChange, ...rest }: TabsProps) {
+export function Tabs({
+  label,
+  tabs,
+  value,
+  defaultValue,
+  onChange,
+  variant = 'underline',
+  ...rest
+}: TabsProps) {
+  const pill = variant === 'pill';
   const base = useId();
   const [internal, setInternal] = useState(defaultValue ?? tabs[0]?.id);
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -56,7 +69,11 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, ...rest }: Ta
 
   return (
     <div {...rest}>
-      <div role="tablist" aria-label={label} className={styles.list}>
+      <div
+        role="tablist"
+        aria-label={label}
+        className={pill ? [styles.list, styles.pillList].join(' ') : styles.list}
+      >
         {tabs.map((tab, index) => {
           const active = tab.id === selected;
           return (
@@ -71,7 +88,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, ...rest }: Ta
               aria-selected={active}
               aria-controls={`${base}-panel-${tab.id}`}
               tabIndex={tab.id === tabStop ? 0 : -1}
-              className={styles.tab}
+              className={pill ? [styles.tab, styles.pill].join(' ') : styles.tab}
               onClick={() => {
                 select(tab.id);
               }}
@@ -86,6 +103,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, ...rest }: Ta
               }}
             >
               {tab.label}
+              {tab.count === undefined ? null : <span className={styles.count}>{tab.count}</span>}
             </button>
           );
         })}

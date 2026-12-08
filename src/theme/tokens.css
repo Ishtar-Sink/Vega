@@ -126,6 +126,7 @@
   --calm-gradient: linear-gradient(135deg, #f3ebff, #e0f7fb);
   --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 320ms;

@@ -1,0 +1,17 @@
+{
+  "src/board-column/board-column.constants.ts": {
+    "@@ -0,0 +1,5 @@": "Define o tom padrão da coluna (neutro) e o texto padrão de vazio, \"Nenhuma\"."
+  },
+  "src/board-column/board-column.module.css": {
+    "@@ -0,0 +1,83 @@": "Estiliza a coluna, o cabeçalho, o ponto de cada tom, a contagem em pílula, a lista de cartões e o texto de vazio, só com tokens do tema."
+  },
+  "src/board-column/board-column.test.tsx": {
+    "@@ -0,0 +1,119 @@": "Testa a coluna: acessibilidade, título, contagem, cartões, texto de vazio, tons, repasse de props e CSS sem valores literais."
+  },
+  "src/board-column/board-column.tsx": {
+    "@@ -0,0 +1,41 @@": "Cria o componente BoardColumn, uma região nomeada pelo título, com ponto de tom, contagem opcional, cartões e texto de vazio."
+  },
+  "src/board-column/board-column.types.ts": {
+    "@@ -0,0 +1,25 @@": "Declara as props da coluna (título, tom, contagem, cartões e textos) e o tipo dos tons."
+  }
+}

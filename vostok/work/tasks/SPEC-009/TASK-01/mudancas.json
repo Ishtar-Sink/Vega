@@ -1,0 +1,60 @@
+{
+  "base": "3c369445b91d83f347153b32a47f674d3fe80e45",
+  "frozen": true,
+  "reason": null,
+  "added": 104,
+  "removed": 2,
+  "files": [
+    {
+      "path": "src/button/button.module.css",
+      "action": "alterado",
+      "added": 21,
+      "removed": 0,
+      "hunks": [
+        "@@ -126,6 +126,16 @@\n   background: color-mix(in srgb, var(--success) 85%, var(--text));\n }\n \n+.danger {\n+  border-color: var(--danger);\n+  background: var(--surface);\n+  color: var(--danger);\n+}\n+\n+.danger:hover:not(:disabled) {\n+  background: var(--danger-soft);\n+}\n+\n /* Com \"reduzir movimento\", --motion-slow vale 0 e o anel fica parado, ainda visível. */\n .spinner {\n   flex: none;",
+        "@@ -137,6 +147,11 @@\n   animation: button-spin var(--motion-slow) var(--motion-ease-linear) infinite;\n }\n \n+.icon {\n+  display: inline-flex;\n+  flex: none;\n+}\n+\n @keyframes button-spin {\n   to {\n     transform: rotate(360deg);",
+        "@@ -153,3 +168,9 @@\n   background: var(--primary);\n   color: var(--primary-on);\n }\n+\n+.danger[aria-busy='true'] {\n+  border-color: var(--danger);\n+  background: var(--surface);\n+  color: var(--danger);\n+}"
+      ],
+      "notes": [
+        "Cria o estilo do botão de perigo, com borda e texto no tom de perigo e fundo suave ao passar o mouse.",
+        "Cria o estilo do ícone, alinhado e sem encolher.",
+        "Mantém o tom de perigo enquanto o botão carrega."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/button/button.test.tsx",
+      "action": "alterado",
+      "added": 74,
+      "removed": 0,
+      "hunks": [
+        "@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';\n import { render, screen } from '@testing-library/react';\n import userEvent from '@testing-library/user-event';\n import { axe } from 'vitest-axe';\n+import { SearchIcon } from '../icons/interface-icons';\n import { Button } from './button';\n \n describe('Button', () => {",
+        "@@ -144,11 +145,84 @@ describe('Button', () => {\n     expect(rule).toMatch(/width:\\s*100%/);\n     expect(rule).toMatch(/box-sizing:\\s*border-box/);\n   });\n+\n+  it('has no axe violations in the danger variant, also loading', async () => {\n+    const { container } = render(\n+      <>\n+        <Button variant=\"danger\">Excluir</Button>\n+        <Button variant=\"danger\" loading>\n+          Excluindo\n+        </Button>\n+      </>,\n+    );\n+    expect(await axe(container)).toHaveNoViolations();\n+  });\n+\n+  it('applies the danger variant with danger tokens', () => {\n+    render(<Button variant=\"danger\">Excluir</Button>);\n+    expect(screen.getByRole('button', { name: 'Excluir' }).className).toMatch(/danger/);\n+    const css = readFileSync(join(import.meta.dirname, 'button.module.css'), 'utf8');\n+    const rule = /\\.danger\\s*\\{([^}]*)\\}/.exec(css)?.[1] ?? '';\n+    expect(rule).toContain('border-color: var(--danger)');\n+    expect(rule).toContain('background: var(--surface)');\n+    expect(rule).toContain('color: var(--danger)');\n+  });\n+\n+  it('keeps the danger tone and the accessible name while loading', () => {\n+    render(\n+      <Button variant=\"danger\" loading>\n+        Excluir\n+      </Button>,\n+    );\n+    const button = screen.getByRole('button', { name: 'Excluir' });\n+    expect(button).toHaveAttribute('aria-busy', 'true');\n+    expect(button.className).toMatch(/danger/);\n+    const css = readFileSync(join(import.meta.dirname, 'button.module.css'), 'utf8');\n+    const busy = /\\.danger\\[aria-busy='true'\\]\\s*\\{([^}]*)\\}/.exec(css)?.[1] ?? '';\n+    expect(busy).toContain('border-color: var(--danger)');\n+    expect(busy).toContain('background: var(--surface)');\n+    expect(busy).toContain('color: var(--danger)');\n+    expect(css.indexOf(\".danger[aria-busy='true']\")).toBeGreaterThan(css.indexOf('.root:disabled'));\n+  });\n+\n+  it('draws the icon before the label, hidden from assistive tech', () => {\n+    render(<Button icon={<SearchIcon size={16} data-testid=\"icone\" />}>Buscar</Button>);\n+    const button = screen.getByRole('button', { name: 'Buscar' });\n+    const first = button.firstElementChild;\n+    expect(first?.tagName).toBe('SPAN');\n+    expect(first).toHaveAttribute('data-button-icon');\n+    expect(first).toHaveAttribute('aria-hidden', 'true');\n+    expect(first?.className).toMatch(/icon/);\n+    expect(first).toContainElement(screen.getByTestId('icone'));\n+  });\n+\n+  it('shows the spinner in place of the icon while loading', () => {\n+    render(\n+      <Button loading icon={<SearchIcon size={16} />}>\n+        Buscar\n+      </Button>,\n+    );\n+    const button = screen.getByRole('button', { name: 'Buscar' });\n+    expect(button.querySelector('[data-button-icon]')).toBeNull();\n+    expect(button.firstElementChild).toHaveAttribute('data-button-spinner');\n+  });\n+\n+  it('keeps the default design without icon or danger', () => {\n+    render(<Button>Salvar</Button>);\n+    const button = screen.getByRole('button', { name: 'Salvar' });\n+    expect(button.querySelector('[data-button-icon]')).toBeNull();\n+    expect(button.className).not.toMatch(/danger/);\n+  });\n });\n \n describe('Button styles', () => {\n   const css = readFileSync(join(import.meta.dirname, 'button.module.css'), 'utf8');\n \n+  it('uses no literal color, size or duration in the styles', () => {\n+    expect(css).not.toContain('rgb(');\n+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\\b|\\d+(\\.\\d+)?px|\\d+ms/i);\n+  });\n+\n   it('mixes success 22% with success-soft on hover', () => {\n     expect(css).toMatch(\n       /\\.success:hover:not\\(:disabled\\) \\{\\s*background: color-mix\\(in srgb, var\\(--success\\) 22%, var\\(--success-soft\\)\\);/,"
+      ],
+      "notes": [
+        "Importa o ícone de busca usado nos testes do botão com ícone.",
+        "Testa a variante de perigo, o ícone antes do rótulo, o indicador no lugar do ícone ao carregar, o botão padrão sem mudança e os estilos só com tokens."
+      ],
+      "before": false
+    },
+    {
+      "path": "src/button/button.tsx",
+      "action": "alterado",
+      "added": 9,
+      "removed": 2,
+      "hunks": [
+        "@@ -1,7 +1,7 @@\n-import type { ComponentPropsWithRef, CSSProperties } from 'react';\n+import type { ComponentPropsWithRef, CSSProperties, ReactNode } from 'react';\n import styles from './button.module.css';\n \n-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'muted' | 'success';\n+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'muted' | 'success' | 'danger';\n \n export interface ButtonProps extends ComponentPropsWithRef<'button'> {\n   /** Variação visual. Padrão: `secondary`. */",
+        "@@ -14,6 +14,8 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {\n   size?: 'md' | 'lg';\n   /** Ocupa a largura toda do contêiner. */\n   block?: boolean;\n+  /** Ícone desenhado antes do rótulo, escondido do leitor de tela; carregando, o indicador ocupa o lugar dele. */\n+  icon?: ReactNode;\n }\n \n export function Button({",
+        "@@ -22,6 +24,7 @@ export function Button({\n   tint,\n   size = 'md',\n   block = false,\n+  icon,\n   type = 'button',\n   disabled,\n   className,",
+        "@@ -53,6 +56,10 @@ export function Button({\n     >\n       {loading ? (\n         <span className={styles.spinner} aria-hidden=\"true\" data-button-spinner=\"\" />\n+      ) : icon !== undefined && icon !== null ? (\n+        <span className={styles.icon} aria-hidden=\"true\" data-button-icon=\"\">\n+          {icon}\n+        </span>\n       ) : null}\n       {children}\n     </button>"
+      ],
+      "notes": [
+        "Acrescenta a variante de perigo aos tipos do botão e importa o tipo do conteúdo do ícone.",
+        "Documenta a nova propriedade de ícone do botão.",
+        "Tira o ícone das propriedades repassadas ao elemento do botão.",
+        "Desenha o ícone antes do rótulo, escondido do leitor de tela, e o troca pelo indicador ao carregar."
+      ],
+      "before": false
+    }
+  ]
+}

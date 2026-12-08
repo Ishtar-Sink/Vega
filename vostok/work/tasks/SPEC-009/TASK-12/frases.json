@@ -1,0 +1,14 @@
+{
+  "src/count-strip/count-strip.module.css": {
+    "@@ -0,0 +1,54 @@": "Cria o visual da faixa de contagem: caixa com borda, itens em linha, botão com hover e anel de foco, e o número em destaque, tudo com tokens do tema."
+  },
+  "src/count-strip/count-strip.test.tsx": {
+    "@@ -0,0 +1,93 @@": "Cria os testes da faixa: acessibilidade, grupo com nome, contagem zero visível, clique e teclado, item sem ação como texto, formato pt-BR, props nativas e CSS sem cor literal."
+  },
+  "src/count-strip/count-strip.tsx": {
+    "@@ -0,0 +1,44 @@": "Cria o componente CountStrip: um grupo nomeado com a lista de rótulos e contagens, em que o item com onSelect vira botão."
+  },
+  "src/count-strip/count-strip.types.ts": {
+    "@@ -0,0 +1,19 @@": "Define os tipos públicos CountStripItem e CountStripProps, com as props nativas do div."
+  }
+}

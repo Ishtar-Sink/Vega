@@ -2,43 +2,47 @@
 
 **Em uma frase**
 
-No Figma, o Topbar ganha o título por propriedade e o slot do fim com o `SlotPlaceholder` da TASK-05, e o PageHeader ganha o voltar opcional e até 3 ações com botão trocável, sem mudar o código.
+Lote único do Figma da SPEC-009: aplica os 13 roteiros guardados em `figma/roteiro/` (TASK-01 a TASK-13) e o trabalho original desta tarefa (Topbar e PageHeader) com o mínimo de chamadas ao conector, e fecha com uma leitura de volta e uma atualização do mapa e do retrato.
 
 **Como funciona**
 
-O código já aceita tudo isso: o `Topbar` tem os slots `start`, `center` e `end`, e o `PageHeader` tem `back` e `actions` livres. A tarefa só leva esses formatos ao Figma, alterando os dois componentes no mesmo nó para que as instâncias do `AppShell`, das telas de exemplo e do piloto continuem ligadas.
+Por decisão do usuário (decisão 10 da SPEC-009), a parte do Figma saiu das tarefas da onda 1 e veio para cá, porque o conector do plano gratuito tem limite de chamadas. A ordem é: uma leitura de tudo o que os roteiros leem; o `SlotPlaceholder` e a seção `Lote 6`; os componentes alterados das seções existentes, juntos por afinidade (Button; ProgressBar, StatCard e `mono/sm`; Tabs/Tab e Tabs; Sidebar/Item e Sidebar; FileIcon e KanbanIcon); os 6 componentes novos em 3 scripts; o Topbar e o PageHeader num script; e uma leitura única de volta.
 
-No Topbar, o texto `Conta` do fim sai e entra uma instância do `SlotPlaceholder`, ligada à propriedade de troca `end`, com o `ConnectionStatus`, o `Button` e o `IconButton` como valores preferidos; o meio cresce, como no código, e o fim fica do tamanho do conteúdo. O título passa a ser a propriedade de texto `title`. No PageHeader, o voltar copia o componente local `Vostok/Voltar` do piloto e é ligado pela booleana `back`; as ações viram 3 instâncias expostas de botão, cada uma com uma booleana de visibilidade e uma propriedade de troca.
+Cada script de escrita procura pelo nome o que vai criar e pula o que já existe, e cada componente roda num bloco próprio que devolve `ok`, `já existia` ou o erro. Assim, se o limite do conector voltar no meio do lote, o agente para, registra o passo e, na retomada, roda o mesmo passo de novo sem duplicar nós.
 
-A conferência usa o script de leitura da TASK-05: no Topbar, a instância de teste troca o fim pelo `ConnectionStatus` e mede que nada se sobrepõe; no PageHeader, liga o voltar e 2 ações e conta os botões visíveis. O retrato recebe as assinaturas novas dos dois e do `AppShell`.
+A leitura de volta devolve num só objeto os 19 componentes (com eixos, propriedades, valores soltos, assinatura e as instâncias de teste do Tabs, da Sidebar, do SlotPlaceholder, do Topbar e do PageHeader), os componentes que contêm um `Button` e o estilo `mono/sm`. O terminal o grava em `lote.json`, divide nos arquivos que a Verificação lê e atualiza `docs/figma.md` e `docs/figma-retrato.json` com um único comando idempotente.
 
 **O que muda**
 
 | Onde | O que muda | Por quê |
 |---|---|---|
-| Figma, Topbar `33:288` | Propriedade `title`; `endSlot` com a troca `end`; `center` crescendo | RF-16, CT-16 |
-| Figma, PageHeader `20:30` | `back` com `back` e `backLabel`; `action 1` a `action 3` com `actionN` e `actionNButton` | RF-17, CT-17 |
-| `docs/figma.md` | `PageHeader` e `Topbar` na lista "Componentes com slot" | RF-21 |
-| `docs/figma-retrato.json` | Assinaturas de `Topbar`, `PageHeader` e `AppShell` | RF-21 |
-| `vostok/work/tasks/SPEC-009/figma/*.json` | Leituras de volta, lidas pela Verificação | RF-21 |
+| Figma, seções `Lote 1 · Ações e campos`, `Lote 1 · Estrutura e avisos`, `Lote 3`, `Gráficos` e `Ícones` | Button, ProgressBar, StatCard, Tabs/Tab, Tabs, SlotPlaceholder, Sidebar/Item, Sidebar, Topbar, PageHeader, FileIcon e KanbanIcon, como nos roteiros | RF-01 a RF-05, RF-15 a RF-18, RF-25, RF-26 |
+| Figma, estilos de texto | `mono/sm` | RF-13, CT-13 |
+| Figma, seção `Lote 6` | DataTable, DescriptionList, BoardColumn, BoardCard, CountStrip e PagerNav | RF-21, RNF-05 |
+| `docs/figma.md` | Nós de ProgressBar e StatCard, 11 linhas do lote 6, "Componentes com slot" e `## Estilos de texto` | RF-13, RF-21 |
+| `docs/figma-retrato.json` | 19 entradas e as dos componentes que contêm um `Button` | RF-21 |
+| `vostok/work/tasks/SPEC-009/figma/*.json` | `lote.json` e as 21 leituras lidas pela Verificação | RF-21 |
 
 **Decisões**
 
 | Decisão | Descartado | Motivo |
 |---|---|---|
-| O texto `Conta` do fim dá lugar ao `SlotPlaceholder`. | Manter `Conta` e somar o slot. | No código o fim é um slot livre; o texto fixo era só exemplo e forçaria override para tirá-lo. |
-| Slot do fim sem booleana de visibilidade. | Booleana `showEnd`. | O slot vazio já é o espaço reservado; trocar por outro componente basta, e o RF-16 pede só a troca. |
-| Ações como instâncias expostas com troca por ação. | Uma única troca para o grupo de ações. | O CT-17 pede 2 botões; uma troca por ação deixa cada uma ser `Button`, `IconButton` ou `MenuButton`, e expor deixa mudar rótulo e variante sem override à mão. |
-| Manter a booleana `actions` do grupo. | Removê-la em favor de `action1`. | As instâncias das telas já usam `actions`; removê-la quebraria esse ajuste. |
-| Voltar copiado do `Vostok/Voltar` do piloto. | Desenho novo. | O piloto já validou o desenho, e a TASK-17 troca o local por este sem diferença visual. |
+| Uma leitura inicial e uma leitura de volta para o lote inteiro. | Ler e conferir componente a componente, como nos roteiros. | Os roteiros somavam mais de 40 chamadas; o lote fica em 14 `use_figma` planejadas, com teto de 25 contando correções. |
+| Juntar componentes no mesmo script, com `try/catch` por componente. | Um script por componente. | Menos chamadas sem perder o diagnóstico de cada um; o erro de um não desfaz os outros. |
+| Scripts idempotentes, com busca pelo nome antes de criar. | Recomeçar o lote do zero depois de um bloqueio. | O limite pode voltar no meio do lote; repetir um passo não duplica nós. |
+| Um `get_screenshot` por seção alterada (6), com uma instância temporária do PageHeader (voltar e três ações) e uma da Sidebar (slot) nas suas seções, apagadas depois. | Um print por componente; prints só dos componentes principais. | Teto de imagens; com os padrões `back=false` e `children=false`, o print do componente principal esconderia o voltar, as ações extras e o slot. As instâncias custam 2 `use_figma`. |
+| Conferir os rótulos das telas pelos textos lidos antes e depois. | Prints das telas `Formulário`, `Listagem` e do piloto. | Mesma conferência sem gastar imagens. |
+| Um só `app-shell.json`, lido no fim. | `app-shell.json` e `app-shell-topbar.json`. | Com a leitura única, os dois seriam o mesmo objeto. |
+| Uma função `verificar_figma` com a união dos alvos. | As 13 funções dos roteiros. | Uma evidência só, com a contagem de cada componente. |
+| 80 de distância e de margem na seção `Lote 6`. | 40 de folga, dos roteiros TASK-11 a TASK-13. | O roteiro TASK-08, que cria a seção, usa 80; uma só regra para a seção. |
 
 **Riscos**
 
-- O plano gratuito do conector do Figma tem limite de chamadas, já atingido no detalhamento; a tarefa precisa de umas 8 chamadas `use_figma`. Se o limite bater, a tarefa para e avisa.
-- As telas do piloto passam a mostrar o espaço reservado tracejado no fim do Topbar até a TASK-17 pôr o `ConnectionStatus` lá.
-- Instâncias do PageHeader podem perder o rótulo do botão quando a `20:37` vira `action 1`; o passo 4 confere as telas e corrige.
-- O PageHeader cresce com o voltar; o passo 4 desloca os nós de baixo se encostar no `Toolbar`.
+- O limite do conector: o lote para no erro, registra o passo e recomeça dele; o orçamento de 25 chamadas é conferido a cada correção.
+- A leitura de volta é grande (19 componentes e as instâncias de todos os componentes da página para achar os que contêm um `Button`); se ela passar do tempo do conector, divide-se em duas chamadas, dentro do orçamento.
+- As instâncias das telas podem perder rótulos ao trocar os filhos do Tabs e do PageHeader; os passos 4c e 6 comparam os textos com os lidos no passo 2.
+- As telas do piloto passam a mostrar o espaço reservado tracejado no fim do Topbar até a TASK-17.
 
 **Referências**
 
-RF-16, RF-17, RF-21; CT-16, CT-17; RNF-05. Depende da TASK-05 (`SlotPlaceholder`, script de leitura e parágrafo "Componentes com slot"). Arquivos em comum com a onda 2: `docs/figma.md` e `docs/figma-retrato.json` são alterados também pela TASK-15, que acrescenta `Card` à mesma lista e troca outras entradas do retrato; as duas rodam em sequência, e o comando do passo 6 junta os nomes sem apagar os da outra.
+RF-01 a RF-05, RF-13, RF-15 a RF-18, RF-21, RF-25, RF-26; CT-13, CT-15 a CT-18, CT-26; RNF-05; decisão 10 da SPEC-009. Roteiros em `vostok/work/tasks/SPEC-009/figma/roteiro/`. Arquivos em comum com a onda 2: `docs/figma.md` e `docs/figma-retrato.json` também são alterados pela TASK-15, que acrescenta `Card` a "Componentes com slot"; as duas rodam em sequência, e o comando do passo 9 junta os nomes sem apagar os da outra.

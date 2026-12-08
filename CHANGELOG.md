@@ -2,6 +2,43 @@
 
 Este arquivo segue o [versionamento semântico](https://semver.org/lang/pt-BR/): cada versão agrupa as mudanças em Adicionado, Alterado, Corrigido e Removido, com o motivo de cada uma.
 
+## [0.5.0] - 2026-12-08
+
+Componentes e variantes pedidos pelo painel do Vostok, genéricos para qualquer produto do ecossistema. A versão não traz dependência nova e é compatível com a 0.4.0: toda prop nova é opcional e o padrão mantém o desenho, então nenhum componente existente muda sem que o produto peça.
+
+### Adicionado
+
+- **Componentes de dados e quadro:** seis componentes, todos com os textos por props e padrão em pt-br.
+  - `DataTable`, a tabela com legenda (`caption`), colunas com `header`, `cell`, `align` e `width`, `rowKey`, `rowHref`, que torna a linha inteira um link pela primeira coluna, e `empty` para o aviso de lista vazia.
+  - `DescriptionList`, os pares de rótulo e valor num `dl`, para os detalhes de um item.
+  - `BoardColumn`, a coluna do quadro com título, ponto de `tone`, `count` opcional e o texto de vazio "Nenhuma", trocável por `labels`.
+  - `BoardCard`, o cartão do quadro com `eyebrow`, `meta`, `title`, `facts` e `href`.
+  - `CountStrip`, a faixa de contagens com `label` e itens com contagem, inclusive 0, e `onSelect` opcional para filtrar.
+  - `PagerNav`, a navegação entre páginas com `previous` e `next` opcionais e `labels`; sem os dois, nada é desenhado.
+- **Ícones:** `FileIcon` e `KanbanIcon`, para documentos e quadros nos menus e nos cabeçalhos, no mesmo traço dos demais.
+- **Fonte mono:** o token `fonts.mono` e a variável `--font-mono`, com a pilha `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`, para identificadores e códigos, sem arquivo de fonte no pacote.
+- **Props novas nos componentes existentes**, todas opcionais:
+  - `Button` com `variant="danger"` e `icon`.
+  - `ProgressBar` com `tone` (`primary` ou `success`) e `size="compact"`.
+  - `StatCard` com `highlight`.
+  - `Tabs` com `variant="pill"` e `count` em `TabItem`.
+  - `Sidebar` com `children` entre os itens e o rodapé.
+- **Tipos públicos:** `DataTableProps`, `DataTableColumn`, `DescriptionListProps`, `DescriptionListItem`, `BoardColumnProps`, `BoardColumnLabels`, `BoardColumnTone`, `BoardCardProps`, `CountStripProps`, `CountStripItem`, `PagerNavProps`, `PagerNavLink` e `PagerNavLabels`, para tipar o que o produto passa a cada componente.
+- **Figma:** os slots e as propriedades novas de Sidebar, Topbar, PageHeader, Tabs e Card, a variante múltipla do Autocomplete e o estilo de texto `mono/sm`, para que o desenho acompanhe o código.
+
+### Alterado
+
+- `ButtonVariant` ganhou `'danger'`, para a ação destrutiva sem depender de estilo próprio do produto.
+- O índice passa a reexportar o barril dos ícones inteiro (`export * from './icons'`), sem mudar a lista pública além dos dois ícones novos, para que um ícone novo não dependa de edição manual do índice.
+
+### Corrigido
+
+- Nenhuma correção nesta versão.
+
+### Removido
+
+- Nada removido nesta versão.
+
 ## [0.4.0] - 2026-12-06
 
 Paleta categórica de oito cores e dez componentes de gráfico em SVG próprio, pedidos pelo monitor de uso dos agentes, mas genéricos para qualquer produto do ecossistema. A versão não traz dependência nova e é compatível com a 0.3.0: nenhum componente existente perdeu prop nem mudou o padrão, e um tema próprio sem a paleta de gráficos continua compilando.

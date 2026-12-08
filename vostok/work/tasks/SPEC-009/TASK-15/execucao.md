@@ -4,8 +4,8 @@
 - `vostok/work/tasks/SPEC-009/TASK-15/tecnico.md`
 - `src/card/card.tsx` e `src/card/card.module.css` (conteúdo livre em `children`, `padding: calc(var(--space) * 5)`)
 - `src/autocomplete/autocomplete.tsx` (props `multiple`, lista `pills` depois do campo) e `src/autocomplete/autocomplete.module.css` (`.pills`, `.pill` e `.remove`)
-- `vostok/work/tasks/SPEC-009/TASK-05/execucao.md` (passo 7: o `SlotPlaceholder`; passo 10: script de leitura com `props` e instância de teste; passo 12: comando do retrato)
-- `vostok/work/tasks/SPEC-009/TASK-14/execucao.md` (passo 6: comando que junta nomes na lista "Componentes com slot")
+- `vostok/work/tasks/SPEC-009/figma/roteiro/TASK-05.md` (passo 7: o `SlotPlaceholder`; passo 10: script de leitura com `props` e instância de teste; passo 12: comando do retrato)
+- `vostok/work/tasks/SPEC-009/TASK-14/execucao.md` (passo 3: o `SlotPlaceholder` criado no lote; passo 9: o parágrafo "Componentes com slot" em `docs/figma.md`)
 - `vostok/work/.archive/SPEC-005/tasks/TASK-12/execucao.md` (passo 5: tabela de tradução CSS → variáveis do Figma)
 - `docs/figma.md` (seção `## Componentes` e o parágrafo do `SlotPlaceholder`) e `docs/figma-retrato.json`
 - Memória KNW-002 (`vostok memory search knowledge figma`).
@@ -19,7 +19,7 @@
 
 ### Passos
 
-1. Dependências (conferir): rode `ls vostok/work/tasks/SPEC-009/figma/slot-placeholder.json && grep -c '^| SlotPlaceholder | 6 | ' docs/figma.md && grep -c 'Componentes com slot:' docs/figma.md`. Confira: o arquivo existe e os dois `grep` imprimem `1`; senão, **pare** e avise que a TASK-05 não terminou.
+1. Dependências (conferir): rode `ls vostok/work/tasks/SPEC-009/figma/slot-placeholder.json && grep -c '^| SlotPlaceholder | 6 | ' docs/figma.md && grep -c 'Componentes com slot:' docs/figma.md`. Confira: o arquivo existe e os dois `grep` imprimem `1`; senão, **pare** e avise que a TASK-14 não terminou.
 
 2. Figma (ler): antes do primeiro `use_figma`, carregue com `get_figma_skill` as skills `figma-use` e `figma-generate-library` e siga as regras delas em todos os scripts. Arquivo `Arzmo5h6QLuT1Yn2aokL5X`, página `0:1`, aberta com `await figma.setCurrentPageAsync(pagina)` (KNW-002). Leia o conjunto `Card` `19:39` (seção `Lote 1 · Estrutura e avisos`, eixo `tone` com 7 valores, propriedade `conteudo` de texto, cada variante com o `TEXT` `conteudo`), o conjunto `Autocomplete` `27:222` (seção `Lote 2` `23:65`, eixo `state` com `default`, `hover`, `focus`, `disabled` e `error`, cada variante com `label`, `control` e, em `error`, o `error`), a `TagField` `27:296` (procure nela um frame cujo nome contém `pill`) e o `SlotPlaceholder` (pelo `id` de `vostok/work/tasks/SPEC-009/figma/slot-placeholder.json`). Anote o auto-layout das variantes do Card e a posição da `TagField` abaixo do `Autocomplete`. Confira: os conjuntos existem com 7 e 5 variantes; senão, **pare** e avise.
 
@@ -34,7 +34,7 @@
 
    Organize as 10 variantes numa grade de 5 colunas (`state`, na ordem atual) por 2 linhas (`multiple`, `false` em cima), com o espaçamento atual entre elas, e redimensione o conjunto para abraçar a grade com a margem atual. Se a base do conjunto passar de 80 acima do topo da `TagField`, desloque para baixo, pela diferença, os nós da seção com `y` maior que o do `Autocomplete` e aumente a altura da seção. A descrição `@ishtar-sink/vega · Autocomplete` e `src/autocomplete/` não muda. Confira: `get_metadata` do conjunto lista 10 variantes.
 
-5. `vostok/work/tasks/SPEC-009/figma/` (criar as duas leituras): rode com `use_figma` o script do passo 10 da TASK-05, trocando só as duas primeiras linhas, e grave o objeto devolvido, sem edição, no arquivo.
+5. `vostok/work/tasks/SPEC-009/figma/` (criar as duas leituras): rode com `use_figma` o script do passo 10 de `vostok/work/tasks/SPEC-009/figma/roteiro/TASK-05.md`, trocando só as duas primeiras linhas, e grave o objeto devolvido, sem edição, no arquivo.
    - `card.json`: `const NOME = "Card";` e, numa linha, o `CASO` abaixo, que monta um componente temporário com ID, título, `Badge` e `ProgressBar`, põe no slot, mede e apaga:
 
    ```js
@@ -49,9 +49,15 @@
 
    O `CASO` do Card apaga só o componente temporário; a instância de teste é apagada pelo próprio script. Confira: `node -e 'for (const f of ["card", "autocomplete"]) { const c = require("./vostok/work/tasks/SPEC-009/figma/" + f + ".json"); console.log(c.name, c.variants.length, c.unbound, JSON.stringify(c.teste)); }'` imprime `Card 7 0` com `"padrao":"SlotPlaceholder","texto":false,"slot":true,"filhos":4,"dentro":true,"soltos":0` e `Autocomplete 10 0` com `"pilulas":2,"valores":"Backend, Frontend","soltos":0`.
 
-6. `docs/figma.md` (alterar): rode o comando `node` do passo 6 da TASK-14 com o argumento `Card` no lugar de `Topbar PageHeader`. As linhas `| Card | 1 | 19:39 | em dia |` e `| Autocomplete | 2 | 27:222 | em dia |` não mudam. Confira: `grep -c 'Componentes com slot: .*Card' docs/figma.md` imprime `1`.
+6. `docs/figma.md` (alterar): rode o comando abaixo, que só acrescenta `Card` à lista "Componentes com slot" e não toca no resto do arquivo:
 
-7. `docs/figma-retrato.json` (alterar): rode o comando `node` do passo 12 da TASK-05 para `card.json` e depois para `autocomplete.json` (cada um troca a entrada existente no mesmo lugar). Confira: `pnpm exec prettier --check docs/figma-retrato.json` passa e `node -e 'const l = require("./docs/figma-retrato.json").componentes; console.log(l.find((c) => c.nome === "Card").variantes, l.find((c) => c.nome === "Autocomplete").variantes)'` imprime `7 10`.
+   ```sh
+   node --input-type=module -e 'import fs from "node:fs"; const f = "docs/figma.md"; const t = fs.readFileSync(f, "utf8"); const m = /Componentes com slot: ([^.]*)\./.exec(t); if (!m) { console.error("parágrafo do SlotPlaceholder ausente"); process.exit(1); } const nomes = [...new Set([...m[1].split(", "), "Card"])].sort(); fs.writeFileSync(f, t.replace(m[0], "Componentes com slot: " + nomes.join(", ") + "."));'
+   ```
+
+   As linhas `| Card | 1 | 19:39 | em dia |` e `| Autocomplete | 2 | 27:222 | em dia |` não mudam. Confira: `grep -c 'Componentes com slot: .*Card' docs/figma.md` imprime `1`.
+
+7. `docs/figma-retrato.json` (alterar): rode o comando `node` do passo 12 de `vostok/work/tasks/SPEC-009/figma/roteiro/TASK-05.md` para `card.json` e depois para `autocomplete.json` (cada um troca a entrada existente no mesmo lugar). Confira: `pnpm exec prettier --check docs/figma-retrato.json` passa e `node -e 'const l = require("./docs/figma-retrato.json").componentes; console.log(l.find((c) => c.nome === "Card").variantes, l.find((c) => c.nome === "Autocomplete").variantes)'` imprime `7 10`.
 
 8. Verificação (rodar): rode o bloco inteiro; com `faltando`, `eixos_diferentes`, `props_faltando`, `descricao_errada`, `sem_variavel`, `teste_errado`, `mapa_faltando` ou `retrato_faltando` maior que 0, corrija e repita os passos 5 a 7. Confira: código 0.
 

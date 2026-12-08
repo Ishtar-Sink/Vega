@@ -3,9 +3,9 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-009
-- **Status:** pending
-- **Onda:** 2
-- **Dependências:** TASK-05
+- **Status:** approved
+- **Onda:** 3
+- **Dependências:** TASK-05, TASK-14
 
 ## Arquivos
 
@@ -28,4 +28,4 @@ Arquivo gerado pelo vostok a cada mudança de estado; não edite.
   - [ ] Os dois componentes ficam sem valor solto, e o retrato registra as assinaturas novas e o mapa cita o Card na lista dos componentes com slot (RF-21, RNF-05).
 - **Rótulos:** SPEC-009, padrao
 - **Estimativa:** padrao
-- **Bloqueada por:** TASK-05
+- **Bloqueada por:** TASK-05, TASK-14

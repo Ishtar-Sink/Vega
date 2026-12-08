@@ -2,7 +2,7 @@
 
 **Em uma frase**
 
-No Figma, o Card ganha um slot de conteúdo livre com o `SlotPlaceholder` da TASK-05, e o Autocomplete ganha o eixo `multiple` com os valores escolhidos em pílulas, sem mudar o código.
+No Figma, o Card ganha um slot de conteúdo livre com o `SlotPlaceholder` criado pela TASK-14, e o Autocomplete ganha o eixo `multiple` com os valores escolhidos em pílulas, sem mudar o código.
 
 **Como funciona**
 
@@ -10,7 +10,7 @@ O código já aceita os dois formatos: o `Card` desenha qualquer `children`, e o
 
 No Card, cada uma das 7 variantes de tom ganha, depois do texto, uma instância do `SlotPlaceholder` ligada à propriedade de troca `content` e à booleana `slot`; a booleana nova `showText` esconde o texto quando o slot é usado. No Autocomplete, as 5 variantes de estado viram `multiple=false`, e cópias delas com `multiple=true` ganham as pílulas `Backend` e `Frontend`, no desenho de `.pill` e `.remove`.
 
-A conferência usa o script de leitura da TASK-05: no Card, a instância de teste recebe no slot um componente temporário com ID, título, `Badge` e `ProgressBar`, mede se ele fica dentro da borda e apaga tudo; no Autocomplete, liga `multiple` e conta as pílulas. O retrato recebe as assinaturas novas.
+A conferência usa o script de leitura do roteiro da TASK-05 (`vostok/work/tasks/SPEC-009/figma/roteiro/TASK-05.md`, passo 10): no Card, a instância de teste recebe no slot um componente temporário com ID, título, `Badge` e `ProgressBar`, mede se ele fica dentro da borda e apaga tudo; no Autocomplete, liga `multiple` e conta as pílulas. O retrato recebe as assinaturas novas.
 
 **O que muda**
 
@@ -40,4 +40,4 @@ A conferência usa o script de leitura da TASK-05: no Card, a instância de test
 
 **Referências**
 
-RF-19, RF-20, RF-21; CT-19, CT-20; RNF-05. Depende da TASK-05 (`SlotPlaceholder`, script de leitura e parágrafo "Componentes com slot"). Arquivos em comum com a onda 2: `docs/figma.md` e `docs/figma-retrato.json` são alterados também pela TASK-14, que acrescenta `PageHeader` e `Topbar` à mesma lista e troca outras entradas do retrato; as duas rodam em sequência, e o comando do passo 6 junta os nomes sem apagar os da outra.
+RF-19, RF-20, RF-21; CT-19, CT-20; RNF-05. Depende da TASK-14, que cria no lote o `SlotPlaceholder` e o parágrafo "Componentes com slot"; o script de leitura e o comando do retrato vêm do roteiro da TASK-05. Arquivos em comum com a onda 2: `docs/figma.md` e `docs/figma-retrato.json` são alterados também pela TASK-14, que acrescenta `PageHeader` e `Topbar` à mesma lista e troca outras entradas do retrato; as duas rodam em sequência, e o comando do passo 6 junta os nomes sem apagar os da outra.

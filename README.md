@@ -13,26 +13,28 @@ A Vega nasce da extração do `@atria/ui` e do `@atria/theme`, a biblioteca e o 
 - **Contraste verificado.** A Vega traz as verificações de contraste que o tema padrão usa (AA para texto), para que um tema próprio passe pelas mesmas regras nos testes da aplicação.
 - **Troca em tempo de execução.** A camada de marca pode ser sobrescrita sem rebuild, o que permite o white label por instância nos produtos que o oferecem.
 - **Paleta de gráficos.** Oito cores categóricas nos dois temas, a escura ainda provisória. Ela é opcional num tema próprio e, para trocá-la, basta sobrescrever as variáveis `--chart-*`, sem rebuild.
+- **Fonte mono.** A variável `--font-mono` e o token `fonts.mono` usam a pilha mono do sistema (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`), para identificadores e códigos, sem arquivo de fonte no pacote.
 
 ## Componentes
 
 | Grupo | Componentes e funções |
 |---|---|
-| Ações | `Button` (com `size` e `block` desde a 0.2.0), `IconButton`, `MenuButton` |
+| Ações | `Button` (com `size` e `block` desde a 0.2.0 e `variant="danger"` e `icon` desde a 0.5.0), `IconButton`, `MenuButton` |
 | Campos | `TextField`, `SelectField`, `Checkbox`, `SegmentedField`, `Autocomplete`, `TagField`, `ColorField`, `ColorPicker`, `DEFAULT_COLOR_FIELD_LABELS`, `hexToRgb`, `rgbToHex`, `hslToRgb`, `rgbToHsl`; na 0.2.0, `Switch`, `RadioGroup`, `TextAreaField` |
 | Data e hora | `Calendar`, `DateField`, `TimeField`, `DateTimeField`, `PeriodField`, `parseTime`, `maskTime`, `resolvePeriod` |
 | Dinheiro | `MoneyField`, `maskMoneyInput`, `parseMoneyInput`, `formatCents` |
-| Estrutura | `Card`, `PageHeader`, `Toolbar`, `Tabs`, `ViewSwitcher`, `FormGrid`, `FormActions`; na 0.2.0, `CardLink`, `CardButton`, `FocusHeader`, `Disclosure`, `Accordion` |
+| Estrutura | `Card`, `PageHeader`, `Toolbar`, `Tabs` (com `variant="pill"` e `count` desde a 0.5.0), `ViewSwitcher`, `FormGrid`, `FormActions`; na 0.2.0, `CardLink`, `CardButton`, `FocusHeader`, `Disclosure`, `Accordion` |
 | Diálogos e avisos | `Dialog`, `ConfirmDialog`, `Toast`, `ToastRegion`; na 0.2.0, `BottomSheet`, `Callout` |
-| Estados | `EmptyState`, `LoadingState`, `Skeleton`, `ErrorState`, `ProgressBar` (com `valueText` e `indeterminate` desde a 0.2.0) |
+| Estados | `EmptyState`, `LoadingState`, `Skeleton`, `ErrorState`, `ProgressBar` (com `valueText` e `indeterminate` desde a 0.2.0 e `tone` e `size="compact"` desde a 0.5.0) |
 | Marca e itens | `BrandLogo`, `Badge`, `ItemSwatch`, `ListIcon`, `GridIcon`, `ShelfIcon`, `TableIcon`, `DayIcon`, `TimelineIcon` |
-| Ícones de interface | Os 36 da seção [Ícones](#ícones), na 0.2.0 |
-| Navegação | `AppShell`, `Sidebar`, `BottomNav`, `Topbar`, na 0.2.0 |
+| Ícones de interface | Os 38 da seção [Ícones](#ícones), na 0.2.0; `FileIcon` e `KanbanIcon` na 0.5.0 |
+| Navegação | `AppShell`, `Sidebar` (com `children` desde a 0.5.0), `BottomNav`, `Topbar`, na 0.2.0 |
 | Conteúdo | `Prose`, na 0.2.0, pela entrada `@ishtar-sink/vega/prose` |
 | Tempo e conexão | `Timer`, `Countdown`, `ConnectionStatus`, `formatDuration`, `daysBetween`, na 0.3.0 |
-| Gráficos | `BarChart`, `LineChart`, `DonutChart`, `ScatterChart`, `Heatmap`, `StatCard`, `Sparkline`, `ChartLegend`, `ChartTooltip`, `ChartFrame`, `checkChartPalette`, `CHART_TOKENS`, na 0.4.0 |
+| Gráficos | `BarChart`, `LineChart`, `DonutChart`, `ScatterChart`, `Heatmap`, `StatCard` (com `highlight` desde a 0.5.0), `Sparkline`, `ChartLegend`, `ChartTooltip`, `ChartFrame`, `checkChartPalette`, `CHART_TOKENS`, na 0.4.0 |
+| Dados e quadro | `DataTable`, `DescriptionList`, `BoardColumn`, `BoardCard`, `CountStrip`, `PagerNav`, na 0.5.0 |
 
-Os grupos Ações, Campos, Data e hora, Dinheiro, Estrutura, Diálogos e avisos, Estados e Marca e itens entraram na 0.1.0; o que a tabela marca com 0.2.0, e os grupos Ícones de interface, Navegação e Conteúdo, entraram na 0.2.0; o grupo Tempo e conexão entrou na 0.3.0; o grupo Gráficos entrou na 0.4.0.
+Os grupos Ações, Campos, Data e hora, Dinheiro, Estrutura, Diálogos e avisos, Estados e Marca e itens entraram na 0.1.0; o que a tabela marca com 0.2.0, e os grupos Ícones de interface, Navegação e Conteúdo, entraram na 0.2.0; o grupo Tempo e conexão entrou na 0.3.0; o grupo Gráficos entrou na 0.4.0; o grupo Dados e quadro entrou na 0.5.0.
 
 ## Princípios
 
@@ -77,7 +79,7 @@ export function Exemplo() {
 
 ## Ícones
 
-Os 36 ícones de interface vêm do [Lucide](https://lucide.dev), pelo pacote `lucide-react` (licença ISC), com os nomes da Vega: `HomeIcon`, `BookOpenIcon`, `LayersIcon`, `TimerIcon`, `UsersIcon`, `MenuIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronDownIcon`, `ArrowLeftIcon`, `CloseIcon`, `PlusIcon`, `MinusIcon`, `DownloadIcon`, `UploadIcon`, `FlagIcon`, `RefreshIcon`, `EyeIcon`, `CheckIcon`, `CircleCheckIcon`, `InfoIcon`, `AlertTriangleIcon`, `CircleAlertIcon`, `WifiOffIcon`, `CloudCheckIcon`, `UserIcon`, `SettingsIcon`, `LogOutIcon`, `SunIcon`, `MoonIcon`, `LightbulbIcon`, `ClockIcon`, `CalendarIcon`, `PencilIcon`, `SearchIcon` e `TrashIcon`.
+Os 38 ícones de interface vêm do [Lucide](https://lucide.dev), pelo pacote `lucide-react` (licença ISC), com os nomes da Vega: `HomeIcon`, `BookOpenIcon`, `LayersIcon`, `TimerIcon`, `UsersIcon`, `MenuIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronDownIcon`, `ArrowLeftIcon`, `CloseIcon`, `PlusIcon`, `MinusIcon`, `DownloadIcon`, `UploadIcon`, `FlagIcon`, `RefreshIcon`, `EyeIcon`, `CheckIcon`, `CircleCheckIcon`, `InfoIcon`, `AlertTriangleIcon`, `CircleAlertIcon`, `WifiOffIcon`, `CloudCheckIcon`, `UserIcon`, `SettingsIcon`, `LogOutIcon`, `SunIcon`, `MoonIcon`, `LightbulbIcon`, `ClockIcon`, `CalendarIcon`, `PencilIcon`, `SearchIcon`, `TrashIcon`, `FileIcon` e `KanbanIcon`.
 
 Os ícones são sempre decorativos (`aria-hidden`), usam a cor do texto (`currentColor`) e têm tamanho 16, 20 ou 24, com 20 por padrão. O nome acessível fica no elemento que contém o ícone.
 
@@ -228,6 +230,69 @@ it('a paleta de gráficos do tema próprio passa na checagem', () => {
   expect(checkChartPalette(meuTema)).toEqual([]);
 });
 ```
+
+## Dados e quadro
+
+Componentes para listas, tabelas e quadros de qualquer produto. Todos os textos vêm por props, com padrão em pt-br, e o tom do `BoardColumn` vem sempre acompanhado do título, nunca sozinho como cor.
+
+```tsx
+import {
+  BoardCard,
+  BoardColumn,
+  CountStrip,
+  DataTable,
+  DescriptionList,
+  PagerNav,
+} from '@ishtar-sink/vega';
+
+interface Tarefa {
+  id: string;
+  titulo: string;
+  estado: string;
+}
+
+export function Painel({ tarefas }: { tarefas: readonly Tarefa[] }) {
+  return (
+    <>
+      <CountStrip
+        label="Tarefas por estado"
+        items={[
+          { id: 'abertas', label: 'Abertas', count: tarefas.length },
+          { id: 'feitas', label: 'Feitas', count: 0 },
+        ]}
+      />
+      <DataTable
+        caption="Tarefas"
+        columns={[
+          { id: 'titulo', header: 'Título', cell: (t) => t.titulo },
+          { id: 'estado', header: 'Estado', cell: (t) => t.estado, align: 'end' },
+        ]}
+        rows={tarefas}
+        rowKey={(t) => t.id}
+        rowHref={(t) => `/tarefas/${t.id}`}
+        empty="Nenhuma tarefa."
+      />
+      <BoardColumn title="Em andamento" tone="info" count={1}>
+        <BoardCard
+          eyebrow="TASK-01"
+          title="Montar o painel"
+          facts={['2 arquivos', '3 testes']}
+          href="/tarefas/TASK-01"
+        />
+      </BoardColumn>
+      <DescriptionList
+        items={[
+          { label: 'Responsável', value: 'Desenvolvedor' },
+          { label: 'Estado', value: 'Em andamento' },
+        ]}
+      />
+      <PagerNav next={{ label: 'Próxima tarefa', href: '/tarefas/TASK-02' }} />
+    </>
+  );
+}
+```
+
+Na `DataTable`, o link da linha fica na primeira coluna, que não pode ter elemento interativo; um botão nas outras células não navega.
 
 ## Tema próprio
 

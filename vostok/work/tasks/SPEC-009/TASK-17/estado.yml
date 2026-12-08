@@ -6,7 +6,7 @@ profile: padrao
 persona: ui-ux-designer
 depends_on: [TASK-01, TASK-02, TASK-03, TASK-04, TASK-05, TASK-06, TASK-07, TASK-08, TASK-09, TASK-10, TASK-11, TASK-12, TASK-13, TASK-14, TASK-15]
 closes_after: []
-wave: 3
+wave: 4
 covers: [RF-21, RF-22, CT-21, CT-22]
 type: tarefa
 labels: [SPEC-009, padrao]
@@ -25,4 +25,4 @@ waiting_reason: null
 execution_hash: 806d98fe542a93176ee5289d3e149faade83bc8d260309c4a82a5f819801fe4f
 verification_hash: 31f6dabcddb5d397bde5e29ed255c803efb834c53ebe53447d72c5f62666380a
 criteria_hash: fe11cc8f1628b9c375d94d162d1967179cb13db89cea95cf0f175b33c4d392bd
-state_hash: fda78721c19028021ef78f09c4a965161b8484ccc2aabf30c99e27e873615890
+state_hash: 1d12a6b9a03ad5f632398064430c62759941286096393e71ef4923b25f063172

@@ -4,25 +4,27 @@ title: "Cartão e seleção múltipla no Figma"
 description: "O Card do Figma ganha o slot de conteúdo e o Autocomplete ganha a variante de seleção múltipla, reutilizando o espaço reservado da TASK-05 no slot do Card."
 profile: padrao
 persona: ui-ux-designer
-depends_on: [TASK-05]
+depends_on: [TASK-05, TASK-14]
 closes_after: []
-wave: 2
+wave: 3
 covers: [RF-19, RF-20, CT-19, CT-20]
 type: tarefa
 labels: [SPEC-009, padrao]
-status: pending
-content_hash: 01ebf8b7f43431f60a91c56ce55b7dcfc55b0a2678a1d526581d57cb8d124ae0
-adjustments: 0
-adjusted_at: null
-approved_at: null
-approved_hash: null
+status: approved
+content_hash: 79bf2f024b27c53363d724bad73f47e03af566a5700d489825eca16ced42b532
+adjustments: 2
+adjusted_at: 2026-12-08T21:09:20Z
+approved_at: 2026-12-08T21:09:43Z
+approved_hash: 79bf2f024b27c53363d724bad73f47e03af566a5700d489825eca16ced42b532
 attempts: 0
 tests_result: null
 regression_result: null
 evidence_result: null
 waiting_on: []
 waiting_reason: null
-execution_hash: 94cb30d179d00ab7bc3299c0e316093c40ce660fdb7ced86e3b95c1d3b94f9f4
+execution_hash: 31b6a34d01ca0b4a58fc3f2a91a818e42f4361d3db23eb0ccfa1740fc35d342f
 verification_hash: 71152f1a09904896535a104d17a870488c541193ab19c5b3c106b7485e2ef350
 criteria_hash: 65fff4ed4ce852a114ee669a6b5504191ab206cce6c8d800c4208486192e2967
-state_hash: 20cbee3381cb60ae7db98afae3d9a4e959f28f2d869940b80f4c97cd44644aa8
+state_hash: 8c702132ad91ca37241851d857d72777b4ee0070547225f92b47112971ee22a8
+updated_at: 2026-12-08T21:09:20Z
+structure_hash: e06e613909575f3296bb542c8146bbf9c6b37be7bdc7984bb9a3e391d371123b

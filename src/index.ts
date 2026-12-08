@@ -74,51 +74,7 @@ export { Badge } from './badge/badge';
 export type { BadgeProps, BadgeTone } from './badge/badge';
 export { ItemSwatch } from './item-swatch/item-swatch';
 export type { ItemSwatchProps } from './item-swatch/item-swatch';
-export {
-  ListIcon,
-  GridIcon,
-  ShelfIcon,
-  TableIcon,
-  DayIcon,
-  TimelineIcon,
-  HomeIcon,
-  BookOpenIcon,
-  LayersIcon,
-  TimerIcon,
-  UsersIcon,
-  MenuIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronDownIcon,
-  ArrowLeftIcon,
-  CloseIcon,
-  PlusIcon,
-  MinusIcon,
-  DownloadIcon,
-  UploadIcon,
-  FlagIcon,
-  RefreshIcon,
-  EyeIcon,
-  CheckIcon,
-  CircleCheckIcon,
-  InfoIcon,
-  AlertTriangleIcon,
-  CircleAlertIcon,
-  WifiOffIcon,
-  CloudCheckIcon,
-  UserIcon,
-  SettingsIcon,
-  LogOutIcon,
-  SunIcon,
-  MoonIcon,
-  LightbulbIcon,
-  ClockIcon,
-  CalendarIcon,
-  PencilIcon,
-  SearchIcon,
-  TrashIcon,
-} from './icons';
-export type { ViewIconProps, IconProps } from './icons';
+export * from './icons';
 export { Switch } from './switch/switch';
 export type { SwitchProps } from './switch/switch.types';
 export { RadioGroup } from './radio-group/radio-group';
@@ -186,4 +142,23 @@ export { ChartTooltip } from './chart-tooltip/chart-tooltip';
 export type { ChartTooltipProps } from './chart-tooltip/chart-tooltip.types';
 export { ChartFrame } from './chart-frame/chart-frame';
 export type { ChartFrameProps } from './chart-frame/chart-frame.types';
+export { DataTable } from './data-table/data-table';
+export type { DataTableProps, DataTableColumn } from './data-table/data-table.types';
+export { DescriptionList } from './description-list/description-list';
+export type {
+  DescriptionListProps,
+  DescriptionListItem,
+} from './description-list/description-list.types';
+export { BoardColumn } from './board-column/board-column';
+export type {
+  BoardColumnProps,
+  BoardColumnLabels,
+  BoardColumnTone,
+} from './board-column/board-column.types';
+export { BoardCard } from './board-card/board-card';
+export type { BoardCardProps } from './board-card/board-card.types';
+export { CountStrip } from './count-strip/count-strip';
+export type { CountStripProps, CountStripItem } from './count-strip/count-strip.types';
+export { PagerNav } from './pager-nav/pager-nav';
+export type { PagerNavProps, PagerNavLink, PagerNavLabels } from './pager-nav/pager-nav.types';
 export * from './theme';

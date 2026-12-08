@@ -42,3 +42,19 @@ Depois vêm o `package.json` em 0.5.0, a entrada do CHANGELOG e o README, com a 
 **Referências**
 
 RF-23, RF-24, CT-23, CT-24, RNF-03, RN-01 a RN-04, CA-06; decisões 3, 6 e 7 da spec. Na onda 2, a TASK-16 não divide arquivos com a TASK-14 e a TASK-15, que só mexem em `docs/figma.md`, `docs/figma-retrato.json` e no Figma; ela lê os `src/` alterados pelas TASK-01 a TASK-13 da onda 1.
+
+**O que foi feito**
+
+- `src/index.ts`: o bloco dos ícones virou `export * from './icons'` e os seis componentes entraram com um `export` e um `export type` cada (`DataTable` com `DataTableProps` e `DataTableColumn`). O índice ficou com menos de 200 linhas (`wc -l` conferido na evidência `exportacoes.txt`).
+- `src/index.test.ts`: `RUNTIME_EXPORTS` e `PublicTypes` ganharam os 8 valores e os 7 tipos novos, e o teste `não exporta os internos dos componentes da 0.5.0` lê os `*.utils.ts`, `*.constants.ts` e `use-*.ts` das seis pastas (4 nomes internos conferidos, 0 vazados). 153 testes passam no arquivo.
+- `package.json`: `version` 0.5.0, `dependencies` iguais às da tag `v0.4.0` (`dependencias.txt`).
+- `CHANGELOG.md`: entrada `[0.5.0]` com os quatro grupos, 24 de 24 itens conferidos e as variantes `danger`, `compact` e `pill`.
+- `README.md`: fonte mono em Temas, variantes na tabela, grupo e seção Dados e quadro, 38 ícones; nenhum nome importado ausente do `dist`.
+
+**Verificação**
+
+Testes reaproveitados da rodada de 2026-12-08T21:10:03Z. Suíte completa: 100 arquivos e 1250 testes passando, Prettier sem arquivo listado. Regressão: 4 comandos iguais, 1 com acréscimo de 9 linhas (os testes novos do índice) e 4 mudanças esperadas. `dist/index.d.ts` traz os 7 tipos novos.
+
+**Pontos de atenção**
+
+As decisões D-01 a D-06 acima valem como entregues. O Figma não faz parte desta tarefa (vai no lote da TASK-14).

@@ -1,3 +1,6 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
 import * as vega from './index';
 import type {
   ButtonProps,
@@ -98,6 +101,19 @@ import type {
   ChartFrameProps,
   ChartSeries,
   ChartLabels,
+  DataTableProps,
+  DataTableColumn,
+  DescriptionListProps,
+  DescriptionListItem,
+  BoardColumnProps,
+  BoardColumnLabels,
+  BoardColumnTone,
+  BoardCardProps,
+  CountStripProps,
+  CountStripItem,
+  PagerNavProps,
+  PagerNavLink,
+  PagerNavLabels,
   Theme,
   ThemeName,
   ThemeTokens,
@@ -198,6 +214,8 @@ const RUNTIME_EXPORTS = [
   'PencilIcon',
   'SearchIcon',
   'TrashIcon',
+  'FileIcon',
+  'KanbanIcon',
   'Switch',
   'RadioGroup',
   'TextAreaField',
@@ -227,6 +245,12 @@ const RUNTIME_EXPORTS = [
   'ChartLegend',
   'ChartTooltip',
   'ChartFrame',
+  'DataTable',
+  'DescriptionList',
+  'BoardColumn',
+  'BoardCard',
+  'CountStrip',
+  'PagerNav',
   'light',
   'dark',
   'radii',
@@ -349,6 +373,19 @@ type PublicTypes = [
   ChartFrameProps<{ day: string }, 'a'>,
   ChartSeries,
   ChartLabels,
+  DataTableProps<{ id: string }>,
+  DataTableColumn<{ id: string }>,
+  DescriptionListProps,
+  DescriptionListItem,
+  BoardColumnProps,
+  BoardColumnLabels,
+  BoardColumnTone,
+  BoardCardProps,
+  CountStripProps,
+  CountStripItem,
+  PagerNavProps,
+  PagerNavLink,
+  PagerNavLabels,
   Theme,
   ThemeName,
   ThemeTokens,
@@ -375,6 +412,30 @@ describe('índice público', () => {
 
   it('não exporta o Prose, que tem entrada própria', () => {
     expect(vega).not.toHaveProperty('Prose');
+  });
+
+  it('não exporta os internos dos componentes da 0.5.0', () => {
+    const pastas = [
+      'data-table',
+      'description-list',
+      'board-column',
+      'board-card',
+      'count-strip',
+      'pager-nav',
+    ];
+    const internos = pastas.flatMap((pasta) =>
+      readdirSync(join(import.meta.dirname, pasta))
+        .filter((arquivo) => /\.(utils|constants)\.ts$|^use-.*\.ts$/.test(arquivo))
+        .flatMap((arquivo) =>
+          [
+            ...readFileSync(join(import.meta.dirname, pasta, arquivo), 'utf8').matchAll(
+              /export (?:function|const) (\w+)/g,
+            ),
+          ].map((m) => m[1] ?? ''),
+        ),
+    );
+    expect(internos.length).toBeGreaterThan(0);
+    for (const nome of internos) expect(vega).not.toHaveProperty(nome);
   });
 
   it('não exporta os internos dos gráficos', () => {

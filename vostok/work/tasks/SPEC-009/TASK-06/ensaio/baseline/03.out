@@ -1,2 +1,0 @@
-$ pnpm exec eslint src/theme --max-warnings 0
-exit: 0

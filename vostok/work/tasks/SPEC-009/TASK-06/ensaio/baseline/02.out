@@ -1,2 +1,0 @@
-$ pnpm exec tsc --noEmit --pretty false 2>&1 | grep -E '^src/theme/' | sort
-exit: 0

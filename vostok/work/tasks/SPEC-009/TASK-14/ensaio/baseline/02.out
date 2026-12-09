@@ -1,4 +1,0 @@
-$ pnpm exec prettier --check docs/figma-retrato.json docs/figma.md
-exit: 0
-Checking formatting...
-All matched files use Prettier code style!

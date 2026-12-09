@@ -1,3 +1,0 @@
-$ grep -cE '^\| (FileIcon|KanbanIcon) \|' docs/figma.md
-exit: 1
-0

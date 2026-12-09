@@ -1,3 +1,0 @@
-$ wc -l < src/index.ts
-exit: 0
-189

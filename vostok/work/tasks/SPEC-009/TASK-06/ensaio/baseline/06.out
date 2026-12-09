@@ -1,4 +1,0 @@
-$ grep -nE -- '--font-(display|body|mono):' src/theme/tokens.css
-exit: 0
-127:  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-128:  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;

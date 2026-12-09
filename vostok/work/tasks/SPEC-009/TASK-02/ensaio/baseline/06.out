@@ -1,3 +1,0 @@
-$ node -e 'const c = require("./docs/figma-retrato.json").componentes.find((x) => x.nome === "ProgressBar"); console.log(c.nome, c.no, c.variantes, c.assinatura)'
-exit: 0
-ProgressBar 32:213 1 767b964e

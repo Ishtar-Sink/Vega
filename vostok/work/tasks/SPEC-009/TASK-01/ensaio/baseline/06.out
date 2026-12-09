@@ -1,3 +1,0 @@
-$ node -e 'const c = require("./docs/figma-retrato.json").componentes.find((x) => x.nome === "Button"); console.log(c.nome, c.no, c.variantes, c.assinatura)'
-exit: 0
-Button 15:133 50 29c5cc52

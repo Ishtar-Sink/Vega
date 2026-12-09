@@ -1,3 +1,0 @@
-$ grep -E '^\| Button \|' docs/figma.md
-exit: 0
-| Button | 1 | 15:133 | em dia |

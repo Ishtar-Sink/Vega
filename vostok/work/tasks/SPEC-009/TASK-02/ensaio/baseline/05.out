@@ -1,3 +1,0 @@
-$ grep -E '^\| ProgressBar \|' docs/figma.md
-exit: 0
-| ProgressBar | 3 | 32:213 | em dia |

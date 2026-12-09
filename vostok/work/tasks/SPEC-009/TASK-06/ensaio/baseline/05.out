@@ -1,5 +1,0 @@
-$ grep -E '^## ' docs/figma.md
-exit: 0
-## Componentes
-## Do Figma para o código
-## Tema escuro

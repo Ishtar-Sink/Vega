@@ -16,3 +16,4 @@
 | 12 | 2026-12-08T21:03:44Z | approve-task | Aprovar a TASK-16 (exportações, README e versão 0.5.0) e seguir a condução depois do freio | C1,C2,C3,C4,C5,C6 | Resposta do usuário ao freio: 'Seguir a condução (Recommended)' |
 | 13 | 2026-12-08T21:09:43Z | approve-task | Aprovar a TASK-14 (lote único do Figma) e a TASK-15, com os 4 achados do revisor aplicados | C1,C2,C3,C4,C5,C6 | Pedido do usuário: 'coloca em uma task unica no final'; decisão 10 de work/decisoes/SPEC-009.md |
 | 14 | 2026-12-08T21:11:50Z | approve-commit | Commitar a TASK-16 (exportações e versão 0.5.0) e os ajustes das TASK-14 e TASK-15 | C1,C2,C3,C4,C5,C6 | agent/boundaries-01 (aval da SPEC-009 até implemented) |
+| 15 | 2026-12-08T21:41:01Z | execute-task | Executar a TASK-14 (lote do Figma) agora, depois do freio | C1,C2,C3,C4,C5,C6 | Resposta do usuário: 'Tentar o lote agora' |

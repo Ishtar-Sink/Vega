@@ -3,7 +3,7 @@
 Arquivo gerado pelo vostok a cada mudança de estado; não edite.
 
 - **Spec:** SPEC-009
-- **Status:** approved
+- **Status:** cancelled
 - **Onda:** 2
 - **Dependências:** TASK-05
 

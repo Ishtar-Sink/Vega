@@ -2,6 +2,10 @@
 
 | # | Data | Etapa | Resultado | Detalhe |
 |---|---|---|---|---|
+| 1 | 2026-12-08 | início | queued | aprovada em 2026-12-08T21:09:43Z; modelo: sonnet |
+| 2 | 2026-12-08 | baseline | coletado | 3 comando(s); códigos de saída: 0, 0, 0; 3 comando(s) do ensaio |
+| 3 | 2026-12-08 | começo | in_progress | saiu da fila |
+| 4 | 2026-12-09T11:21:11Z | cancelamento | cancelled | Limite de chamadas do conector do Figma (plano Starter) esgotado e sem previsão de voltar este mês; o Figma da 0.5.0 fica para uma spec nova. |
 
 ## Histórico de ajustes
 

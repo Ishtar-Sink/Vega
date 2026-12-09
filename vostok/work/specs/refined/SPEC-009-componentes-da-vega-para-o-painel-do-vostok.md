@@ -1,10 +1,10 @@
 ---
 id: SPEC-009
 title: "Componentes da Vega para o painel do Vostok"
-status: planned
+status: implemented
 author: "Victor Batalha"
 created_at: 2026-12-06T23:28:14Z
-updated_at: 2026-12-08T20:17:44Z
+updated_at: 2026-12-09T11:21:11Z
 tags: []
 type: feature
 source: "draft/SPEC-009-componentes-da-vega-para-o-painel-do-vostok.md"
@@ -15,7 +15,7 @@ content_hash: 543fc382196d6e0079e449728cba6ee740a219faf5def8218fa0102be5608dff
 approved_disk: [src/button/button.tsx=existe, src/button/button.module.css=existe, src/button/button.test.tsx=existe, src/progress-bar/progress-bar.tsx=existe, src/progress-bar/progress-bar.module.css=existe, src/progress-bar/progress-bar.test.tsx=existe, src/stat-card/stat-card.tsx=existe, src/stat-card/stat-card.types.ts=existe, src/stat-card/stat-card.module.css=existe, src/stat-card/stat-card.test.tsx=existe, src/app-shell/sidebar.tsx=existe, src/app-shell/sidebar.types.ts=existe, src/app-shell/sidebar.module.css=existe, src/app-shell/sidebar.test.tsx=existe, src/tabs/tabs.tsx=existe, src/tabs/tabs.module.css=existe, src/tabs/tabs.test.tsx=existe, src/data-table=ausente, src/description-list=ausente, src/board-column=ausente, src/board-card=ausente, src/count-strip=ausente, src/pager-nav=ausente, src/theme/tokens.ts=existe, src/theme/tokens.css=existe, src/theme/tokens.test.ts=existe, src/icons/interface-icons.tsx=existe, src/icons/interface-icons.test.tsx=existe, src/icons/index.ts=existe, src/index.ts=existe, src/index.test.ts=existe, README.md=existe, CHANGELOG.md=existe, package.json=existe, docs/figma.md=existe, docs/figma-retrato.json=existe]
 approved_at: 2026-12-08T19:50:32Z
 approved_hash: 543fc382196d6e0079e449728cba6ee740a219faf5def8218fa0102be5608dff
-status_history: 2026-12-08T19:50:32Z approved; 2026-12-08T20:17:44Z planned
+status_history: 2026-12-08T19:50:32Z approved; 2026-12-08T20:17:44Z planned; 2026-12-09T11:21:11Z implemented
 autonomy:
   desde: approved
   ate: implemented

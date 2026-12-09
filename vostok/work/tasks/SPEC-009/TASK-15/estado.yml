@@ -10,7 +10,7 @@ wave: 3
 covers: [RF-19, RF-20, CT-19, CT-20]
 type: tarefa
 labels: [SPEC-009, padrao]
-status: approved
+status: cancelled
 content_hash: 79bf2f024b27c53363d724bad73f47e03af566a5700d489825eca16ced42b532
 adjustments: 2
 adjusted_at: 2026-12-08T21:09:20Z
@@ -25,6 +25,8 @@ waiting_reason: null
 execution_hash: 31b6a34d01ca0b4a58fc3f2a91a818e42f4361d3db23eb0ccfa1740fc35d342f
 verification_hash: 71152f1a09904896535a104d17a870488c541193ab19c5b3c106b7485e2ef350
 criteria_hash: 65fff4ed4ce852a114ee669a6b5504191ab206cce6c8d800c4208486192e2967
-state_hash: 8c702132ad91ca37241851d857d72777b4ee0070547225f92b47112971ee22a8
+state_hash: 746354c87e15f39442225dccc78550781681d306484124fcd55417eeeff58d62
 updated_at: 2026-12-08T21:09:20Z
 structure_hash: e06e613909575f3296bb542c8146bbf9c6b37be7bdc7984bb9a3e391d371123b
+cancelled_at: 2026-12-09T11:21:11Z
+cancel_reason: "Limite de chamadas do conector do Figma (plano Starter) esgotado e sem previsão de voltar este mês; o Figma da 0.5.0 fica para uma spec nova."

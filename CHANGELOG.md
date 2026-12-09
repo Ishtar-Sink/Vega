@@ -4,7 +4,7 @@ Este arquivo segue o [versionamento semântico](https://semver.org/lang/pt-BR/):
 
 ## [0.5.0] - 2026-12-08
 
-Componentes e variantes pedidos pelo painel do Vostok, genéricos para qualquer produto do ecossistema. A versão não traz dependência nova e é compatível com a 0.4.0: toda prop nova é opcional e o padrão mantém o desenho, então nenhum componente existente muda sem que o produto peça.
+Componentes e variantes pedidos pelo painel do Vostok, genéricos para qualquer produto do ecossistema. A versão não traz dependência nova e é compatível com a 0.4.0: toda prop nova é opcional e o padrão mantém o desenho, então nenhum componente existente muda sem que o produto peça. Os componentes, as variantes e o estilo de texto mono desta versão ainda não estão na biblioteca do Figma e ficam para uma versão seguinte.
 
 ### Adicionado
 
@@ -24,7 +24,6 @@ Componentes e variantes pedidos pelo painel do Vostok, genéricos para qualquer 
   - `Tabs` com `variant="pill"` e `count` em `TabItem`.
   - `Sidebar` com `children` entre os itens e o rodapé.
 - **Tipos públicos:** `DataTableProps`, `DataTableColumn`, `DescriptionListProps`, `DescriptionListItem`, `BoardColumnProps`, `BoardColumnLabels`, `BoardColumnTone`, `BoardCardProps`, `CountStripProps`, `CountStripItem`, `PagerNavProps`, `PagerNavLink` e `PagerNavLabels`, para tipar o que o produto passa a cada componente.
-- **Figma:** os slots e as propriedades novas de Sidebar, Topbar, PageHeader, Tabs e Card, a variante múltipla do Autocomplete e o estilo de texto `mono/sm`, para que o desenho acompanhe o código.
 
 ### Alterado
 

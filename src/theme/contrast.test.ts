@@ -42,12 +42,14 @@ describe('contrast requirements', () => {
     expect(checkThemeContrast(ishtarSinkTheme)).toEqual([]);
   });
 
-  it('textFaint stays below 4.5:1 in the default theme, so it is decorative only', () => {
-    for (const tokens of [light, dark]) {
-      expect(contrastRatio(tokens.textFaint, tokens.bg)).toBeLessThan(4.5);
-      expect(contrastRatio(tokens.textFaint, tokens.surface)).toBeLessThan(4.5);
-    }
-  });
+  it.each(['light', 'dark'] as const)(
+    '%s: borderStrong contrasts 3:1 with bg and surface',
+    (theme) => {
+      const tokens = themes[theme];
+      expect(contrastRatio(tokens.borderStrong, tokens.bg)).toBeGreaterThanOrEqual(3);
+      expect(contrastRatio(tokens.borderStrong, tokens.surface)).toBeGreaterThanOrEqual(3);
+    },
+  );
 
   it('points the violation of a low-contrast brand in a custom theme', () => {
     const violations = checkThemeContrast(

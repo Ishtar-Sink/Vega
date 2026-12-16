@@ -122,6 +122,65 @@ import type {
   ChartToken,
   ChartPaletteViolation,
   ChartVision,
+  AsideMode,
+  SegmentedTone,
+  DataTableGroups,
+  DataTableSort,
+  KbdProps,
+  PopoverProps,
+  PopoverPlacement,
+  TooltipProps,
+  CopyButtonProps,
+  CopyButtonLabels,
+  CheckListProps,
+  CheckItem,
+  CheckTone,
+  BreadcrumbsProps,
+  BreadcrumbItem,
+  BreadcrumbsLabels,
+  RenderBreadcrumbLink,
+  TimelineProps,
+  TimelineItem,
+  TimelineTone,
+  SegmentedProgressProps,
+  ProgressSegment,
+  SegmentTone,
+  AttachmentListProps,
+  AttachmentItem,
+  AttachmentKind,
+  AttachmentListLabels,
+  FileDropProps,
+  FileDropLabels,
+  ShortcutLegendProps,
+  ShortcutItem,
+  CodeBlockProps,
+  CodeCompareProps,
+  CodeCompareSide,
+  ReviewChecklistProps,
+  ReviewItem,
+  ReviewLabels,
+  ReviewValue,
+  StepListProps,
+  StepGroup,
+  StepItem,
+  StepState,
+  TreeViewProps,
+  TreeNode,
+  RenderTreeLink,
+  NumberFieldProps,
+  NumberFieldLabels,
+  MultiSelectProps,
+  MultiSelectOption,
+  MultiSelectShortcut,
+  ConfirmPopoverProps,
+  ConfirmPopoverLabels,
+  ConfirmPopoverTone,
+  SplitDialogProps,
+  SplitDialogPane,
+  ImageViewerProps,
+  ImageViewerLabels,
+  VideoPlayerProps,
+  VideoPlayerLabels,
 } from './index';
 
 const RUNTIME_EXPORTS = [
@@ -251,6 +310,28 @@ const RUNTIME_EXPORTS = [
   'BoardCard',
   'CountStrip',
   'PagerNav',
+  'AttachmentList',
+  'Breadcrumbs',
+  'CheckList',
+  'CodeBlock',
+  'CodeCompare',
+  'ConfirmPopover',
+  'CopyButton',
+  'FileDrop',
+  'ImageViewer',
+  'Kbd',
+  'MultiSelect',
+  'NumberField',
+  'Popover',
+  'ReviewChecklist',
+  'SegmentedProgress',
+  'ShortcutLegend',
+  'SplitDialog',
+  'StepList',
+  'Timeline',
+  'Tooltip',
+  'TreeView',
+  'VideoPlayer',
   'light',
   'dark',
   'radii',
@@ -260,6 +341,7 @@ const RUNTIME_EXPORTS = [
   'fontWeights',
   'lineHeights',
   'zIndices',
+  'sizes',
   'motion',
   'gradients',
   'fonts',
@@ -394,7 +476,106 @@ type PublicTypes = [
   ChartToken,
   ChartPaletteViolation,
   ChartVision,
+  AsideMode,
+  SegmentedTone,
+  DataTableGroups<{ id: string }>,
+  DataTableSort,
+  KbdProps,
+  PopoverProps,
+  PopoverPlacement,
+  TooltipProps,
+  CopyButtonProps,
+  CopyButtonLabels,
+  CheckListProps,
+  CheckItem,
+  CheckTone,
+  BreadcrumbsProps,
+  BreadcrumbItem,
+  BreadcrumbsLabels,
+  RenderBreadcrumbLink,
+  TimelineProps,
+  TimelineItem,
+  TimelineTone,
+  SegmentedProgressProps,
+  ProgressSegment,
+  SegmentTone,
+  AttachmentListProps,
+  AttachmentItem,
+  AttachmentKind,
+  AttachmentListLabels,
+  FileDropProps,
+  FileDropLabels,
+  ShortcutLegendProps,
+  ShortcutItem,
+  CodeBlockProps,
+  CodeCompareProps,
+  CodeCompareSide,
+  ReviewChecklistProps,
+  ReviewItem,
+  ReviewLabels,
+  ReviewValue,
+  StepListProps,
+  StepGroup,
+  StepItem,
+  StepState,
+  TreeViewProps,
+  TreeNode,
+  RenderTreeLink,
+  NumberFieldProps,
+  NumberFieldLabels,
+  MultiSelectProps,
+  MultiSelectOption,
+  MultiSelectShortcut,
+  ConfirmPopoverProps,
+  ConfirmPopoverLabels,
+  ConfirmPopoverTone,
+  SplitDialogProps,
+  SplitDialogPane,
+  ImageViewerProps,
+  ImageViewerLabels,
+  VideoPlayerProps,
+  VideoPlayerLabels,
 ];
+
+const COMPONENTES_0_6_0 = [
+  'AttachmentList',
+  'Breadcrumbs',
+  'CheckList',
+  'CodeBlock',
+  'CodeCompare',
+  'ConfirmPopover',
+  'CopyButton',
+  'FileDrop',
+  'ImageViewer',
+  'Kbd',
+  'MultiSelect',
+  'NumberField',
+  'Popover',
+  'ReviewChecklist',
+  'SegmentedProgress',
+  'ShortcutLegend',
+  'SplitDialog',
+  'StepList',
+  'Timeline',
+  'Tooltip',
+  'TreeView',
+  'VideoPlayer',
+] as const;
+
+/** Funções e constantes exportadas pelos arquivos das pastas que casam com o filtro. */
+function exportadosEm(pastas: readonly string[], filtro: RegExp): string[] {
+  return pastas.flatMap((pasta) =>
+    readdirSync(join(import.meta.dirname, pasta))
+      .filter((arquivo) => filtro.test(arquivo) && !arquivo.includes('.test.'))
+      .flatMap((arquivo) =>
+        [
+          ...readFileSync(join(import.meta.dirname, pasta, arquivo), 'utf8').matchAll(
+            /export (?:function|const) (\w+)/g,
+          ),
+        ].map((m) => m[1] ?? ''),
+      ),
+  );
+}
 
 describe('índice público', () => {
   it.each(RUNTIME_EXPORTS)('exporta %s', (name) => {
@@ -415,26 +596,35 @@ describe('índice público', () => {
   });
 
   it('não exporta os internos dos componentes da 0.5.0', () => {
-    const pastas = [
-      'data-table',
-      'description-list',
-      'board-column',
-      'board-card',
-      'count-strip',
-      'pager-nav',
-    ];
-    const internos = pastas.flatMap((pasta) =>
-      readdirSync(join(import.meta.dirname, pasta))
-        .filter((arquivo) => /\.(utils|constants)\.ts$|^use-.*\.ts$/.test(arquivo))
-        .flatMap((arquivo) =>
-          [
-            ...readFileSync(join(import.meta.dirname, pasta, arquivo), 'utf8').matchAll(
-              /export (?:function|const) (\w+)/g,
-            ),
-          ].map((m) => m[1] ?? ''),
-        ),
+    const internos = exportadosEm(
+      ['data-table', 'description-list', 'board-column', 'board-card', 'count-strip', 'pager-nav'],
+      /\.(utils|constants)\.ts$|^use-.*\.ts$/,
     );
     expect(internos.length).toBeGreaterThan(0);
+    for (const nome of internos) expect(vega).not.toHaveProperty(nome);
+  });
+
+  it('não exporta os internos dos componentes da 0.6.0', () => {
+    const pastas = COMPONENTES_0_6_0.map((nome) => nome.replace(/\B([A-Z])/g, '-$1').toLowerCase());
+    const internos = [
+      ...exportadosEm([...pastas, 'app-shell', 'data-table'], /\.tsx?$/).filter(
+        (nome) => !(RUNTIME_EXPORTS as readonly string[]).includes(nome),
+      ),
+    ];
+    expect(internos).toEqual(
+      expect.arrayContaining([
+        'formatSize',
+        'formatTime',
+        'measurePosition',
+        'attachRef',
+        'ConfirmPopoverForm',
+        'TreeItem',
+        'VideoControls',
+        'AppShellAside',
+        'DataTableRow',
+        'DataTableHeader',
+      ]),
+    );
     for (const nome of internos) expect(vega).not.toHaveProperty(nome);
   });
 

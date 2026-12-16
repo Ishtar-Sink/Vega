@@ -93,4 +93,31 @@ describe('SegmentedField', () => {
     const block = /\.group\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
     expect(block).toMatch(/box-sizing:\s*border-box/);
   });
+
+  describe('tone', () => {
+    const toned = [
+      { value: 'out', label: 'Saída', tone: 'danger' },
+      { value: 'in', label: 'Entrada', tone: 'success' },
+      { value: 'move', label: 'Transferência', tone: 'neutral' },
+      { value: 'other', label: 'Outro' },
+    ] as const;
+
+    function Toned() {
+      return <SegmentedField label="Tipo" options={toned} value="out" onChange={() => undefined} />;
+    }
+
+    it('aplica a classe do tom só nas opções que têm tom', () => {
+      render(<Toned />);
+      expect(screen.getByText('Saída').className).toMatch(/toneDanger/);
+      expect(screen.getByText('Entrada').className).toMatch(/toneSuccess/);
+      expect(screen.getByText('Transferência').className).toMatch(/toneNeutral/);
+      expect(screen.getByText('Outro').className).not.toMatch(/tone/);
+    });
+
+    it('não tem violações de axe com tons', async () => {
+      const { container } = render(<Toned />);
+      expect(screen.getByText('Saída').className).toMatch(/toneDanger/);
+      expect(await axe(container)).toHaveNoViolations();
+    });
+  });
 });

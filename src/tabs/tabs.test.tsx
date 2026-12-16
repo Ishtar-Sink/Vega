@@ -147,4 +147,16 @@ describe('Tabs', () => {
       /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.tab\s*\{[^}]*transition:\s*none/,
     );
   });
+
+  it('a pílula tem 36 px de altura mínima', () => {
+    const pill = /\.pill\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(pill).toContain('display: inline-flex;');
+    expect(pill).toContain('align-items: center;');
+    expect(pill).toContain('min-height: calc(var(--space) * 9);');
+    expect(pill).toContain('padding: 0 var(--s3);');
+  });
+
+  it('a contagem alinha números', () => {
+    expect(css).toMatch(/\.count\s*\{[^}]*font-variant-numeric:\s*tabular-nums;/);
+  });
 });

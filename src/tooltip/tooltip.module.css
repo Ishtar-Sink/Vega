@@ -1,0 +1,38 @@
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+.tip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  translate: var(--shift-x, 0);
+  z-index: var(--z-popover);
+  width: max-content;
+  max-width: min(calc(var(--space) * 70), 80vw);
+  padding: var(--s1) var(--s2);
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+}
+
+.tip::before {
+  position: absolute;
+  inset: calc(var(--s1) * -1) 0;
+  z-index: -1;
+  content: '';
+}
+
+.bottom .tip {
+  top: 100%;
+  margin-top: var(--s1);
+}
+
+.top .tip {
+  bottom: 100%;
+  margin-bottom: var(--s1);
+}

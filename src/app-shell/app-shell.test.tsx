@@ -151,4 +151,108 @@ describe('AppShell', () => {
     expect(root).toHaveStyle({ marginTop: '4px' });
     expect(root).toHaveAttribute('data-mobile-nav', 'drawer');
   });
+
+  describe('aside', () => {
+    const steps = <p>Lista lateral</p>;
+    const findAside = () => screen.queryByRole('complementary', { name: 'Passos' });
+
+    it('aside full ocupa a coluna de 320 px', () => {
+      render(<Shell aside={steps} asideLabel="Passos" data-testid="raiz" />);
+      expect(findAside()).toHaveTextContent('Lista lateral');
+      expect(screen.getByTestId('raiz')).toHaveAttribute('data-aside', 'full');
+      expect(css).toMatch(/\.aside\s*\{[^}]*\bwidth:\s*calc\(var\(--space\) \* 80\)/);
+    });
+
+    it('aside rail ocupa 56 px', () => {
+      render(<Shell aside={steps} asideMode="rail" asideLabel="Passos" data-testid="raiz" />);
+      expect(findAside()).toBeInTheDocument();
+      expect(screen.getByTestId('raiz')).toHaveAttribute('data-aside', 'rail');
+      expect(css).toMatch(
+        /\.root\[data-aside='rail'\] \.aside\s*\{[^}]*\bwidth:\s*calc\(var\(--space\) \* 14\)/,
+      );
+    });
+
+    it('o aside começa onde a Topbar termina, na altura que ela tiver', () => {
+      const rect = vi
+        .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+        .mockImplementation(function measure(this: HTMLElement) {
+          return { height: this.tagName === 'HEADER' ? 73 : 0 } as DOMRect;
+        });
+      const { rerender } = render(<Shell aside={steps} asideLabel="Passos" topbar={{}} />);
+      const region = screen.getByRole('complementary', { name: 'Passos' });
+      expect(region.style.getPropertyValue('--topbar-h')).toBe('73px');
+      rerender(<Shell aside={steps} asideLabel="Passos" topbar={undefined} />);
+      expect(region.style.getPropertyValue('--topbar-h')).toBe('0px');
+      expect(css).toMatch(/\.aside\s*\{[^}]*\btop:\s*var\(--topbar-h/);
+      expect(css).toMatch(/\.aside\s*\{[^}]*max-height:\s*calc\(100dvh - var\(--topbar-h/);
+      rect.mockRestore();
+    });
+
+    it('aside hidden não renderiza a região', () => {
+      const { rerender } = render(<Shell aside={steps} asideLabel="Passos" />);
+      expect(findAside()).toBeInTheDocument();
+      rerender(<Shell aside={steps} asideMode="hidden" asideLabel="Passos" />);
+      expect(findAside()).not.toBeInTheDocument();
+      expect(screen.queryByText('Lista lateral')).not.toBeInTheDocument();
+    });
+
+    it('aside leva o nome acessível de asideLabel', () => {
+      render(<Shell aside={steps} asideLabel="Etapas" />);
+      expect(screen.getByRole('complementary', { name: 'Etapas' })).toHaveTextContent(
+        'Lista lateral',
+      );
+    });
+
+    it('o botão do aside chama onAsideModeChange com rail e depois full', async () => {
+      const user = userEvent.setup();
+      const onAsideModeChange = vi.fn();
+      const props = { aside: steps, asideLabel: 'Passos', onAsideModeChange };
+      const { rerender } = render(<Shell {...props} />);
+      await user.click(screen.getByRole('button', { name: 'Recolher painel lateral' }));
+      expect(onAsideModeChange).toHaveBeenLastCalledWith('rail');
+      rerender(<Shell {...props} asideMode="rail" />);
+      const expand = screen.getByRole('button', { name: 'Expandir painel lateral' });
+      expect(expand).toHaveFocus();
+      await user.keyboard('{Enter}');
+      expect(onAsideModeChange).toHaveBeenLastCalledWith('full');
+      expect(onAsideModeChange).toHaveBeenCalledTimes(2);
+    });
+
+    it('os textos do botão do aside vêm de labels', () => {
+      const props = { aside: steps, onAsideModeChange: () => undefined };
+      const labels = { asideCollapse: 'Collapse', asideExpand: 'Expand' };
+      const { rerender } = render(<Shell {...props} labels={labels} />);
+      expect(screen.getByRole('button', { name: 'Collapse' })).toBeInTheDocument();
+      rerender(<Shell {...props} labels={labels} asideMode="rail" />);
+      expect(screen.getByRole('button', { name: 'Expand' })).toBeInTheDocument();
+    });
+
+    it('abaixo de 720 px o aside não renderiza', () => {
+      render(<Shell aside={steps} asideLabel="Passos" />);
+      const main = screen.getByRole('main');
+      expect(findAside()).toBeInTheDocument();
+      setCompact(true);
+      expect(findAside()).not.toBeInTheDocument();
+      // O mesmo <main> continua na página: o estado do conteúdo não se perde ao girar a tela.
+      expect(screen.getByRole('main')).toBe(main);
+      setCompact(false);
+      expect(findAside()).toBeInTheDocument();
+    });
+
+    it('sem aside, o main segue direto na coluna e a raiz não ganha atributo', () => {
+      const { rerender } = render(<Shell aside={steps} data-testid="raiz" />);
+      expect(screen.getByRole('main').parentElement?.className).toMatch(/body/);
+      rerender(<Shell data-testid="raiz" />);
+      expect(screen.getByRole('main').parentElement?.className).toMatch(/column/);
+      expect(screen.getByTestId('raiz')).not.toHaveAttribute('data-aside');
+    });
+
+    it('não tem violação de axe com o aside', async () => {
+      const { container } = render(
+        <Shell aside={steps} asideLabel="Passos" onAsideModeChange={() => undefined} />,
+      );
+      expect(findAside()).toBeInTheDocument();
+      expect(await axe(container)).toHaveNoViolations();
+    });
+  });
 });

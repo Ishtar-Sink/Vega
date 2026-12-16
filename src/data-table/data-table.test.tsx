@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { axe } from 'vitest-axe';
@@ -235,5 +235,218 @@ describe('DataTable', () => {
   it('keeps the stylesheet free of literal colors, pixels and durations', () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\d+(\.\d+)?px|\d+ms/i);
     expect(css).not.toMatch(/rgb\(/);
+  });
+
+  describe('ordenação, grupos e linha acionável', () => {
+    const base = { caption: 'Specs', rows: ROWS, rowKey: (r: Row) => r.id };
+    const keyOf = (r: Row) => r.status;
+    const sorted = (direction: 'ascending' | 'descending' | 'none', onToggle: () => void) =>
+      COLUMNS.map((column) =>
+        column.id === 'done' ? { ...column, sort: { direction, onToggle } } : column,
+      );
+    const actionColumn = (onClick: () => void) => ({
+      id: 'acao',
+      header: 'Ação',
+      hideHeader: true,
+      cell: () => (
+        <button type="button" onClick={onClick}>
+          Arquivar
+        </button>
+      ),
+    });
+    const rowOf = (name: string) => screen.getByText(name).closest('tr') as HTMLElement;
+
+    it('coluna ordenável mostra um botão com aria-sort e chama onToggle', async () => {
+      const user = userEvent.setup();
+      const onToggle = vi.fn();
+      const { rerender } = render(<DataTable {...base} columns={sorted('ascending', onToggle)} />);
+      const header = screen.getByRole('columnheader', { name: 'Tarefas' });
+      const button = within(header).getByRole('button', { name: 'Tarefas' });
+      expect(header).toHaveAttribute('aria-sort', 'ascending');
+      expect(within(header).getByText('▲')).toHaveAttribute('aria-hidden', 'true');
+      expect(screen.getByRole('columnheader', { name: 'Spec' })).not.toHaveAttribute('aria-sort');
+      await user.click(button);
+      expect(onToggle).toHaveBeenCalledTimes(1);
+      await user.keyboard('{Enter}');
+      await user.keyboard(' ');
+      expect(onToggle).toHaveBeenCalledTimes(3);
+
+      rerender(<DataTable {...base} columns={sorted('descending', onToggle)} />);
+      expect(header).toHaveAttribute('aria-sort', 'descending');
+      expect(within(header).getByText('▼')).toBeInTheDocument();
+      rerender(<DataTable {...base} columns={sorted('none', onToggle)} />);
+      expect(header).toHaveAttribute('aria-sort', 'none');
+      expect(header).toHaveTextContent(/^Tarefas$/);
+    });
+
+    it('hideHeader esconde o rótulo só da vista', () => {
+      render(<DataTable {...base} columns={[...COLUMNS, actionColumn(vi.fn())]} />);
+      expect(screen.getByRole('columnheader', { name: 'Ação' })).toBeInTheDocument();
+      expect(screen.getByText('Ação').className).toContain('hiddenLabel');
+      expect(screen.getByText('Status').className).not.toContain('hiddenLabel');
+      expect(css).toMatch(/\.hiddenLabel\s*\{[^}]*clip-path:\s*inset\(50%\)/);
+    });
+
+    it('cada grupo começa por uma linha de cabeçalho que ocupa todas as colunas', () => {
+      const third: Row = { id: 'SPEC-003', title: 'Filtro', status: 'Aprovada', done: 0 };
+      render(
+        <DataTable
+          {...base}
+          rows={[...ROWS, third]}
+          columns={COLUMNS}
+          groups={{
+            of: keyOf,
+            header: (key, rows) => `Grupo ${key}: ${String(rows.length)}`,
+            isOpen: () => true,
+          }}
+        />,
+      );
+      const texts = screen
+        .getAllByRole('row')
+        .slice(1)
+        .map((row) => within(row).getAllByRole('cell')[0]?.textContent);
+      expect(texts).toEqual([
+        'Grupo Aprovada: 2',
+        'SPEC-001 Catálogo',
+        'SPEC-003 Filtro',
+        'Grupo Em execução: 1',
+        'SPEC-002 Busca',
+      ]);
+      expect(screen.getByText('Grupo Aprovada: 2')).toHaveAttribute('colspan', '3');
+    });
+
+    it('o grupo recolhido mostra só o cabeçalho', () => {
+      render(
+        <DataTable
+          {...base}
+          columns={COLUMNS}
+          groups={{
+            of: keyOf,
+            header: (key) => `Grupo ${key}`,
+            isOpen: (key) => key !== 'Aprovada',
+          }}
+        />,
+      );
+      expect(screen.getByText('Grupo Aprovada')).toBeInTheDocument();
+      expect(screen.queryByText('SPEC-001 Catálogo')).not.toBeInTheDocument();
+      expect(screen.getByText('SPEC-002 Busca')).toBeInTheDocument();
+    });
+
+    it('com groups e sem linhas, mostra só o conteúdo vazio', () => {
+      const header = vi.fn(() => 'Grupo');
+      const groups = { of: keyOf, header, isOpen: () => true };
+      const { rerender } = render(<DataTable {...base} columns={COLUMNS} groups={groups} />);
+      expect(screen.getAllByText('Grupo')).toHaveLength(2);
+      rerender(<DataTable {...base} rows={[]} columns={COLUMNS} groups={groups} />);
+      expect(screen.getByRole('cell')).toHaveTextContent('Nenhum item.');
+    });
+
+    it('onRowActivate aciona por clique, Enter e espaço', async () => {
+      const user = userEvent.setup();
+      const onRowActivate = vi.fn();
+      render(<DataTable {...base} columns={COLUMNS} onRowActivate={onRowActivate} />);
+      await user.click(screen.getByText('Aprovada'));
+      expect(onRowActivate).toHaveBeenLastCalledWith(ROWS[0]);
+      await user.tab();
+      expect(rowOf('SPEC-002 Busca')).toHaveFocus();
+      await user.keyboard('{Enter}');
+      expect(onRowActivate).toHaveBeenLastCalledWith(ROWS[1]);
+      await user.keyboard(' ');
+      await user.keyboard('a');
+      expect(onRowActivate).toHaveBeenCalledTimes(3);
+    });
+
+    it('o clique num botão da linha não aciona a linha', async () => {
+      const user = userEvent.setup();
+      const onRowActivate = vi.fn();
+      const onArchive = vi.fn();
+      render(
+        <DataTable
+          {...base}
+          columns={[...COLUMNS, actionColumn(onArchive)]}
+          onRowActivate={onRowActivate}
+        />,
+      );
+      await user.click(screen.getAllByRole('button', { name: 'Arquivar' })[0] as HTMLElement);
+      await user.keyboard('{Enter}');
+      await user.keyboard(' ');
+      expect(onArchive).toHaveBeenCalledTimes(3);
+      expect(onRowActivate).not.toHaveBeenCalled();
+      await user.click(screen.getByText('Aprovada'));
+      expect(onRowActivate).toHaveBeenCalledTimes(1);
+    });
+
+    it('com texto selecionado na linha, o clique não a aciona', () => {
+      const onRowActivate = vi.fn();
+      render(<DataTable {...base} columns={COLUMNS} onRowActivate={onRowActivate} />);
+      const cell = screen.getByText('Aprovada');
+      const other = rowOf('SPEC-002 Busca');
+      const selection = window.getSelection() as Selection;
+      selection.selectAllChildren(cell);
+      fireEvent.click(cell);
+      expect(onRowActivate).not.toHaveBeenCalled();
+      fireEvent.click(other);
+      expect(onRowActivate).toHaveBeenCalledExactlyOnceWith(ROWS[1]);
+      selection.removeAllRanges();
+      fireEvent.click(cell);
+      expect(onRowActivate).toHaveBeenLastCalledWith(ROWS[0]);
+    });
+
+    it('onRowActivate é ignorado com rowHref', async () => {
+      const user = userEvent.setup();
+      const onRowActivate = vi.fn();
+      const props = { ...base, columns: COLUMNS, onRowActivate };
+      const { rerender } = render(<DataTable {...props} />);
+      expect(rowOf('SPEC-001 Catálogo')).toHaveAttribute('tabindex', '0');
+      rerender(<DataTable {...props} rowHref={(r) => `#${r.id}`} />);
+      expect(rowOf('SPEC-001 Catálogo')).not.toHaveAttribute('tabindex');
+      await user.click(screen.getByText('Aprovada'));
+      expect(onRowActivate).not.toHaveBeenCalled();
+      expect(screen.getAllByRole('link')).toHaveLength(2);
+    });
+
+    it('rowExpanded vira aria-expanded na linha', () => {
+      render(
+        <DataTable
+          {...base}
+          rows={[...ROWS, { id: 'SPEC-003', title: 'Filtro', status: 'Rascunho', done: 0 }]}
+          columns={COLUMNS}
+          onRowActivate={vi.fn()}
+          rowExpanded={(r) => (r.done === 0 ? undefined : r.done === 3)}
+        />,
+      );
+      expect(screen.getByRole('treegrid', { name: 'Specs' })).toBeInTheDocument();
+      expect(rowOf('SPEC-001 Catálogo')).toHaveAttribute('aria-expanded', 'true');
+      expect(rowOf('SPEC-002 Busca')).toHaveAttribute('aria-expanded', 'false');
+      expect(rowOf('SPEC-003 Filtro')).not.toHaveAttribute('aria-expanded');
+    });
+
+    it('a fonte e o espaço da linha vêm da densidade', () => {
+      expect(css).toMatch(/\.root\s*\{[^}]*font-size:\s*var\(--row-fs\);/);
+      expect(css).toMatch(/\.cell\s*\{[^}]*padding:\s*var\(--row-pad-y\) var\(--s4\);/);
+    });
+
+    it('não tem violação de axe com ordenação, grupos e linha que abre', async () => {
+      const { container } = render(
+        <DataTable
+          {...base}
+          columns={[...sorted('ascending', vi.fn()), actionColumn(vi.fn())]}
+          groups={{
+            of: keyOf,
+            header: (key) => (
+              <button type="button" aria-expanded>
+                {key}
+              </button>
+            ),
+            isOpen: () => true,
+          }}
+          onRowActivate={vi.fn()}
+          rowExpanded={(r) => r.done === 3}
+        />,
+      );
+      expect(screen.getByRole('treegrid', { name: 'Specs' })).toBeInTheDocument();
+      expect(screen.getAllByRole('row')).toHaveLength(5);
+      expect(await axe(container)).toHaveNoViolations();
+    });
   });
 });

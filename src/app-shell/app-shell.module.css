@@ -37,6 +37,14 @@
   min-height: 0;
 }
 
+/* Só existe com a prop `aside`: o conteúdo e a coluna à direita, lado a lado. */
+.body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
 .main {
   flex: 1;
   min-width: 0;
@@ -44,6 +52,37 @@
 
 .main:focus {
   outline: none;
+}
+
+/* Fica abaixo da `Topbar` e rola por conta própria; `--topbar-h` é a altura medida dela. */
+.aside {
+  position: sticky;
+  top: var(--topbar-h, calc(var(--space) * 14));
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(var(--space) * 80);
+  max-height: calc(100dvh - var(--topbar-h, calc(var(--space) * 14)));
+  overflow-y: auto;
+  border-left: calc(var(--space) / 4) solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.root[data-aside='rail'] .aside {
+  width: calc(var(--space) * 14);
+}
+
+/* Sem `Topbar`, não há altura a descontar. */
+.body:first-child .aside {
+  top: 0;
+  max-height: 100dvh;
+}
+
+.asideToggle {
+  flex: none;
+  align-self: flex-end;
+  margin: var(--s1);
 }
 
 /* Fundo da gaveta aberta, o mesmo véu do fundo do `Dialog`. */

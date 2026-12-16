@@ -3,6 +3,8 @@
   place-items: center;
   width: calc(var(--space) * 10);
   height: calc(var(--space) * 10);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   border: calc(var(--space) / 4) solid transparent;
   border-radius: var(--radius-pill);

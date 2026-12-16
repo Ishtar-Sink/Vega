@@ -1,0 +1,80 @@
+.root {
+  right: var(--s6);
+  bottom: calc(100% + var(--s2));
+  display: grid;
+  gap: var(--s3);
+  width: min(calc(var(--space) * 95), calc(100% - var(--s8)));
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--space) * 21);
+  padding: var(--s2) var(--s3);
+  resize: vertical;
+  border: calc(var(--space) / 4) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.field:focus-visible {
+  outline: calc(var(--space) / 2) solid var(--primary);
+  outline-offset: calc(var(--space) / 2);
+}
+
+.field[aria-invalid='true'] {
+  box-shadow: 0 0 0 calc(var(--space) / 2) var(--danger);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+
+.actions .danger {
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  background: transparent;
+  color: var(--danger);
+}
+
+.actions .danger:hover {
+  background: var(--danger-soft);
+}
+
+.actions .key {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+@media (max-width: 719.98px) {
+  .actions .key {
+    display: none;
+  }
+
+  .root {
+    right: var(--s4);
+  }
+}

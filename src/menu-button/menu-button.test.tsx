@@ -1,8 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { MenuButton } from './menu-button';
+
+const css = readFileSync(join(import.meta.dirname, 'menu-button.module.css'), 'utf8');
 
 function Harness() {
   return (
@@ -192,5 +196,10 @@ describe('MenuButton', () => {
     expect(root).toHaveClass('extra');
     expect(root?.style.marginTop).toBe('var(--s2)');
     expect(root).toHaveAttribute('data-kind', 'actions');
+  });
+
+  it('o botão tem 40 px ou o alvo mínimo, o que for maior', () => {
+    const trigger = /\.trigger\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(trigger).toContain('min-height: max(calc(var(--space) * 10), var(--tap-min));');
   });
 });

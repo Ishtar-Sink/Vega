@@ -1,8 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { IconButton } from './icon-button';
+
+const css = readFileSync(join(import.meta.dirname, 'icon-button.module.css'), 'utf8');
 
 describe('IconButton', () => {
   it('has no axe violations', async () => {
@@ -62,5 +66,13 @@ describe('IconButton', () => {
     // prettier-ignore
     const withText = <IconButton aria-label="Fechar" icon={<svg />}>Fechar</IconButton>;
     expect([unnamed, withText]).toHaveLength(2);
+  });
+
+  it('o alvo mínimo vem de --tap-min', () => {
+    const root = /\.root\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(root).toContain('min-width: var(--tap-min);');
+    expect(root).toContain('min-height: var(--tap-min);');
+    expect(root).toMatch(/\bwidth: calc\(var\(--space\) \* 10\);/);
+    expect(root).toMatch(/\bheight: calc\(var\(--space\) \* 10\);/);
   });
 });

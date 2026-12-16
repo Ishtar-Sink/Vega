@@ -13,28 +13,31 @@ A Vega nasce da extração do `@atria/ui` e do `@atria/theme`, a biblioteca e o 
 - **Contraste verificado.** A Vega traz as verificações de contraste que o tema padrão usa (AA para texto), para que um tema próprio passe pelas mesmas regras nos testes da aplicação.
 - **Troca em tempo de execução.** A camada de marca pode ser sobrescrita sem rebuild, o que permite o white label por instância nos produtos que o oferecem.
 - **Paleta de gráficos.** Oito cores categóricas nos dois temas, a escura ainda provisória. Ela é opcional num tema próprio e, para trocá-la, basta sobrescrever as variáveis `--chart-*`, sem rebuild.
-- **Fonte mono.** A variável `--font-mono` e o token `fonts.mono` usam a pilha mono do sistema (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`), para identificadores e códigos, sem arquivo de fonte no pacote.
+- **Fonte mono.** A variável `--font-mono` e o token `fonts.mono` usam a pilha mono do sistema (`ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', monospace`, desde a 0.6.0), para identificadores e códigos, sem arquivo de fonte no pacote.
 
 ## Componentes
 
 | Grupo | Componentes e funções |
 |---|---|
 | Ações | `Button` (com `size` e `block` desde a 0.2.0 e `variant="danger"` e `icon` desde a 0.5.0), `IconButton`, `MenuButton` |
-| Campos | `TextField`, `SelectField`, `Checkbox`, `SegmentedField`, `Autocomplete`, `TagField`, `ColorField`, `ColorPicker`, `DEFAULT_COLOR_FIELD_LABELS`, `hexToRgb`, `rgbToHex`, `hslToRgb`, `rgbToHsl`; na 0.2.0, `Switch`, `RadioGroup`, `TextAreaField` |
+| Campos | `TextField`, `SelectField`, `Checkbox`, `SegmentedField` (com `tone` por opção desde a 0.6.0), `Autocomplete`, `TagField`, `ColorField`, `ColorPicker`, `DEFAULT_COLOR_FIELD_LABELS`, `hexToRgb`, `rgbToHex`, `hslToRgb`, `rgbToHsl`; na 0.2.0, `Switch`, `RadioGroup`, `TextAreaField`; na 0.6.0, `NumberField`, `MultiSelect`, `FileDrop` |
 | Data e hora | `Calendar`, `DateField`, `TimeField`, `DateTimeField`, `PeriodField`, `parseTime`, `maskTime`, `resolvePeriod` |
 | Dinheiro | `MoneyField`, `maskMoneyInput`, `parseMoneyInput`, `formatCents` |
 | Estrutura | `Card`, `PageHeader`, `Toolbar`, `Tabs` (com `variant="pill"` e `count` desde a 0.5.0), `ViewSwitcher`, `FormGrid`, `FormActions`; na 0.2.0, `CardLink`, `CardButton`, `FocusHeader`, `Disclosure`, `Accordion` |
-| Diálogos e avisos | `Dialog`, `ConfirmDialog`, `Toast`, `ToastRegion`; na 0.2.0, `BottomSheet`, `Callout` |
+| Diálogos e avisos | `Dialog`, `ConfirmDialog`, `Toast` (com `onDismiss` e `dismissLabel` desde a 0.6.0), `ToastRegion`; na 0.2.0, `BottomSheet`, `Callout`; na 0.6.0, `Popover`, `Tooltip`, `ConfirmPopover`, `SplitDialog` |
 | Estados | `EmptyState`, `LoadingState`, `Skeleton`, `ErrorState`, `ProgressBar` (com `valueText` e `indeterminate` desde a 0.2.0 e `tone` e `size="compact"` desde a 0.5.0) |
 | Marca e itens | `BrandLogo`, `Badge`, `ItemSwatch`, `ListIcon`, `GridIcon`, `ShelfIcon`, `TableIcon`, `DayIcon`, `TimelineIcon` |
 | Ícones de interface | Os 38 da seção [Ícones](#ícones), na 0.2.0; `FileIcon` e `KanbanIcon` na 0.5.0 |
-| Navegação | `AppShell`, `Sidebar` (com `children` desde a 0.5.0), `BottomNav`, `Topbar`, na 0.2.0 |
+| Navegação | `AppShell` (com `aside`, `asideMode`, `onAsideModeChange` e `asideLabel` desde a 0.6.0), `Sidebar` (com `children` desde a 0.5.0), `BottomNav`, `Topbar`, na 0.2.0; na 0.6.0, `Breadcrumbs`, `TreeView` |
 | Conteúdo | `Prose`, na 0.2.0, pela entrada `@ishtar-sink/vega/prose` |
 | Tempo e conexão | `Timer`, `Countdown`, `ConnectionStatus`, `formatDuration`, `daysBetween`, na 0.3.0 |
 | Gráficos | `BarChart`, `LineChart`, `DonutChart`, `ScatterChart`, `Heatmap`, `StatCard` (com `highlight` desde a 0.5.0), `Sparkline`, `ChartLegend`, `ChartTooltip`, `ChartFrame`, `checkChartPalette`, `CHART_TOKENS`, na 0.4.0 |
-| Dados e quadro | `DataTable`, `DescriptionList`, `BoardColumn`, `BoardCard`, `CountStrip`, `PagerNav`, na 0.5.0 |
+| Dados e quadro | `DataTable` (com `sort` e `hideHeader` por coluna, `groups`, `onRowActivate` e `rowExpanded` desde a 0.6.0), `DescriptionList`, `BoardColumn`, `BoardCard`, `CountStrip`, `PagerNav`, na 0.5.0 |
+| Andamento e conferência | `StepList`, `Timeline`, `SegmentedProgress`, `CheckList`, `ReviewChecklist`, na 0.6.0 |
+| Código e atalhos | `CodeBlock`, `CodeCompare`, `CopyButton`, `Kbd`, `ShortcutLegend`, na 0.6.0 |
+| Arquivos e mídia | `AttachmentList`, `ImageViewer`, `VideoPlayer`, na 0.6.0 |
 
-Os grupos Ações, Campos, Data e hora, Dinheiro, Estrutura, Diálogos e avisos, Estados e Marca e itens entraram na 0.1.0; o que a tabela marca com 0.2.0, e os grupos Ícones de interface, Navegação e Conteúdo, entraram na 0.2.0; o grupo Tempo e conexão entrou na 0.3.0; o grupo Gráficos entrou na 0.4.0; o grupo Dados e quadro entrou na 0.5.0.
+Os grupos Ações, Campos, Data e hora, Dinheiro, Estrutura, Diálogos e avisos, Estados e Marca e itens entraram na 0.1.0; o que a tabela marca com 0.2.0, e os grupos Ícones de interface, Navegação e Conteúdo, entraram na 0.2.0; o grupo Tempo e conexão entrou na 0.3.0; o grupo Gráficos entrou na 0.4.0; o grupo Dados e quadro entrou na 0.5.0; os grupos Andamento e conferência, Código e atalhos e Arquivos e mídia entraram na 0.6.0.
 
 ## Princípios
 
@@ -292,7 +295,23 @@ export function Painel({ tarefas }: { tarefas: readonly Tarefa[] }) {
 }
 ```
 
-Na `DataTable`, o link da linha fica na primeira coluna, que não pode ter elemento interativo; um botão nas outras células não navega.
+Na `DataTable`, o link da linha fica na primeira coluna, que não pode ter elemento interativo; um botão nas outras células não navega. Para uma ação em vez de um link, use `onRowActivate` no lugar de `rowHref`: ela responde ao clique, ao Enter e ao espaço, e não dispara quando o usuário seleciona o texto da linha.
+
+### Densidade
+
+Sem nenhum atributo, as linhas da `DataTable` usam a fonte `md` e o espaço `--s4`. Com `data-density="compact"` num elemento ancestral, como a página ou só o contêiner da tabela, elas passam à fonte `sm` e ao espaço `--s3`.
+
+```tsx
+<div data-density="compact">
+  <DataTable caption="Tarefas" columns={colunas} rows={tarefas} rowKey={(t) => t.id} />
+</div>
+```
+
+## Arquivos e código
+
+O `FileDrop` valida o tipo (`accept`) e o tamanho (`maxSize`) e entrega só os arquivos aceitos. Sem `multiple`, ele entrega o primeiro e mostra um aviso para cada um dos demais, por passar da quantidade; o texto vem de `labels.rejectedCount`.
+
+No `CodeCompare`, cada lado tem o rótulo visível (`label`) e aceita `blockLabel`, o nome acessível do código quando ele rola (`maxLines`) e não tem `caption`. Sem `blockLabel`, o nome é "Código: " seguido do rótulo.
 
 ## Tema próprio
 

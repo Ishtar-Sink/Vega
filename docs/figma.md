@@ -8,6 +8,8 @@ A biblioteca da Vega no Figma, na equipe "Victor Batalha's team" (plano Free). O
 
 Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó do conjunto de variantes ou do componente no Figma. O estado é `em dia` ou `desatualizado`, quando o componente mudou no código depois de entrar no Figma, até um lote atualizá-lo.
 
+Em 2026-12-16, o arquivo do Figma ainda está na 0.5.0: as variáveis têm as cores e os raios daquela versão, e os 22 componentes novos da 0.6.0 não estão nele. O estado `desatualizado` abaixo marca os componentes cujo código mudou na 0.6.0; os `em dia` mudam só pelos valores das variáveis.
+
 | Componente | Lote | Nó no Figma | Estado |
 |---|---|---|---|
 | AlertTriangleIcon | 4 | 13:435 | em dia |
@@ -54,22 +56,22 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 | WifiOffIcon | 4 | 13:491 | em dia |
 | Button | 1 | 15:133 | em dia |
 | Checkbox | 1 | 18:44 | em dia |
-| IconButton | 1 | 16:28 | em dia |
-| MenuButton | 1 | 16:82 | em dia |
+| IconButton | 1 | 16:28 | desatualizado |
+| MenuButton | 1 | 16:82 | desatualizado |
 | RadioGroup | 1 | 18:190 | em dia |
-| SegmentedField | 1 | 18:239 | em dia |
+| SegmentedField | 1 | 18:239 | desatualizado |
 | SelectField | 1 | 17:76 | em dia |
 | Switch | 1 | 18:78 | em dia |
 | TextAreaField | 1 | 17:100 | em dia |
 | TextField | 1 | 17:42 | em dia |
-| Badge | 1 | 19:54 | em dia |
+| Badge | 1 | 19:54 | desatualizado |
 | Callout | 1 | 19:97 | em dia |
 | Card | 1 | 19:39 | em dia |
 | ConfirmDialog | 1 | 20:127 | em dia |
 | Dialog | 1 | 20:106 | em dia |
 | PageHeader | 1 | 20:30 | em dia |
-| Tabs | 1 | 20:87 | em dia |
-| Toast | 1 | 19:118 | em dia |
+| Tabs | 1 | 20:87 | desatualizado |
+| Toast | 1 | 19:118 | desatualizado |
 | Toolbar | 1 | 20:39 | em dia |
 | Timer | 4 | 21:110 | em dia |
 | Countdown | 4 | 21:62 | em dia |
@@ -92,9 +94,9 @@ Cada lote acrescenta aqui as linhas dos próprios componentes, com o id do nó d
 | Disclosure | 3 | 32:333 | em dia |
 | Accordion | 3 | 32:411 | em dia |
 | BottomSheet | 3 | 33:274 | em dia |
-| AppShell | 3 | 33:330 | em dia |
+| AppShell | 3 | 33:330 | desatualizado |
 | Topbar | 3 | 33:288 | em dia |
-| Sidebar | 3 | 33:294 | em dia |
+| Sidebar | 3 | 33:294 | desatualizado |
 | BottomNav | 3 | 33:314 | em dia |
 | FocusHeader | 3 | 33:364 | em dia |
 | FormGrid | 3 | 34:312 | em dia |

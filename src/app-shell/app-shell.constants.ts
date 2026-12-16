@@ -7,6 +7,8 @@ export const DEFAULT_NAV_LABELS = { navigation: 'Principal' } as const;
 export const DEFAULT_APP_SHELL_LABELS = {
   skipToContent: 'Pular para o conteúdo',
   openMenu: 'Abrir menu',
+  asideCollapse: 'Recolher painel lateral',
+  asideExpand: 'Expandir painel lateral',
 } as const;
 
 /** Abaixo de 720 px a navegação vira gaveta ou barra inferior, como o `@media` dos estilos. */

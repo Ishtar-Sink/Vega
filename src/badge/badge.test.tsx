@@ -70,4 +70,8 @@ describe('Badge', () => {
   it('keeps the stylesheet free of literal colors, pixels and durations', () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\d+(\.\d+)?px|\d+ms/i);
   });
+
+  it('números alinham em colunas', () => {
+    expect(css).toMatch(/\.root\s*\{[^}]*font-variant-numeric:\s*tabular-nums;/);
+  });
 });

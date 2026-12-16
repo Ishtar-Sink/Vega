@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Toast, ToastRegion } from './toast';
 
@@ -77,5 +78,49 @@ describe('Toast', () => {
     const toast = screen.getByTestId('aviso');
     expect(toast).toHaveClass('t');
     expect(toast).toHaveStyle({ marginTop: '8px' });
+  });
+
+  it('o botão de fechar só existe com onDismiss', async () => {
+    const user = userEvent.setup();
+    const onDismiss = vi.fn();
+    const { rerender } = render(<Toast>Salvo</Toast>);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    rerender(<Toast onDismiss={onDismiss}>Salvo</Toast>);
+    await user.click(screen.getByRole('button', { name: 'Fechar aviso' }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it('dismissLabel troca o nome do botão de fechar', () => {
+    render(
+      <Toast onDismiss={() => undefined} dismissLabel="Dismiss">
+        Salvo
+      </Toast>,
+    );
+    expect(screen.getByRole('button', { name: 'Dismiss' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Fechar aviso' })).not.toBeInTheDocument();
+  });
+
+  it('o botão de fechar funciona pelo teclado', async () => {
+    const user = userEvent.setup();
+    const onDismiss = vi.fn();
+    render(<Toast onDismiss={onDismiss}>Salvo</Toast>);
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Fechar aviso' })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+    await user.keyboard(' ');
+    expect(onDismiss).toHaveBeenCalledTimes(2);
+  });
+
+  it('não tem violação de axe com o botão de fechar', async () => {
+    const { container } = render(
+      <ToastRegion>
+        <Toast tone="success" onDismiss={() => undefined}>
+          Salvo
+        </Toast>
+      </ToastRegion>,
+    );
+    expect(screen.getByRole('button', { name: 'Fechar aviso' })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -3,6 +3,7 @@
   padding: calc(var(--space) * 0.25) var(--s2);
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;

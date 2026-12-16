@@ -1,33 +1,14 @@
 import { useId } from 'react';
-import type { ComponentPropsWithRef } from 'react';
 import styles from './segmented-field.module.css';
+import type { SegmentedFieldProps, SegmentedTone } from './segmented-field.types';
 
-export interface SegmentedOption {
-  value: string;
-  label: string;
-}
+export type { SegmentedFieldProps, SegmentedOption, SegmentedTone } from './segmented-field.types';
 
-export interface SegmentedFieldProps extends Omit<
-  ComponentPropsWithRef<'fieldset'>,
-  'onChange' | 'onBlur' | 'children'
-> {
-  /** Rótulo visível do grupo (a legenda do `<fieldset>`). */
-  label: string;
-  /** Opções exibidas como segmentos. */
-  options: readonly SegmentedOption[];
-  /** Valor da opção escolhida. */
-  value: string;
-  /** Chamada com o valor da opção escolhida. */
-  onChange: (value: string) => void;
-  /** Chamada quando um segmento perde o foco. */
-  onBlur?: () => void;
-  /** Nome dos rádios; sem ele, um nome gerado agrupa as opções. */
-  name?: string;
-  /** Mensagem de erro; aparece com `role="alert"` ligada ao grupo. */
-  error?: string;
-  /** Texto de ajuda abaixo do grupo. */
-  help?: string;
-}
+const TONE: Record<SegmentedTone, string | undefined> = {
+  neutral: styles.toneNeutral,
+  success: styles.toneSuccess,
+  danger: styles.toneDanger,
+};
 
 export function SegmentedField({
   label,
@@ -72,7 +53,11 @@ export function SegmentedField({
               }}
               onBlur={onBlur}
             />
-            <span className={styles.text}>{option.label}</span>
+            <span
+              className={[styles.text, option.tone && TONE[option.tone]].filter(Boolean).join(' ')}
+            >
+              {option.label}
+            </span>
           </label>
         ))}
       </div>

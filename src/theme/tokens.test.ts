@@ -13,6 +13,7 @@ import {
   lineHeights,
   motion,
   radii,
+  sizes,
   spacing,
   zIndices,
 } from './tokens';
@@ -83,6 +84,11 @@ function sharedScales(): Record<string, string> {
   for (const k of ['fast', 'base', 'slow'] as const)
     map[`--motion-${k}`] = `${String(motion[k])}ms`;
   for (const [k, v] of Object.entries(motion.ease)) map[`--motion-ease-${k}`] = v;
+  map['--target-min'] = `${String(sizes.targetMin)}px`;
+  map['--tap-min'] = `${String(sizes.tapMin)}px`;
+  map['--sidebar-w'] = `${String(sizes.sidebar)}px`;
+  map['--row-fs'] = 'var(--font-size-md)';
+  map['--row-pad-y'] = 'var(--s4)';
   itemPalette.forEach(([from, to], i) => {
     map[`--item-palette-${String(i + 1)}-from`] = from;
     map[`--item-palette-${String(i + 1)}-to`] = to;
@@ -178,8 +184,27 @@ describe('tokens', () => {
   });
 
   it('fonts.mono and --font-mono use the system mono stack', () => {
-    expect(fonts.mono).toBe('ui-monospace, SFMono-Regular, Menlo, Consolas, monospace');
+    expect(fonts.mono).toBe(
+      "ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', monospace",
+    );
     expect(block(':root')['--font-mono']).toBe(normalize(fonts.mono));
+  });
+
+  it('o alvo de toque cresce para 44 px abaixo de 720 px', () => {
+    const media = css.indexOf('@media (max-width: 719.98px)');
+    expect(media).toBeGreaterThan(-1);
+    expect(sizes.tapMinMobile).toBe(44);
+    expect(blockFrom(css, ':root', media)).toEqual({
+      '--tap-min': `${String(sizes.tapMinMobile)}px`,
+    });
+  });
+
+  it('a densidade compacta reduz a fonte e o espaço da linha', () => {
+    expect(css).toContain("[data-density='compact'] {");
+    expect(block("[data-density='compact']")).toEqual({
+      '--row-fs': 'var(--font-size-sm)',
+      '--row-pad-y': 'var(--s3)',
+    });
   });
 
   it('motion durations never exceed 320 ms', () => {

@@ -11,7 +11,11 @@ export type { SelectFieldProps } from './select-field/select-field';
 export { Checkbox } from './checkbox/checkbox';
 export type { CheckboxProps } from './checkbox/checkbox';
 export { SegmentedField } from './segmented-field/segmented-field';
-export type { SegmentedFieldProps, SegmentedOption } from './segmented-field/segmented-field';
+export type {
+  SegmentedFieldProps,
+  SegmentedOption,
+  SegmentedTone,
+} from './segmented-field/segmented-field';
 export { Autocomplete } from './autocomplete/autocomplete';
 export type {
   AutocompleteProps,
@@ -100,7 +104,7 @@ export type { SidebarProps } from './app-shell/sidebar.types';
 export { BottomNav } from './app-shell/bottom-nav';
 export type { BottomNavProps } from './app-shell/bottom-nav.types';
 export { AppShell } from './app-shell/app-shell';
-export type { AppShellProps } from './app-shell/app-shell.types';
+export type { AppShellProps, AsideMode } from './app-shell/app-shell.types';
 export type { NavItem, RenderNavLink } from './app-shell/nav.types';
 export { Timer } from './timer/timer';
 export { formatDuration } from './timer/timer.utils';
@@ -143,7 +147,12 @@ export type { ChartTooltipProps } from './chart-tooltip/chart-tooltip.types';
 export { ChartFrame } from './chart-frame/chart-frame';
 export type { ChartFrameProps } from './chart-frame/chart-frame.types';
 export { DataTable } from './data-table/data-table';
-export type { DataTableProps, DataTableColumn } from './data-table/data-table.types';
+export type {
+  DataTableProps,
+  DataTableColumn,
+  DataTableGroups,
+  DataTableSort,
+} from './data-table/data-table.types';
 export { DescriptionList } from './description-list/description-list';
 export type {
   DescriptionListProps,
@@ -161,4 +170,75 @@ export { CountStrip } from './count-strip/count-strip';
 export type { CountStripProps, CountStripItem } from './count-strip/count-strip.types';
 export { PagerNav } from './pager-nav/pager-nav';
 export type { PagerNavProps, PagerNavLink, PagerNavLabels } from './pager-nav/pager-nav.types';
+export { Kbd } from './kbd/kbd';
+export type { KbdProps } from './kbd/kbd';
+export { Popover } from './popover/popover';
+export type { PopoverProps, PopoverPlacement } from './popover/popover';
+export { Tooltip } from './tooltip/tooltip';
+export type { TooltipProps } from './tooltip/tooltip';
+export { CopyButton } from './copy-button/copy-button';
+export type { CopyButtonProps, CopyButtonLabels } from './copy-button/copy-button';
+export { CheckList } from './check-list/check-list';
+export type { CheckListProps, CheckItem, CheckTone } from './check-list/check-list';
+export { Breadcrumbs } from './breadcrumbs/breadcrumbs';
+export type {
+  BreadcrumbsProps,
+  BreadcrumbItem,
+  BreadcrumbsLabels,
+  RenderBreadcrumbLink,
+} from './breadcrumbs/breadcrumbs';
+export { Timeline } from './timeline/timeline';
+export type { TimelineProps, TimelineItem, TimelineTone } from './timeline/timeline';
+export { SegmentedProgress } from './segmented-progress/segmented-progress';
+export type {
+  SegmentedProgressProps,
+  ProgressSegment,
+  SegmentTone,
+} from './segmented-progress/segmented-progress';
+export { AttachmentList } from './attachment-list/attachment-list';
+export type {
+  AttachmentListProps,
+  AttachmentItem,
+  AttachmentKind,
+  AttachmentListLabels,
+} from './attachment-list/attachment-list';
+export { FileDrop } from './file-drop/file-drop';
+export type { FileDropProps, FileDropLabels } from './file-drop/file-drop';
+export { ShortcutLegend } from './shortcut-legend/shortcut-legend';
+export type { ShortcutLegendProps, ShortcutItem } from './shortcut-legend/shortcut-legend';
+export { CodeBlock } from './code-block/code-block';
+export type { CodeBlockProps } from './code-block/code-block';
+export { CodeCompare } from './code-compare/code-compare';
+export type { CodeCompareProps, CodeCompareSide } from './code-compare/code-compare';
+export { ReviewChecklist } from './review-checklist/review-checklist';
+export type {
+  ReviewChecklistProps,
+  ReviewItem,
+  ReviewLabels,
+  ReviewValue,
+} from './review-checklist/review-checklist';
+export { StepList } from './step-list/step-list';
+export type { StepListProps, StepGroup, StepItem, StepState } from './step-list/step-list';
+export { TreeView } from './tree-view/tree-view';
+export type { TreeViewProps, TreeNode, RenderTreeLink } from './tree-view/tree-view';
+export { NumberField } from './number-field/number-field';
+export type { NumberFieldProps, NumberFieldLabels } from './number-field/number-field';
+export { MultiSelect } from './multi-select/multi-select';
+export type {
+  MultiSelectProps,
+  MultiSelectOption,
+  MultiSelectShortcut,
+} from './multi-select/multi-select';
+export { ConfirmPopover } from './confirm-popover/confirm-popover';
+export type {
+  ConfirmPopoverProps,
+  ConfirmPopoverLabels,
+  ConfirmPopoverTone,
+} from './confirm-popover/confirm-popover';
+export { SplitDialog } from './split-dialog/split-dialog';
+export type { SplitDialogProps, SplitDialogPane } from './split-dialog/split-dialog';
+export { ImageViewer } from './image-viewer/image-viewer';
+export type { ImageViewerProps, ImageViewerLabels } from './image-viewer/image-viewer';
+export { VideoPlayer } from './video-player/video-player';
+export type { VideoPlayerProps, VideoPlayerLabels } from './video-player/video-player';
 export * from './theme';

@@ -161,4 +161,9 @@ describe('Sidebar', () => {
     expect(css).not.toContain('rgb(');
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\d+(\.\d+)?px|\d+ms/i);
   });
+
+  it('a largura vem de --sidebar-w', () => {
+    const css = readFileSync(join(import.meta.dirname, 'sidebar.module.css'), 'utf8');
+    expect(css).toMatch(/\.root\s*\{[^}]*\bwidth:\s*var\(--sidebar-w\);/);
+  });
 });

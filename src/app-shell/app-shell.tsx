@@ -1,6 +1,7 @@
 import { useCallback, useId, useRef, useState } from 'react';
 import { IconButton } from '../icon-button/icon-button';
 import { MenuIcon } from '../icons/interface-icons';
+import { AppShellAside } from './app-shell-aside';
 import { COMPACT_QUERY, DEFAULT_APP_SHELL_LABELS } from './app-shell.constants';
 import styles from './app-shell.module.css';
 import type { AppShellProps } from './app-shell.types';
@@ -10,8 +11,9 @@ import { Topbar } from './topbar';
 import { useMediaQuery } from './use-media-query';
 
 /**
- * Estrutura da aplicação: link de pular, `Sidebar`, `Topbar` e `<main>`. Abaixo de 720 px, a
- * navegação vira gaveta com botão de menu ou `BottomNav`, conforme `mobileNav`.
+ * Estrutura da aplicação: link de pular, `Sidebar`, `Topbar`, `<main>` e a coluna `aside`
+ * opcional à direita. Abaixo de 720 px, a navegação vira gaveta com botão de menu ou `BottomNav`,
+ * conforme `mobileNav`, e a coluna não aparece.
  */
 export function AppShell({
   sidebar,
@@ -19,6 +21,10 @@ export function AppShell({
   mobileNav = 'drawer',
   hideNavigation = false,
   children,
+  aside,
+  asideMode = 'full',
+  onAsideModeChange,
+  asideLabel,
   labels,
   className,
   ...rest
@@ -33,6 +39,7 @@ export function AppShell({
   const drawerMode = showNavigation && compact && mobileNav === 'drawer';
   const bottomMode = showNavigation && compact && mobileNav === 'bottom';
   const drawerOpen = drawerMode && open;
+  const hasAside = Boolean(aside);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -59,9 +66,20 @@ export function AppShell({
     />
   ) : null;
 
+  const main = (
+    <main id={mainId} tabIndex={-1} className={styles.main}>
+      {children}
+    </main>
+  );
+
   const classes = [styles.root, className].filter(Boolean).join(' ');
   return (
-    <div {...rest} className={classes} data-mobile-nav={mobileNav}>
+    <div
+      {...rest}
+      {...(hasAside ? { 'data-aside': asideMode } : {})}
+      className={classes}
+      data-mobile-nav={mobileNav}
+    >
       {showNavigation ? (
         <a href={`#${mainId}`} className={styles.skipLink}>
           {text.skipToContent}
@@ -92,9 +110,23 @@ export function AppShell({
             }
           />
         ) : null}
-        <main id={mainId} tabIndex={-1} className={styles.main}>
-          {children}
-        </main>
+        {hasAside ? (
+          <div className={styles.body}>
+            {main}
+            {asideMode !== 'hidden' && !compact ? (
+              <AppShellAside
+                label={asideLabel}
+                mode={asideMode}
+                onModeChange={onAsideModeChange}
+                text={text}
+              >
+                {aside}
+              </AppShellAside>
+            ) : null}
+          </div>
+        ) : (
+          main
+        )}
       </div>
       {bottomMode ? (
         <BottomNav items={sidebar.items} renderLink={sidebar.renderLink} labels={sidebar.labels} />

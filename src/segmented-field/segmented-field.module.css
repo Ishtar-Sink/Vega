@@ -49,7 +49,7 @@
 .text {
   display: inline-flex;
   align-items: center;
-  min-height: calc(var(--space) * 8);
+  min-height: var(--tap-min);
   padding: 0 calc(var(--space) * 4);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
@@ -64,6 +64,24 @@
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   color: var(--primary);
+}
+
+.input:checked + .toneNeutral {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 calc(var(--space) / 4) var(--border-strong);
+  color: var(--text);
+}
+
+.input:checked + .toneSuccess {
+  background: var(--success-soft);
+  box-shadow: inset 0 0 0 calc(var(--space) / 4) var(--success);
+  color: var(--success);
+}
+
+.input:checked + .toneDanger {
+  background: var(--danger-soft);
+  box-shadow: inset 0 0 0 calc(var(--space) / 4) var(--danger);
+  color: var(--danger);
 }
 
 .input:focus-visible + .text {

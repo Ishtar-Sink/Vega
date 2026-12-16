@@ -2,6 +2,7 @@ export {
   light,
   dark,
   radii,
+  sizes,
   space,
   spacing,
   fontSizes,

@@ -2,6 +2,66 @@
 
 Este arquivo segue o [versionamento semântico](https://semver.org/lang/pt-BR/): cada versão agrupa as mudanças em Adicionado, Alterado, Corrigido e Removido, com o motivo de cada uma.
 
+## [0.6.0] - 2026-12-16
+
+Identidade visual nova nos temas claro e escuro e os 22 componentes que nasceram com ela, genéricos para qualquer produto do ecossistema. A versão não traz dependência nova e é compatível com a 0.5.0 no código: toda prop nova é opcional, e nenhuma prop nem exportação saiu. A aparência muda em todos os componentes, mesmo nos que não ganharam nada, porque eles leem a identidade dos tokens. As cores, os raios, a pilha mono e os componentes desta versão ainda não estão na biblioteca do Figma.
+
+### Adicionado
+
+- **Componentes de texto e código:** para identificadores, comandos e trechos de código.
+  - `Kbd`, a tecla, e `ShortcutLegend`, a legenda de atalhos com `layout` `inline` ou `grid`.
+  - `CopyButton`, que copia `text` e avisa quando copiou ou falhou.
+  - `CodeBlock`, o bloco de código com `caption`, `lineNumbers`, `highlightLines`, `wrap`, `maxLines` e o botão de copiar.
+  - `CodeCompare`, com `before` opcional e `after`, lado a lado ou empilhados por `layout`. Cada lado aceita `blockLabel`, o nome acessível do código rolável, para o leitor de tela distinguir os dois.
+- **Componentes de caixa flutuante e diálogo:**
+  - `Popover`, a caixa junto de um elemento (`anchor`), com `placement`; em tela estreita, ela fica no rodapé da janela. Dentro de um `Dialog` ou `BottomSheet`, a caixa abre por cima dele, e o Esc fecha só a caixa.
+  - `Tooltip`, a dica que abre no mouse e no foco.
+  - `ConfirmPopover`, a confirmação com um campo de texto, sem cobrir a tela. Com `keyHints`, Ctrl+Enter ou ⌘+Enter confirma.
+  - `SplitDialog`, o diálogo com dois painéis, que viram abas no celular.
+- **Componentes de arquivo e mídia:**
+  - `AttachmentList`, os anexos com miniatura, tamanho e os botões de abrir e remover.
+  - `FileDrop`, a área de soltar, escolher ou colar arquivos, com `accept` e `maxSize`. Sem `multiple`, ela entrega o primeiro arquivo aceito e mostra um aviso para cada um que ficou de fora por passar da quantidade, com o texto de `labels.rejectedCount`.
+  - `ImageViewer`, a miniatura que abre a imagem em tela cheia, com zoom por clique, roda e teclado.
+  - `VideoPlayer`, com quadro a quadro, velocidade e tela cheia.
+- **Componentes de andamento e conferência:**
+  - `StepList`, as etapas agrupadas com estado, e `mode="rail"`, que deixa só as marcas.
+  - `Timeline`, a linha do tempo, com `tone` por item.
+  - `SegmentedProgress`, a barra dividida em segmentos com legenda, clicáveis com `onSegmentClick`.
+  - `CheckList`, a lista de resultados, e `ReviewChecklist`, a lista a conferir com passou, falhou e não se aplica.
+- **Componentes de navegação e campo:**
+  - `Breadcrumbs`, a trilha que guarda os níveis do meio num botão quando passam de `maxItems`.
+  - `TreeView`, a árvore com setas, Home, End e busca pela letra.
+  - `NumberField`, com `unit` e, com `step`, botões de diminuir e aumentar.
+  - `MultiSelect`, o filtro de várias opções, com `shortcuts` para marcar um conjunto de uma vez.
+- **Props novas nos componentes existentes**, todas opcionais:
+  - `AppShell` com a coluna à direita: `aside`, `asideMode` (`full`, `rail` ou `hidden`), `onAsideModeChange` e `asideLabel`. Abaixo de 720 px, ela não aparece.
+  - `DataTable` com `sort` e `hideHeader` por coluna, `groups`, `onRowActivate` e `rowExpanded`. Selecionar o texto da linha não a aciona.
+  - `SegmentedField` com `tone` por opção (`neutral`, `success` ou `danger`).
+  - `Toast` com `onDismiss`, que mostra o botão de fechar, e `dismissLabel`.
+- **Medidas de estrutura:** o objeto `sizes` e as variáveis `--target-min` (alvo mínimo, 24 px), `--tap-min` (alvo de toque, 32 px, e 44 px abaixo de 720 px) e `--sidebar-w` (largura da `Sidebar`), para o produto alinhar o próprio layout às medidas da Vega.
+- **Densidade das linhas:** `data-density="compact"` num elemento ancestral reduz a fonte e o espaço das linhas da `DataTable`, pelas variáveis `--row-fs` e `--row-pad-y`.
+- **Tipos públicos:** as props de cada componente novo (`KbdProps`, `PopoverProps` e os demais), os tipos de item, tom e textos que elas usam, e, nos componentes existentes, `AsideMode`, `SegmentedTone`, `DataTableGroups` e `DataTableSort`.
+
+### Alterado
+
+- **Cores dos dois temas.** O claro fica com fundo e superfícies mais neutros e contorno mais forte; o escuro, com superfícies mais separadas entre si e cores de estado mais claras. O motivo é a leitura: o contorno `borderStrong` agora passa de 3:1 sobre `bg` e `surface` nos dois temas.
+- **`textFaint` passa de 4,5:1** sobre o fundo e a superfície, nos dois temas. Ele continua só para detalhe decorativo, fora de texto de leitura; para isso, use `textMuted`.
+- **Raios menores:** `md` de 12 para 10 px, `lg` de 18 para 14 px e `xl` de 26 para 20 px, para os cantos acompanharem telas mais densas.
+- **Pilha mono:** `ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', monospace`, para o Windows e o Linux também usarem uma fonte de código do sistema, ainda sem arquivo de fonte no pacote.
+- **Alvo de toque de 44 px abaixo de 720 px** em `IconButton`, `MenuButton` e nas opções do `SegmentedField`. Acima disso, o tamanho é o mesmo de antes.
+- **`Sidebar`** de 240 para 264 px de largura, agora pela variável `--sidebar-w`.
+- **`Tabs` com `variant="pill"`** com 36 px de altura mínima.
+- **Algarismos de largura fixa** em `Badge` e na contagem de `Tabs`, para o número não mexer na largura ao mudar.
+- A `DataTable` sem `data-density` mantém a fonte e o espaço da linha.
+
+### Corrigido
+
+- Nenhuma correção nesta versão.
+
+### Removido
+
+- Nada removido nesta versão.
+
 ## [0.5.0] - 2026-12-08
 
 Componentes e variantes pedidos pelo painel do Vostok, genéricos para qualquer produto do ecossistema. A versão não traz dependência nova e é compatível com a 0.4.0: toda prop nova é opcional e o padrão mantém o desenho, então nenhum componente existente muda sem que o produto peça. Os componentes, as variantes e o estilo de texto mono desta versão ainda não estão na biblioteca do Figma e ficam para uma versão seguinte.
